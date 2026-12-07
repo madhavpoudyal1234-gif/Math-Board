@@ -159,9 +159,9 @@ let pageInk={s:[],o:[]},boardView=null,pages=[{s:[],o:[]}],cur=0,ox=0,oy=0,Z=1,t
 const WX=x=>(x-ox)/Z,WY=y=>(y-oy)/Z,fg=()=>BG[bg][1],P=()=>fr?pageInk:pages[cur],uid=()=>Math.random().toString(36).slice(2,9),sc=s=>s.h&&s.c==='auto'?'#ffd60a':s.c==='auto'?fg():s.c;
 try{const d=JSON.parse(localStorage.getItem('wb')||'null');if(d){pages=d.pages;cur=d.cur;bg=d.bg;grid=d.grid}}catch{}
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('wbp')||'{}')||{}}catch{}
-let camRat=9/16,camT=0,eSize=PREF.eSize||36,eMode=PREF.eMode||'area',fSize=PREF.fSize||28,zoomZ=PREF.zoomZ||3,fineAim=PREF.fineAim??true,stepsMini=PREF.stepsMini??(Math.min(innerWidth,innerHeight)<700),stepsPos=PREF.stepsPos||null,camAR=(PREF.cam&&PREF.cam.ar)||'16/9',camFit=(PREF.cam&&PREF.cam.fit)||'cover',camFacing=(PREF.cam&&PREF.cam.facing)||'user',camRot=0,autoStep=PREF.autoStep??false,nxtPos=PREF.nxtPos||null,fabPos=PREF.fabPos||null,optsOpen=false,dash=PREF.dash||0,extLine=null,needleMark=PREF.needleMark??true,optsT=0,hintT=0,lastHint='',camW=(PREF.cam&&PREF.cam.w)||360;
+let camRat=9/16,camT=0,eSize=PREF.eSize||36,eMode=PREF.eMode||'area',fSize=PREF.fSize||28,zoomZ=PREF.zoomZ||3,fineAim=PREF.fineAim??true,stepsZ=PREF.stepsZ||1,stepsMini=PREF.stepsMini??(Math.min(innerWidth,innerHeight)<700),stepsPos=PREF.stepsPos||null,camAR=(PREF.cam&&PREF.cam.ar)||'16/9',camFit=(PREF.cam&&PREF.cam.fit)||'cover',camFacing=(PREF.cam&&PREF.cam.facing)||'user',camRot=0,autoStep=PREF.autoStep??false,nxtPos=PREF.nxtPos||null,fabPos=PREF.fabPos||null,optsOpen=false,dash=PREF.dash||0,extLine=null,needleMark=PREF.needleMark??true,optsT=0,hintT=0,lastHint='',camW=(PREF.cam&&PREF.cam.w)||360;
 if(PREF.sty)sty=PREF.sty;
-function savePrefs(){try{localStorage.setItem('wbp',JSON.stringify({sty,smooth,unitCm,gMode,eSize,eMode,fSize,zoomZ,fineAim,stepsMini,stepsPos,autoStep,needleMark,dash,nxtPos,fabPos,cam:{ar:camAR,fit:camFit,facing:camFacing,w:camW}}))}catch{}}
+function savePrefs(){try{localStorage.setItem('wbp',JSON.stringify({stepsZ,sty,smooth,unitCm,gMode,eSize,eMode,fSize,zoomZ,fineAim,stepsMini,stepsPos,autoStep,needleMark,dash,nxtPos,fabPos,cam:{ar:camAR,fit:camFit,facing:camFacing,w:camW}}))}catch{}}
 // ---------- pictures (images and PDF pages) are kept in IndexedDB; the page only stores their id
 const IMG=new Map();let idbP=null;
 function idb(){return idbP||(idbP=new Promise((res,rej)=>{const q=indexedDB.open('sbimg',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}
@@ -466,10 +466,10 @@ function compSVG(){const c=G.comp,L=c.L,{d,u,H}=compGeom(),[nx,ny]=c.N,[qx,qy]=c
  return s+`<text x="${K[0]+30}" y="${K[1]+5}" font-size="15" font-weight="700" fill="#2563eb" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">r = ${(d/CM).toFixed(1)} cm</text></g>`}
 const GRAD=`<defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b93a1"/><stop offset=".35" stop-color="#f4f6f9"/><stop offset=".7" stop-color="#aab1bd"/><stop offset="1" stop-color="#646c79"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89b00"/><stop offset=".4" stop-color="#ffd84d"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs>`;
 function gr(noInk){let s='';const act=tool==='geo'&&(gm==='move'||moveOn);
- const vis=tool==='geo';for(const k of KINDS){const g=G[k];if(!g.on||!vis)continue;const d=DEF[k];HS=1/(Z*(g.k||1));
+ const vis=tool==='geo';for(const k of KINDS){const g=G[k];if(!g.on||!vis)continue;const d=DEF[k];HS=Math.max(1,.45/(Z*(g.k||1)));
   s+=`<g data-g="${k}" transform="translate(${g.x} ${g.y}) rotate(${g.a*180/Math.PI}) scale(${g.k||1})">${body(k,g.L)}${act?handle('rot',d.rot(g.L),'⟳')+handle('size',d.siz(g.L),'⤡'):''}${xbtn(XPOS[k](g.L))}</g>`}
  if(vis&&gm==='line')for(const e of edges())s+=`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="#2563eb" stroke-width="${4/Z}" stroke-dasharray="${9/Z} ${7/Z}" opacity=".8"/>`;
- HS=1/Z;const T=`<g transform="translate(${ox} ${oy}) scale(${Z})">`;$('#geo').innerHTML=T+s+'</g>';$('#comp').innerHTML=T+(G.comp.on&&vis?GRAD+compSVG():'')+marks()+'</g>';if(!noInk)drawInk()}
+ HS=Math.max(1,.45/Z);const T=`<g transform="translate(${ox} ${oy}) scale(${Z})">`;$('#geo').innerHTML=T+s+'</g>';$('#comp').innerHTML=T+(G.comp.on&&vis?GRAD+compSVG():'')+marks()+'</g>';if(!noInk)drawInk()}
 // ---------- geometry mode
 let moveOn=false,arcStep='centre',rLock=false,joinA=null,joinB=null,joinInk=true,joinExt=false,lastJoin='',arcMode='arc',arcFromPt=false,busy=false;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -534,7 +534,8 @@ function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$(
  box=st;const mini=stepsMini;
  // panel tools: drag handle, smaller/bigger, move to top/bottom
  const grip=document.createElement('button');grip.textContent='⠿';grip.className='grip';grip.title='Drag to move this panel anywhere';grip.onpointerdown=stepsDrag;st.appendChild(grip);
- mk(mini?'▴':'▾',()=>{stepsMini=!stepsMini;savePrefs();gui()}).title=mini?'Show all options':'Make this panel smaller';
+ mk('A−',()=>guideSize(1/1.15),stepsZ<=.5).title='Make this guide panel smaller';mk('A+',()=>guideSize(1.15),stepsZ>=2).title='Make this guide panel bigger';
+ mk(mini?'▴':'▾',()=>{stepsMini=!stepsMini;savePrefs();gui()}).title=mini?'Show all options':'Show fewer options';
  mk(moveOn?'✋ Moving · tap to draw':'✋ Move',toggleMove,moveOn,busy).title='Move / resize instruments without drawing';
  mk('⇅',()=>{stepsPos=stepsPos&&stepsPos.dock==='top'?null:{dock:'top'};savePrefs();gui()}).title='Move this panel to the top / bottom';
  const swatches=()=>{COLS.forEach(c=>{const b=document.createElement('button');b.className='sw'+(color===c?' on':'');b.title='Pencil colour';b.style.background=c==='auto'?'linear-gradient(135deg,#111 50%,#fff 50%)':c;b.onclick=()=>{color=c;ui();gr()};st.appendChild(b)});
@@ -551,7 +552,8 @@ function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$(
   if(!mini){sep();mk(needleMark?'• Needle mark on':'• Needle mark off',()=>{needleMark=!needleMark;savePrefs();gui()},needleMark,busy).title='Leave a needle spot at the centre of every arc';mk(autoStep?'⏭ Auto next step':'⏸ Next step by green button',()=>{autoStep=!autoStep;savePrefs();gui()},autoStep,busy).title='Choose if steps move on by themselves';sep();swatches();sep();mk('◯ Full circle',runCircle,false,busy);mk(G.comp.down?'✎ Pencil down':'✎ Pencil up',()=>{G.comp.down=G.comp.down?0:1;gr();gui()},G.comp.down,busy);mk('❓ How',()=>showHelp('arc'))}}
  placeSteps();placeNxt()}
 // the compass / join panel can be made smaller, dragged anywhere, or sent to the top, so it never hides the work
-function placeSteps(){const st=$('#steps');st.classList.toggle('mini',stepsMini);if(st.style.display==='none')return;
+function guideSize(f){stepsZ=Math.max(.5,Math.min(2,+(stepsZ*f).toFixed(3)));savePrefs();placeSteps();placeNxt();toast('Guide size '+Math.round(stepsZ*100)+'%',900)}
+function placeSteps(){const st=$('#steps');st.style.zoom=stepsZ;$('#nxt').style.zoom=stepsZ;$('#hint').style.zoom=stepsZ;st.classList.toggle('mini',stepsMini);if(st.style.display==='none')return;
  if(stepsPos&&stepsPos.x!=null){const r=st.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth-r.width,stepsPos.x)),y=Math.max(0,Math.min(innerHeight-r.height,stepsPos.y));Object.assign(st.style,{left:x+'px',top:y+'px',bottom:'auto',transform:'none'})}
  else if(stepsPos&&stepsPos.dock==='top'){const h=$('#hint'),hb=h.style.display!=='none'?h.getBoundingClientRect().bottom:$('#gbar').getBoundingClientRect().bottom;Object.assign(st.style,{left:'50%',top:(hb+6)+'px',bottom:'auto',transform:'translateX(-50%)'})}
  else Object.assign(st.style,{left:'',top:'',bottom:'',transform:''})}
