@@ -124,7 +124,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 #gd .card{width:min(760px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#gd .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-12px;margin:-12px -12px 0;padding:12px;background:var(--ui);z-index:2;border-bottom:1px solid var(--bd)}#gd .gh b{font-size:19px}
 #gd details{border:1px solid var(--bd);border-radius:12px;padding:0 12px;background:var(--ui2)}#gd summary{cursor:pointer;font-weight:700;font-size:16px;padding:13px 0;list-style:none}#gd summary::-webkit-details-marker{display:none}#gd summary::before{content:'▸  '}#gd details[open]>summary::before{content:'▾  '}
 #gd ul,#gd ol{margin:2px 0 12px;padding-left:20px;line-height:1.5;font-size:15px}#gd li{margin-bottom:9px}#gd p{margin:4px 0 10px;line-height:1.5;font-size:15px}#gd .r{display:block;margin-top:3px;padding-left:9px;border-left:3px solid var(--ac);font-size:14px;opacity:.95}
-</style></head><body data-tool="pen">
+#sq .card{width:min(860px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#sq .gh{display:flex;align-items:center;justify-content:space-between;gap:8px}#sq .gh b{font-size:19px}#sqbox{min-height:60px;background:#fff;border-radius:10px;padding:4px}</style></head><body data-tool="pen">
 <div id="splash" title="Tap to start"><div class="sc"><div id="sph">MP</div><div class="k">A project of</div><div class="n">Madhav Poudyal</div>
 <div class="r">Mathematics Teacher<br>Manakamana Secondary School<br>Birtamode-01, Jhapa</div><div class="e">✉ madhavpoudyal1234@gmail.com</div><div class="t">Math Smartboard · tap to start</div></div></div>
 <iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
@@ -270,6 +270,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
  <br>• <b>PDF:</b> every page (up to 80) becomes a board page you can write on. Use ‹ › to turn pages. <b>🗑 Remove PDF</b> (bottom bar) takes the PDF pages away. Needs internet the first time to load the PDF reader.
  <br>• <b>Video or audio:</b> opens in a player on the board.
  <br>• <b>.html page:</b> opens the page inside the board.</li>
+<li><b>🔎 Search</b> – opens a Google search box. Type your words and press Enter.<span class="r">What happens: a YouTube video result opens inside the board. Any other result opens in a new browser tab (most websites do not allow being shown inside the board). Needs internet.</span></li>
 <li><b>🌐 Web</b> – paste a web address or a YouTube link.<span class="r">What happens: it opens inside the board. Some sites refuse to open this way; if it stays blank use <b>↗ Open outside</b>.</span></li>
 <li><b>While a page is open, a small bar appears:</b>
  <br><b>🖱️ Use page</b> – your touches go to the page itself (scroll, click, play).
@@ -319,6 +320,8 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 </details>
 <div style="text-align:right"><button class="on" onclick="$('#gd').style.display='none'">✖ Close guide</button></div>
 </div></div>
+<div id="sq" class="modal" onclick="if(event.target===this)closeSearch()"><div class="card" id="sqc"><div class="gh"><b>🔎 Search</b><button class="on" onclick="closeSearch()">✖ Close</button></div>
+<div id="sqmsg" style="font-size:14px;opacity:.85">Type what you want to find and press Enter. YouTube videos open inside the board; other results open in a new tab.</div><div id="sqbox" class="gcse-search"></div></div></div>
 <div id="camdlg"><div id="card"><b>📷 Camera could not start</b><div id="camtxt"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="camclose">Close</button><button id="camretry" class="on">Try again</button></div></div></div>
 <div id="cam"><div id="camh" title="Live view only. Nothing is recorded, stored or sent. Double-tap here for small / large."><span>📷</span><span><button id="copt" title="Show / hide camera options">⚙</button><button id="cban" title="Banner: show only the picture, resize freely">▭</button><button id="cfront" title="Switch front / back camera">🔄</button><button id="crot" title="Rotate picture 90°">⟳</button><button id="cflip" title="Flip left/right">⇋</button><button id="cbig" title="Small / large window">⤢</button><button id="cmin" title="Minimise">–</button><button id="cx" title="Turn camera off">✖</button></span></div>
 <div id="cbox"><video id="cvid" autoplay playsinline muted></video><div id="crt" title="Drag down to crop the top of the picture · double-tap to restore"></div><button id="cbx" title="Back to the normal window">⤢</button></div>
@@ -377,7 +380,7 @@ function ui(){const t=$('#top'),sx=t.scrollLeft,geo=tool==='geo';t.innerHTML='';
  mk('📖 Guide',openGuide,'User guide: how to use every button and what each touch does');mk('📐 Geometry',()=>geo?setTool('pen'):enterGeo(),'Geometry mode: only the instruments work. Tap again to leave.',geo);
  for(const[m,l,ti]of[['join','📏 Join','Join two points with the ruler'],['arc','🧭 Compass','Compass: touch the needle point, then the pencil point']])mk(l,()=>geo&&gm===m?setTool('pen'):openGm(m),ti,geo&&gm===m);sep();
  TOOLS.forEach(([k,i,n])=>{if(k==='interact'&&!fr)return;mk(i,()=>pickTool(k),n+(k==='pen'?'':' (tap again to deselect)'),tool===k,geo)});
- mk('📷',()=>cstream?camOff():camOn(),'Class camera view (live mirror only, nothing recorded)',!!cstream);mk('📂 Open',()=>$('#pick').click(),'Open a picture, PDF, video, audio or .html page',false,geo);mk('🌐 Web',askUrl,'Open a web page or YouTube video inside the board',false,geo);mk('▦ Table',()=>tbWizard(),'Insert a table (statistics, accounts, data)',false,geo||fr);mk('📈 Graph',()=>openGraph(),'Draw graphs from equations',false,geo||fr);
+ mk('📷',()=>cstream?camOff():camOn(),'Class camera view (live mirror only, nothing recorded)',!!cstream);mk('📂 Open',()=>$('#pick').click(),'Open a picture, PDF, video, audio or .html page',false,geo);mk('🌐 Web',askUrl,'Open a web page or YouTube video inside the board',false,geo);mk('🔎 Search',openSearch,'Search Google (results open in a new tab; YouTube videos open inside the board)',false,geo);mk('▦ Table',()=>tbWizard(),'Insert a table (statistics, accounts, data)',false,geo||fr);mk('📈 Graph',()=>openGraph(),'Draw graphs from equations',false,geo||fr);
  sep();COLS.forEach(c=>{const b=document.createElement('button');b.className='sw'+(color===c?' on':'');b.style.background=c==='auto'?'linear-gradient(135deg,#111 50%,#fff 50%)':c;b.onclick=()=>{color=c;ui();gr()};t.appendChild(b)});
  // one slider that changes meaning with the tool: pen size, eraser size or font size
  const so=tool==='hand'&&selected&&isObj(selected)?selected:null,kind=tool==='eraser'?'e':(tool==='text'||tool==='math'||so)?'f':'s';
@@ -1641,6 +1644,17 @@ $('#crs').onpointerdown=e=>{e.preventDefault();e.stopPropagation();const c=$('#c
 const SPLASH_PHOTO='';
 (()=>{const sp=$('#splash');if(SPLASH_PHOTO){const p=$('#sph');p.style.backgroundImage=`url("${SPLASH_PHOTO}")`;p.textContent=''}
  const end=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),1100)};const t=setTimeout(end,5000);sp.onclick=()=>{clearTimeout(t);end()}})();
+
+// ---------- Google search box (Programmable Search Engine); the Google script loads only when first opened, so the board still starts fast and works offline
+let sqLoaded=0;
+function openSearch(){$('#sq').style.display='flex';if(sqLoaded)return;sqLoaded=1;
+ window.__gcse={parsetags:'explicit',callback:()=>{try{google.search.cse.element.render({div:'sqbox',tag:'search',attributes:{linkTarget:'_blank'}})}catch{}}};
+ const g=document.createElement('script');g.async=true;g.src='https://cse.google.com/cse.js?cx=56739c8f2a2c34d0c';
+ g.onerror=()=>{sqLoaded=0;$('#sqmsg').textContent='Search needs an internet connection. Check the connection and press 🔎 Search again.'};document.head.appendChild(g)}
+function closeSearch(){$('#sq').style.display='none'}
+// a YouTube result opens inside the board; every other result keeps opening in a new tab
+$('#sq').addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const u=a.dataset.ctorig||a.href||'';
+ if(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{11}/i.test(u)){e.preventDefault();e.stopPropagation();closeSearch();openUrl(u)}},true);
 // ---------- boot
 try{localStorage.removeItem('wbsym')}catch{}
 addEventListener('resize',()=>{size_();layout();placeSteps();placeNxt();keepCam()});initGeo();size_();ui();renderObjs();
