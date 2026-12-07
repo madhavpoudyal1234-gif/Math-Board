@@ -129,6 +129,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 .ftn{font-size:14px;line-height:1.45;opacity:.9;margin:6px 0}.ftk{font-weight:700;margin:12px 0 4px}.ftr{display:flex;align-items:center;gap:8px;margin:5px 0}.ftr span{flex:0 0 34%;font-size:13px;opacity:.85}
 #ftl input,#ghl input{flex:1;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--ui2);color:inherit;font:inherit;font-size:16px}
 .ghr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px;border:1px solid var(--bd);border-radius:10px}.ghr>input{flex:1 1 100%}.ghs{font-size:13px}.ghs select{max-width:44vw}.ghn{opacity:.7;margin:10px 0}
+#ghd,#ftd,#lkd{z-index:13}
 </style></head><body data-tool="pen">
 <div id="splash" title="Tap to start"><div class="sc"><div id="sph">MP</div><div class="k">A project of</div><div class="n">Madhav Poudyal</div>
 <div class="r">Mathematics Teacher<br>Manakamana Secondary School<br>Birtamode-01, Jhapa</div><div class="e">✉ madhavpoudyal1234@gmail.com</div><div class="t">Math Smartboard · tap to start</div></div></div>
@@ -233,7 +234,8 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <ul>
 <li><b>▦ Table</b> – opens a step-by-step helper.<span class="r">Step 1: choose how many rows and columns with + and −. (Or tap 📋 Ready-made for a frequency table, journal, ledger or trial balance.) Step 2: choose ✏️ <b>Marker</b> (empty cells you write in by hand) or ⌨️ <b>Keyboard</b> (you type headings, then tap a cell and type). A table appears on the board that you can move and resize with 👆 Move.</span></li>
 <li><b>Typing in cells</b> – tap a cell and type. Formulas start with <b>=</b>, for example <b>=A2+B2</b> or <b>=sum(A2:A6)</b>. The answer shows in the cell.</li>
-<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>✎ Σ text</b> lets you write your own letters or symbols in that row (for example <b>N = Σf = {v}</b>, where <b>{v}</b> is the live number); <b>⫴ Group</b> puts a heading over several columns; <b>↔ Width</b> makes the chosen column narrower or wider; <b>🧮 Column maths</b> works out a column from other columns: you choose a <b>＋ New column</b> or one you already have (its old contents are replaced; ↶ brings them back).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>✎ Σ text</b> lets you write your own letters or symbols in that row, or simply <b>tap a Σ cell in the table and type there</b> (for example <b>N = Σf = {v}</b>, where <b>{v}</b> is the live number; leave {v} out and only your words are shown; <b>🗑 Remove Σ</b> removes that cell); <b>⫴ Group</b> puts a heading over several columns; <b>↔ Width</b> makes the chosen column narrower or wider; <b>🧮 Column maths</b> works out a column from other columns: you choose a <b>＋ New column</b> or one you already have (its old contents are replaced; ↶ brings them back).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li><b>Setting up a new table (▦ Table)</b> – Step 1: choose rows and columns. Optional: <b>⫴ Sub-headings</b> puts a heading over the columns you choose (for example Marks over Theory and Practical). Step 2: choose <b>✏️ Marker</b>, <b>⌨️ Keyboard</b> or <b>📊 Continuous data</b>.<span class="r">Continuous data: type the first lower limit, the class width and the number of classes. You get Lower | Upper | f | x (mid) | fx | c.f. The mid-value x = (Lower + Upper) ÷ 2 works itself out, each Lower is taken from the Upper above it, and Σf and Σfx appear at the bottom. Then just type the frequencies f. Untick any column you do not need.</span></li>
 <li><b>Group headings</b> – tap <b>⫴ Group</b>, then ＋ Add group. Type the name (for example Marks), and choose its first and last column. Your normal heading row becomes the sub-headings (Theory, Practical). Tap a group heading to change it later.</li>
 <li><b>Column width</b> – tap <b>↔ Width</b>, tap any cell in the column, then ◀ Narrower or Wider ▶. <b>↺ Auto</b> returns all columns to automatic widths. You can do this any time by double-tapping the table with 👆 Move.</li>
 <li>The Table button is not available inside Geometry or while a web page is open.</li>
@@ -277,7 +279,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
  <br>• <b>PDF:</b> every page (up to 80) becomes a board page you can write on. Use ‹ › to turn pages. <b>🗑 Remove PDF</b> (bottom bar) takes the PDF pages away. Needs internet the first time to load the PDF reader.
  <br>• <b>Video or audio:</b> opens in a player on the board.
  <br>• <b>.html page:</b> opens the page inside the board.</li>
-<li><b>🔎 Search</b> – opens a Google search box. Type your words and press Enter.<span class="r">What happens: tap <b>▶ Videos only (YouTube)</b> to search only YouTube. A YouTube video or playlist result plays inside the board. Any other result opens in a new browser tab (most websites do not allow being shown inside the board). Needs internet.</span></li>
+<li><b>🔎 Search</b> – opens a Google search box. Type your words and press Enter.<span class="r">What happens: tap a result. <b>YouTube</b> plays inside the board. A <b>PDF</b> opens as board pages you can write on (use ‹ › to turn pages). A <b>picture</b> is added to the board. A <b>news or other web page</b> asks you: <b>📺 Inside the board</b> or <b>↗ New tab</b> (many news sites refuse to show inside the board, so New tab is safer). <b>▶ Videos</b> and <b>📄 PDFs</b> search only that kind. Results come only from the sites listed in your search engine. Needs internet.</span></li>
 <li><b>🌐 Web</b> – paste a web address or a YouTube link.<span class="r">What happens: it opens inside the board. Some sites refuse to open this way; if it stays blank use <b>↗ Open outside</b>.</span></li>
 <li><b>While a page is open, a small bar appears:</b>
  <br><b>🖱️ Use page</b> – your touches go to the page itself (scroll, click, play).
@@ -328,15 +330,18 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <div style="text-align:right"><button class="on" onclick="$('#gd').style.display='none'">✖ Close guide</button></div>
 </div></div>
 <div id="sq" class="modal" onclick="if(event.target===this)closeSearch()"><div class="card" id="sqc"><div class="gh"><b>🔎 Search</b><button class="on" onclick="closeSearch()">✖ Close</button></div>
-<div id="sqmsg" style="font-size:14px;opacity:.85">Type what you want to find and press Enter. YouTube videos play inside the board; other results open in a new tab. Tap ▶ Videos only to search just YouTube.</div><div class="bar2" style="margin:6px 0"><button onclick="sqVideos()" title="Search only YouTube; the video plays inside the board">▶ Videos only (YouTube)</button></div><div id="sqbox" class="gcse-search"></div></div></div>
+<div id="sqmsg" style="font-size:14px;opacity:.85">Type what you want to find and press Enter. Tap a result: YouTube plays inside the board, a PDF opens as board pages, a picture is added to the board, and other pages ask where to open. ▶ Videos and 📄 PDFs search only that kind.</div><div class="bar2" style="margin:6px 0"><button onclick="sqVideos()" title="Search only YouTube; the video plays inside the board">▶ Videos</button><button onclick="sqPdf()" title="Search only PDF files; they open as board pages you can write on">📄 PDFs</button></div><div id="sqbox" class="gcse-search"></div></div></div>
 <div id="ftd" class="modal"><div class="card" id="ftc"><div class="mh"><b>✎ Σ row text</b><button onclick="ftClose()">Cancel</button></div>
-<div class="ftn">Write any letters or symbols you want in the Σ rows, for example <code>N = Σf = {v}</code> or <code>Σfx = {v} cm</code>. <b>{v}</b> is the live number, so keep it where the number should appear. Leave a box unchanged to keep the normal Σ text.</div>
+<div class="ftn">Write any letters or symbols you want in the Σ rows, for example <code>N = Σf = {v}</code> or <code>Σfx = {v} cm</code>. <b>{v}</b> is the live number, so keep it where the number should appear. Leave {v} out and only your words are shown. Leave a box unchanged to keep the normal Σ text.</div>
 <div id="ftsym" class="bar2"></div><div id="ftl"></div>
 <div class="bar2 end"><button onclick="ftReset()">↺ Reset</button><button class="on" onclick="ftSave()">✔ Save</button></div></div></div>
 <div id="ghd" class="modal"><div class="card" id="ghc"><div class="mh"><b>⫴ Group headings</b><button onclick="ghClose()">Cancel</button></div>
 <div class="ftn">A group heading sits above several columns, for example <b>Marks</b> above <b>Theory</b> and <b>Practical</b>. Your normal heading row becomes the sub-headings. For each group, type its name and choose its first and last column.</div>
 <div id="ghsym" class="bar2"></div><div id="ghl"></div>
 <div class="bar2 end"><button onclick="ghAdd()">＋ Add group</button><button class="on" onclick="ghSave()">✔ Save</button></div></div></div>
+<div id="lkd" class="modal" onclick="if(event.target===this)lkClose()"><div class="card"><div class="mh"><b>🔗 Open this link</b><button onclick="lkClose()">Cancel</button></div>
+<div id="lku" class="ftn" style="word-break:break-all"></div><div class="ftn">Many news sites and big websites refuse to be shown inside the board. If the page stays blank, tap <b>↗ Open outside</b> at the top of the board, or choose New tab.</div>
+<div class="bar2 end"><button onclick="lkGo('tab')">↗ New tab</button><button class="on" onclick="lkGo('board')">📺 Inside the board</button></div></div></div>
 <div id="camdlg"><div id="card"><b>📷 Camera could not start</b><div id="camtxt"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="camclose">Close</button><button id="camretry" class="on">Try again</button></div></div></div>
 <div id="cam"><div id="camh" title="Live view only. Nothing is recorded, stored or sent. Double-tap here for small / large."><span>📷</span><span><button id="copt" title="Show / hide camera options">⚙</button><button id="cban" title="Banner: show only the picture, resize freely">▭</button><button id="cfront" title="Switch front / back camera">🔄</button><button id="crot" title="Rotate picture 90°">⟳</button><button id="cflip" title="Flip left/right">⇋</button><button id="cbig" title="Small / large window">⤢</button><button id="cmin" title="Minimise">–</button><button id="cx" title="Turn camera off">✖</button></span></div>
 <div id="cbox"><video id="cvid" autoplay playsinline muted></video><div id="crt" title="Drag down to crop the top of the picture · double-tap to restore"></div><button id="cbx" title="Back to the normal window">⤢</button></div>
@@ -1091,12 +1096,12 @@ function tbFoot(o,val,key){const F=FOOT.find(f=>f[0]===key)[2],out=[];for(let c=
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 // Σ row cells can carry their own name: Σf = 20, Σfx = 570 (switch off with "Σ names")
 const footLab=(o,k,d)=>(o.fx&&o.fx[k+':lab'])||d;
-function footTxt(o,k,c,v){const cu=o.fx&&o.fx[k+':'+c];if(cu)return cu.includes('{v}')?cu.split('{v}').join(v):(v===''?cu:cu+' '+v);if(k!=='sum'||o.sl===0||v===''||!o.hd)return v;const h=String(o.d[0][c]||'').trim();return h?(/[\s×÷+−()|]/.test(h)?`Σ(${h}) = ${v}`:`Σ${h} = ${v}`):v}
+function footTxt(o,k,c,v){const cu=o.fx&&o.fx[k+':'+c];if(cu)return cu.split('{v}').join(v);if(k!=='sum'||o.sl===0||v===''||!o.hd)return v;const h=String(o.d[0][c]||'').trim();return h?(/[\s×÷+−()|]/.test(h)?`Σ(${h}) = ${v}`:`Σ${h} = ${v}`):v}
 function tbHTML(o,anim){const val=tbCalc(o.d),W=o.d[0].length;let h=`<table class="tb${anim?' anim':''}">`,i=0;
  o.d.forEach((row,r)=>{const em=!(o.hd&&r===0)&&rowEmpty(row);h+=`<tr style="--i:${i++}">`;row.forEach((_,c)=>{const v=val(r,c),tg=o.hd&&r===0?'th':'td';h+=`<${tg} data-r="${r}" data-c="${c}"${typeof v==='number'?' class="n"':''}${v&&v.err&&!em?` title="${esc(v.err)}"`:''}>${em?'':esc(fmtV(v,o.nf))}</${tg}>`});h+='</tr>'});
  tbFs(o).forEach((k,j)=>{const F=FOOT.find(f=>f[0]===k);h+=`<tr class="ft${j?' ft2':''}" style="--i:${i++}">`;
   if(o.z){for(let c=0;c<W;c++){const n=tbCol(o,val,c),on=tbTot(o,val,c)&&n.length&&!(c===0&&k!=='sum');
-    h+=on?`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,fmtV(F[2](n),k==='count'?'p':o.nf)))}</td>`:c===0?`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,k==='sum'?'Total':F[1]))}</td>`:(o.fx&&o.fx[k+':'+c]?`<td class="n">${esc(footTxt(o,k,c,''))}</td>`:'<td></td>')}}
+    h+=on?`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,fmtV(F[2](n),k==='count'?'p':o.nf)))}</td>`:c===0?`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,k==='sum'?'Total':F[1]))}</td>`:`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,''))}</td>`}}
   else h+=`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,F[1]))}</td>`+tbFoot(o,val,k).map((v,c)=>`<td class="n" data-fc="${c+1}" data-fk="${k}">${esc(footTxt(o,k,c+1,v))}</td>`).join('');
   h+='</tr>'});
  const fw=o.cw&&o.cw.some(Boolean),cwv=c=>(o.cw&&o.cw[c])||6;let gr='';
@@ -1228,7 +1233,7 @@ function symBtns(p,get){TSYM.forEach(([l,t,pair])=>{const x=document.createEleme
  x.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const i=get();if(!i)return;if(document.activeElement!==i)i.focus({preventScroll:true});
   const a=i.selectionStart??i.value.length,b=i.selectionEnd??a,ins=pair?(t==='|'?'|'+i.value.slice(a,b)+'|':'('+i.value.slice(a,b)+')'):t;i.setRangeText(ins,a,b,'end');if(pair&&a===b)i.setSelectionRange(a+1,a+1);i.dispatchEvent(new Event('input'))};p.appendChild(x)})}
 let tz=null;
-function tbWizard(pos){if(te)tbDone();tz={s:1,r:5,c:3,h:[],mode:'',pos:pos||null};$('#tbz').style.display='flex';tzDraw()}
+function tbWizard(pos){if(te)tbDone();tz={s:1,r:5,c:3,h:[],mode:'',pos:pos||null,gh:[],ci:{a:0,w:10,n:5,f:1,x:1,fx:1,cf:0,g:1}};$('#tbz').style.display='flex';tzDraw()}
 function tzClose(){$('#tbz').style.display='none';tz=null}
 function tzDraw(){const C=$('#tbzc'),T=tz;C.innerHTML='';C.classList.remove('pop');void C.offsetWidth;C.classList.add('pop');
  const el=(tag,cls,html,p=C)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;p.appendChild(e);return e};
@@ -1239,61 +1244,82 @@ function tzDraw(){const C=$('#tbzc'),T=tz;C.innerHTML='';C.classList.remove('pop
   st('Rows','r',1,40);st('Columns','c',1,12);
   const pv=el('div','tzpv');pv.style.gridTemplateColumns=`repeat(${T.c},1fr)`;for(let i=0;i<(Math.min(T.r,8)+1)*T.c;i++)el('i',i<T.c?'h':'','',pv);
   el('div','tznote',`1 heading row + ${T.r} row${T.r>1?'s':''} · rows and columns can be added or removed later`);
+  const gb=el('div','tzb');btn(gb,'⫴ Sub-headings'+(T.gh.length?' ('+T.gh.length+')':'')+' (optional)',tzGroups,'lnk').title='Put a heading over chosen columns, e.g. Marks over Theory and Practical';
   const b=el('div','tzb');btn(b,'📋 Ready-made…',()=>{const p=T.pos;tzClose();openTable(p)},'lnk').title='Frequency table, journal, ledger, trial balance …';btn(b,'Cancel',tzClose);btn(b,'Next →',()=>{T.s=2;tzDraw()},'on')}
  else if(T.s===2){el('div','tzq','How will you fill it?');const g=el('div','tzch');
   btn(g,'<span class="ic">✏️</span><b>Marker</b><small>Empty cells to write in by hand</small>',()=>tzMake('m'),'tzc');
   btn(g,'<span class="ic">⌨️</span><b>Keyboard</b><small>Type headings, then tap a cell and type</small>',()=>{T.mode='k';T.s=3;tzDraw()},'tzc');
+  btn(g,'<span class="ic">📊</span><b>Continuous data</b><small>Class intervals (0–10, 10–20 …) with the mid-value formula</small>',()=>{T.mode='c';T.s=3;tzDraw()},'tzc');
   const b=el('div','tzb');btn(b,'← Back',()=>{T.s=1;tzDraw()});btn(b,'Cancel',tzClose)}
+ else if(T.mode==='c'){el('div','tzq','Continuous data <small style="font-weight:400;opacity:.7">(class intervals)</small>');const ci=T.ci,hl=el('div','tzhl');
+  const num=(lab,k)=>{const w=el('label','',`<span>${lab}</span>`,hl),i=el('input','',null,w);i.type='number';i.step='any';i.inputMode='decimal';i.value=ci[k];i.autocomplete='off';i.oninput=()=>{ci[k]=i.value}};
+  num('First lower limit','a');num('Class width','w');num('Number of classes','n');
+  const op=el('div','tzb');op.style.flexWrap='wrap';op.style.justifyContent='flex-start';
+  const ck=(lab,k,f)=>btn(op,(ci[k]?'☑ ':'☐ ')+lab,()=>{ci[k]=ci[k]?0:1;f&&f();tzDraw()},ci[k]?'on':'');
+  ck('f (frequency)','f',()=>{if(!ci.f){ci.fx=0;ci.cf=0}});ck('x (mid-value)','x',()=>{if(!ci.x)ci.fx=0});ck('fx','fx',()=>{if(ci.fx){ci.f=1;ci.x=1}});ck('c.f. (cumulative)','cf',()=>{if(ci.cf)ci.f=1});ck('“Class interval” heading','g');
+  const hs=['Lower','Upper'];if(ci.f)hs.push('f');if(ci.x)hs.push('x (mid)');if(ci.fx&&ci.f&&ci.x)hs.push('fx');if(ci.cf&&ci.f)hs.push('c.f.');
+  el('div','tznote',`Columns: ${hs.map((h,i)=>colName(i)+' '+h).join(' · ')}<br>Mid-value x = (Lower + Upper) ÷ 2 · each Lower = the Upper above it · Σf and Σfx appear at the bottom. Everything can be edited later.`);
+  const b=el('div','tzb');btn(b,'← Back',()=>{T.s=2;tzDraw()});btn(b,'✔ Create table',tzMakeCont,'on')}
  else{el('div','tzq','Column headings <small style="font-weight:400;opacity:.7">(any letters, or tap a symbol)</small>');
   while(T.h.length<T.c)T.h.push('');let last=null;const hl=el('div','tzhl');
   for(let c=0;c<T.c;c++){const w=el('label','',`<span>${colName(c)}</span>`,hl),i=el('input','',null,w);i.value=T.h[c];i.placeholder=['e.g. x','e.g. f','e.g. fx','e.g. x²','e.g. |x − x̄|'][c]||'heading';i.autocomplete='off';i.enterKeyHint=c<T.c-1?'next':'done';
    i.oninput=()=>{const p=i.selectionStart,o=i.value.length,v=prettyH(i.value);if(v!==i.value){i.value=v;const np=Math.max(0,p-(o-v.length));i.setSelectionRange(np,np)}T.h[c]=v};
    i.onfocus=()=>last=i;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=hl.querySelectorAll('input')[c+1];if(n)n.focus();else tzMake('k')}}}
   const sb=el('div','tzsym');symBtns(sb,()=>last||hl.querySelector('input'));
+  const gb=el('div','tzb');btn(gb,'⫴ Sub-headings'+(T.gh.length?' ('+T.gh.length+')':'')+' (optional)',tzGroups,'lnk');
   const b=el('div','tzb');btn(b,'← Back',()=>{T.s=2;tzDraw()});btn(b,'✔ Create table',()=>tzMake('k'),'on');
   setTimeout(()=>{const f=hl.querySelector('input');if(f&&tz&&tz.s===3)f.focus()},60)}}
 function tzMake(mode){const T=tz;if(!T)return;tzClose();snap();const W=T.c;
  const d=[mode==='k'?T.h.slice(0,W).map(s=>String(s||'').trim()):E5(W),...Array.from({length:T.r},()=>E5(W))];
- const o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:mode==='k'?['sum']:[],nf:'p',tc:null,nt:[],c:color,sl:1,wr:mode==='m'?1:0,z:1};
+ const o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:mode==='k'?['sum']:[],nf:'p',tc:null,nt:[],c:color,sl:1,wr:mode==='m'?1:0,z:1,gh:(T.gh||[]).some(g=>g.c<W)?(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)})):undefined};
  pushO(o);refreshObj(o,true);if(!T.pos)centerObj(o);save();
  if(mode==='m'){setTool('pen');toast('Empty table ready: write in it with the marker.',3000)}
  else{tbEdit(o,1,0);setTimeout(tbPos,380);setTimeout(tbPos,900)}ui()}
+function tzGroups(){const T=tz;if(!T)return;const W=T.c,ps={d:[Array.from({length:W},(_,c)=>T.h[c]||'')],hd:1,gh:(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)}))};ghOpen(ps,()=>{T.gh=ps.gh||[];tzDraw()})}
+// continuous data: Lower | Upper | f | x (mid) | fx | c.f., with the mid-value formula and each Lower taken from the Upper above it
+function tzMakeCont(){const T=tz;if(!T)return;const ci=T.ci,a=parseFloat(ci.a),w=parseFloat(ci.w),n=Math.max(1,Math.min(40,parseInt(ci.n)||5));
+ if(!isFinite(a)||!(w>0)){toast('Enter a first lower limit and a class width bigger than 0.',3200);return}
+ tzClose();snap();const hs=['Lower','Upper'];let cf=-1,cx=-1,cfx=-1,cc=-1;
+ if(ci.f){cf=hs.length;hs.push('f')}if(ci.x){cx=hs.length;hs.push('x (mid)')}if(ci.fx&&ci.f&&ci.x){cfx=hs.length;hs.push('fx')}if(ci.cf&&ci.f){cc=hs.length;hs.push('c.f.')}
+ const W=hs.length,L=colName,nm=v=>String(Math.round(v*1e6)/1e6),d=[hs];
+ for(let i=0;i<n;i++){const R=i+2,row=E5(W);row[0]=i===0?nm(a):`=B${R-1}`;row[1]=nm(a+w*(i+1));if(cx>=0)row[cx]=`=(A${R}+B${R})/2`;if(cfx>=0)row[cfx]=`=${L(cf)}${R}*${L(cx)}${R}`;if(cc>=0)row[cc]=i===0?`=${L(cf)}${R}`:`=${L(cc)}${R-1}+${L(cf)}${R}`;d.push(row)}
+ const tc=[cf,cfx].filter(q=>q>=0),o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:cf>=0?['sum']:[],nf:'p',tc:tc.length?tc:null,nt:cc>=0?[cc]:[],c:color,sl:1,wr:0,z:0,gh:(T.gh||[]).some(g=>g.c<W)?(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)})):(ci.g?[{c:0,n:2,t:'Class interval'}]:undefined)};
+ pushO(o);refreshObj(o,true);if(!T.pos)centerObj(o);save();tbEdit(o,1,cf>=0?cf:0);setTimeout(tbPos,380);setTimeout(tbPos,900);ui();toast('Type the frequencies (f). The mid-values and totals work themselves out.',4500)}
 // ---------- typing in the table on the board: tap a cell, type; Enter goes down the column, then to the top of the next column
 let te=null,tbKb='n';
 const tbDiv=o=>[...objs.children].find(d=>d._o===o),tbIn=()=>$('#tbin');
 function tbEdit(o,r,c){if(tz)tzClose();if(te&&te.o!==o)tbDone();if(tool!=='hand')setTool('hand');
  if(!te)te={o,r:0,c:0,sn:false,ops:false,py:-1};selected=null;showSel();if(optsOpen){optsOpen=false;optsUI()}
  te.r=Math.max(0,Math.min(r??(o.hd?1:0),o.d.length-1));te.c=Math.max(0,Math.min(c??0,o.d[0].length-1));tbRender();tbFocus()}
+const tbCellOf=d=>te.fe?d.querySelector(te.fe.key==='lab'?`[data-fk="${te.fe.k}"][data-lab="1"]`:`[data-fk="${te.fe.k}"][data-fc="${te.fe.key}"]:not([data-lab])`):d.querySelector(`[data-r="${te.r}"][data-c="${te.c}"]`);
 function tbRender(nc){if(!te)return;const o=te.o,d=tbDiv(o);if(!d)return;d.innerHTML=tbHTML(o);d.classList.add('tbed');
- const cur=d.querySelector(`[data-r="${te.r}"][data-c="${te.c}"]`);if(cur)cur.classList.add('cur');
+ const cur=tbCellOf(d);if(cur)cur.classList.add('cur');
  if(nc!=null)d.querySelectorAll(`[data-c="${nc}"],[data-fc="${nc}"]`).forEach((x,i)=>{x.classList.add('nc');x.style.setProperty('--d',i*40+'ms')})}
 const tbSnap=()=>{if(te&&!te.sn){snap();te.sn=te.ch=true}},tbSaveSoon=()=>{clearTimeout(tbSaveSoon.t);tbSaveSoon.t=setTimeout(save,700)};
 // numbers keypad for numbers, letters keypad for headings and text columns (switch with 123 / abc)
 function tbTextCol(o,c){for(let r=o.hd?1:0;r<o.d.length;r++){const s=String(o.d[r][c]??'').trim();if(s&&s[0]!=='='&&!/^[-+]?(\d[\d,]*)?\.?\d+(e[-+]?\d+)?%?$/i.test(s))return true}return false}
-function tbFocus(){if(!te)return;const i=tbIn();if(te.fb&&te.r===0&&te.c===te.fb.c){i.blur();i.style.display='none';tbtUI();tbPos();return}const o=te.o,hdr=o.hd&&te.r===0,m=hdr||tbKb==='t'||(tbKb==='n'&&tbTextCol(o,te.c))?'text':'decimal';
+function tbFocus(){if(!te)return;const i=tbIn();
+ if(te.fe){i.value=(te.o.fx&&te.o.fx[te.fe.k+':'+te.fe.key])||ftAuto(te.o,te.fe.k,te.fe.key);i.inputMode='text';i.enterKeyHint='done';i.style.textAlign='left';i.style.fontWeight='700';i.style.display='block';tbPos();i.focus({preventScroll:true});try{i.setSelectionRange(i.value.length,i.value.length)}catch{}te.sn=false;tbtUI();return}if(te.fb&&te.r===0&&te.c===te.fb.c){i.blur();i.style.display='none';tbtUI();tbPos();return}const o=te.o,hdr=o.hd&&te.r===0,m=hdr||tbKb==='t'||(tbKb==='n'&&tbTextCol(o,te.c))?'text':'decimal';
  i.value=String(o.d[te.r]?.[te.c]??'');if(i.inputMode!==m){if(document.activeElement===i)i.blur();i.inputMode=m}i.enterKeyHint='next';
  i.style.textAlign=hdr?'center':'left';i.style.fontWeight=hdr?'700':'400';i.style.display='block';tbPos();i.focus({preventScroll:true});const L=i.value.length;try{i.setSelectionRange(L,L)}catch{}te.sn=false;tbtUI()}
-function tbPos(){if(!te||tbPos.busy)return;const i=tbIn(),d=tbDiv(te.o);if(!d){tbClose();return}const cell=d.querySelector(`[data-r="${te.r}"][data-c="${te.c}"]`);if(!cell)return;
+function tbPos(){if(!te||tbPos.busy)return;const i=tbIn(),d=tbDiv(te.o);if(!d){tbClose();return}const cell=tbCellOf(d);if(!cell)return;
  let r=cell.getBoundingClientRect();const vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight,top=($('#tbt').getBoundingClientRect().bottom||60)+8;
  // keep the cell on screen: above the phone keyboard and below the table toolbar
  let dx=0,dy=0;if(r.bottom>vh-10)dy=vh-10-r.bottom;else if(r.top<top)dy=top-r.top;if(r.right>innerWidth-8)dx=Math.max(innerWidth-8-r.right,8-r.left);else if(r.left<8)dx=8-r.left;
  if(dx||dy){tbPos.busy=1;ox+=dx;oy+=dy;viewChanged();tbPos.busy=0;r=cell.getBoundingClientRect()}
  const fs=parseFloat(getComputedStyle(d).fontSize)*Z,cs=getComputedStyle(d).color;
  Object.assign(i.style,{left:r.left+'px',top:r.top+'px',width:Math.max(r.width,70)+'px',height:Math.max(r.height,30)+'px',fontSize:Math.max(14,fs)+'px',color:cs})}
-function tbGo(r,c){if(!te)return;if(te.fb&&!(r===0&&c===te.fb.c)){te.fb=null;if(te.ops==='b')te.ops=false}te.r=r;te.c=c;tbRender();tbFocus()}
+function tbGo(r,c){if(!te)return;te.fe=null;if(te.fb&&!(r===0&&c===te.fb.c)){te.fb=null;if(te.ops==='b')te.ops=false}te.r=r;te.c=c;tbRender();tbFocus()}
 function tbNext(){const o=te.o,W=o.d[0].length,H=o.d.length,r0=o.hd?1:0;let{r,c}=te;
  if(o.hd&&r===0){if(c<W-1)c++;else{r=r0;c=0}}
  else if(r<H-1)r++;else if(c<W-1){r=r0;c++}else{toast('That was the last cell. ＋ Row adds more rows; ✔ Done when finished.',2800);return}
  tbGo(r,c)}
 function tbClose(){if(!te)return;const o=te.o,d=tbDiv(o);te=null;const i=tbIn();i.blur();i.style.display='none';$('#tbt').style.display='none';if(d){d.classList.remove('tbed');d.innerHTML=tbHTML(o)}}
 function tbDone(){if(!te)return;const o=te.o,sn=te.ch;tbClose();if(sn){clearTimeout(tbSaveSoon.t);save()}if(tool==='hand'&&P().o.includes(o)){selected=o;showSel()}ui()}
-// tapping inside the table while typing: a cell moves there; a Σ cell is removed (its label removes the whole Σ row)
+// tapping inside the table while typing: a cell moves there; a Σ cell opens for typing your own text
 function tbTap(e){const t=e.target.closest&&e.target.closest('td,th');if(!t||!te)return;const o=te.o;
  if(t.dataset.gh!=null){tbIn().blur();ghOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap());return}
-  if(t.dataset.fk){const k=t.dataset.fk;tbSnap();
-  if(t.dataset.lab){o.fs=tbFs(o).filter(x=>x!==k);toast(k==='sum'?'Σ row removed. Tap Σ in the table toolbar to bring it back.':'Row removed.',2600)}
-  else{const c=+t.dataset.fc;o.nt=[...new Set([...(o.nt||[]),c])];toast('Σ removed for that column. Tap Σ in the table toolbar to bring all back.',2600)}
-  tbRender();tbFocus();tbSaveSoon();return}
+  if(t.dataset.fk){te.fb=null;if(te.ops==='b')te.ops=false;te.fe={k:t.dataset.fk,key:t.dataset.lab?'lab':+t.dataset.fc};tbRender();tbFocus();return}
  if(t.dataset.r!=null)tbGo(+t.dataset.r,+t.dataset.c)}
 function tbAddRow(o,r){const src=o.d[r];o.d.splice(r+1,0,src.map(s=>String(s)[0]==='='&&!(o.hd&&r===0)?shiftRefs(String(s),1):''));
  for(let q=r+2;q<o.d.length;q++)o.d[q]=o.d[q].map(s=>String(s)[0]==='='?String(s).replace(/(\$?)([A-Za-z]{1,2})(\$?)(\d+)/g,(m,a,c,b,n)=>b||+n<r+2?m:a+c+(+n+1)):s);growRanges(o)}
@@ -1324,7 +1350,13 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
   mk(r1,'🧮 Column maths',()=>{if(te.ops){te.ops=false;te.fb=null;tbtUI();tbPos();return}te.tgt=null;te.ops='t';tbtUI()},'Work out a column with a formula: in a new column or in one you already have',te.ops);
  if(!hdr)mk(r1,tbKb==='t'?'abc':'123',()=>{tbKb=tbKb==='t'?'d':'t';tbFocus()},'Switch keyboard: numbers or letters');
  mk(r1,'⋯ More',()=>{tbDone();openTable(o)},'Number style, colour, statistics, templates …');
- if(te.ops==='b'&&te.fb){const fb=te.fb,r2=row('ops');lb(r2,fb.ex?'Column <b>'+colName(fb.c)+'</b> =':'New column =');
+ if(te.fe){const fe=te.fe,r2=row('ops');lb(r2,'Σ text · '+(fe.key==='lab'?'first box':'column <b>'+colName(fe.key)+'</b>'));
+   mk(r2,'{v} number',()=>{const i=tbIn(),a=i.selectionStart??i.value.length,z=i.selectionEnd??a;i.setRangeText('{v}',a,z,'end');i.dispatchEvent(new Event('input'));i.focus({preventScroll:true})},'Put the live number here');
+   mk(r2,'↺ Normal',()=>{tbSnap();const key=fe.k+':'+fe.key;if(o.fx){delete o.fx[key];if(!Object.keys(o.fx).length)o.fx=undefined}tbRender();tbFocus();tbSaveSoon()},'Back to the normal Σ text');
+   mk(r2,'🗑 Remove Σ',()=>{tbSnap();if(fe.key==='lab')o.fs=tbFs(o).filter(x=>x!==fe.k);else o.nt=[...new Set([...(o.nt||[]),fe.key])];te.fe=null;tbRender();tbFocus();tbSaveSoon();toast(fe.key==='lab'?'Row removed. Tap Σ in the table toolbar to bring it back.':'Σ removed for that column. Tap Σ in the table toolbar to bring all back.',2600)},'Remove this Σ cell (or the whole row if this is its first box)');
+   mk(r2,'✔ Done',()=>{te.fe=null;tbRender();tbFocus()},'Finish this footer text').classList.add('done');
+   const r3=row('sym');lb(r3,'Symbols:');symBtns(r3,tbIn)}
+  else if(te.ops==='b'&&te.fb){const fb=te.fb,r2=row('ops');lb(r2,fb.ex?'Column <b>'+colName(fb.c)+'</b> =':'New column =');
   const pv=document.createElement('span');pv.className='fbp';pv.textContent=fb.tok.length?fb.tok.map(t=>t.d).join(' ').replace(/ ([²³ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,'$1').replace(/\( /g,'(').replace(/ \)/g,')').replace(/\| /g,'|').replace(/ \|/g,'|'):'tap columns and signs below';r2.appendChild(pv);
   mk(r2,'⌫',()=>{if(fb.tok.length){tbSnap();fb.tok.pop();fbApply();tbtUI()}},'Remove the last item');
   mk(r2,'Clear',()=>{tbSnap();fb.tok=[];fbApply();tbtUI()});
@@ -1359,7 +1391,7 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
    mk(r2,'↺ Auto',()=>{tbSnap();o.cw=null;tbRender();tbFocus();tbSaveSoon()},'Automatic widths for all columns again');
    mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close');lb(r2,'Tap any cell to choose another column')}
   else if(hdr){const r2=row('sym');lb(r2,'Symbols:');symBtns(r2,tbIn)}
- else{const r2=row('hint');lb(r2,'Type, then <b>Enter</b> ↓ · tap any cell · tap a <b>Σ</b> cell to remove it')}}
+ else{const r2=row('hint');lb(r2,'Type, then <b>Enter</b> ↓ · tap any cell · tap a <b>Σ</b> cell to type your own text in it')}}
 
 // ---------- formula builder: a new column made from earlier columns (c1, c2, c3 …) with + − × ÷ powers roots modulus, shown in maths notation
 const bnm=(o,q)=>o.hd&&String(o.d[0][q]||'').trim()&&!te?.fb?.skip?String(o.d[0][q]).trim():'c'+(q+1);
@@ -1377,9 +1409,9 @@ function fbStartEx(o,c){te.fb={c,tok:[],ex:1,old:o.d.map(r=>r[c]),oldTc:o.tc?[..
 function fbAdd(t){tbSnap();te.fb.tok.push(t);fbApply();tbtUI()}
 // the typing box sits exactly over the cell being filled
 (()=>{const i=document.createElement('input');i.id='tbin';i.autocomplete='off';i.spellcheck=false;document.body.appendChild(i);
- i.oninput=()=>{if(!te)return;const o=te.o;let v=i.value;const p=i.selectionStart,L=v.length,w=prettyH(v);if(w!==v){i.value=v=w;const np=Math.max(0,p-(L-w.length));i.setSelectionRange(np,np)}
+ i.oninput=()=>{if(!te)return;const o=te.o;let v=i.value;if(te.fe){tbSnap();const key=te.fe.k+':'+te.fe.key;o.fx=o.fx||{};if(v.trim()==='')delete o.fx[key];else o.fx[key]=v;if(!Object.keys(o.fx).length)o.fx=undefined;tbRender();tbPos();tbSaveSoon();return}const p=i.selectionStart,L=v.length,w=prettyH(v);if(w!==v){i.value=v=w;const np=Math.max(0,p-(L-w.length));i.setSelectionRange(np,np)}
   tbSnap();o.d[te.r][te.c]=v;tbRender();tbPos();if(o.hd&&te.r===0&&te.ops)tbtUI();tbSaveSoon()};
- i.onkeydown=e=>{if(!te)return;if(e.key==='Enter'||(e.key==='Tab'&&!e.shiftKey)){e.preventDefault();tbNext()}else if(e.key==='Escape'){e.preventDefault();tbDone()}
+ i.onkeydown=e=>{if(!te)return;if(te.fe){if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();te.fe=null;tbRender();tbFocus()}else if(e.key==='Escape'){e.preventDefault();tbDone()}return}if(e.key==='Enter'||(e.key==='Tab'&&!e.shiftKey)){e.preventDefault();tbNext()}else if(e.key==='Escape'){e.preventDefault();tbDone()}
   else if(e.key==='ArrowDown'&&te.r<te.o.d.length-1){e.preventDefault();tbGo(te.r+1,te.c)}else if(e.key==='ArrowUp'&&te.r>0){e.preventDefault();tbGo(te.r-1,te.c)}};
  const b=document.createElement('div');b.id='tbt';document.body.appendChild(b);
  const re=()=>{if(te)tbPos()};addEventListener('resize',re);if(window.visualViewport)visualViewport.addEventListener('resize',re);
@@ -1691,11 +1723,22 @@ function openSearch(){$('#sq').style.display='flex';if(sqLoaded)return;sqLoaded=
  const g=document.createElement('script');g.async=true;g.src='https://cse.google.com/cse.js?cx=56739c8f2a2c34d0c';
  g.onerror=()=>{sqLoaded=0;$('#sqmsg').textContent='Search needs an internet connection. Check the connection and press 🔎 Search again.'};document.head.appendChild(g)}
 function closeSearch(){$('#sq').style.display='none'}
-// a YouTube video or playlist result opens and plays inside the board; every other result keeps opening in a new tab
+// results: YouTube plays inside the board; a PDF becomes board pages you can write on; a picture is added to the board; news and other pages ask you where to open them
+let lkU='';
+function lkClose(){$('#lkd').style.display='none'}
+function lkGo(how){const u=lkU;lkClose();if(!u)return;if(how==='tab')window.open(u,'_blank','noopener');else{closeSearch();openUrl(u)}}
+async function sqLink(u){const clean=u.split(/[?#]/)[0];
+ if(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|playlist\?(?:.*&)?list=)|youtu\.be\/)[\w-]+/i.test(u)){closeSearch();openUrl(u)}
+ else if(/\.pdf$/i.test(clean)){closeSearch();toast('Opening the PDF…',0);let nm='file.pdf';try{nm=decodeURIComponent(clean.split('/').pop())||nm}catch{}
+  try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();openPdf(new File([b],nm,{type:'application/pdf'}))}catch{toast('Showing the PDF in a viewer. If it stays blank, use ↗ Open outside.',6000);openUrl('https://docs.google.com/viewer?embedded=true&url='+encodeURIComponent(u))}}
+ else if(/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(clean)){closeSearch();toast('Adding the picture…',0);try{const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;openImage(b)}catch{toast('Showing the picture in a window. If it stays blank, use ↗ Open outside.',5000);openUrl(u)}}
+ else{lkU=u;$('#lku').textContent=u;$('#lkd').style.display='flex'}}
 $('#sq').addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;let u=a.dataset.ctorig||a.href||'';const g=u.match(/^https?:\/\/(?:www\.)?google\.[^/]+\/url\?(?:.*&)?(?:q|url)=([^&]+)/i);if(g){try{u=decodeURIComponent(g[1])}catch{}}
- if(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|playlist\?(?:.*&)?list=)|youtu\.be\/)[\w-]+/i.test(u)){e.preventDefault();e.stopPropagation();closeSearch();openUrl(u)}},true);
-function sqVideos(){const i=$('#sqbox input.gsc-input'),q=(i&&i.value||'').replace(/^\s*site:youtube\.com\s*/i,'').trim();if(!q){toast('Type what you want to watch first.',2200);return}
- try{google.search.cse.element.getElement('sq').execute('site:youtube.com '+q)}catch{toast('Search is still loading or offline. Wait a moment and try again.',2600)}}
+ if(!/^https?:\/\//i.test(u)||/^https?:\/\/(?:www\.)?google\.[^/]+\//i.test(u))return;e.preventDefault();e.stopPropagation();sqLink(u)},true);
+function sqQuery(f){const i=$('#sqbox input.gsc-input'),q=(i&&i.value||'').replace(/^\s*site:youtube\.com\s*/i,'').replace(/\s*filetype:pdf\s*$/i,'').trim();if(!q){toast('Type what you want to find first.',2200);return}
+ try{google.search.cse.element.getElement('sq').execute(f(q))}catch{toast('Search is still loading or offline. Wait a moment and try again.',2600)}}
+function sqVideos(){sqQuery(q=>'site:youtube.com '+q)}
+function sqPdf(){sqQuery(q=>q+' filetype:pdf')}
 
 // ---------- table extras: your own text in the Σ rows, group headings over columns, adjustable column widths
 let ftS=null,ftSymDone=0,ghS=null,ghSymDone=0;
