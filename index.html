@@ -124,7 +124,12 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 #gd .card{width:min(760px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#gd .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-12px;margin:-12px -12px 0;padding:12px;background:var(--ui);z-index:2;border-bottom:1px solid var(--bd)}#gd .gh b{font-size:19px}
 #gd details{border:1px solid var(--bd);border-radius:12px;padding:0 12px;background:var(--ui2)}#gd summary{cursor:pointer;font-weight:700;font-size:16px;padding:13px 0;list-style:none}#gd summary::-webkit-details-marker{display:none}#gd summary::before{content:'▸  '}#gd details[open]>summary::before{content:'▾  '}
 #gd ul,#gd ol{margin:2px 0 12px;padding-left:20px;line-height:1.5;font-size:15px}#gd li{margin-bottom:9px}#gd p{margin:4px 0 10px;line-height:1.5;font-size:15px}#gd .r{display:block;margin-top:3px;padding-left:9px;border-left:3px solid var(--ac);font-size:14px;opacity:.95}
-#sq .card{width:min(860px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#sq .gh{display:flex;align-items:center;justify-content:space-between;gap:8px}#sq .gh b{font-size:19px}#sqbox{min-height:60px;background:#fff;border-radius:10px;padding:4px}</style></head><body data-tool="pen">
+#sq .card{width:min(860px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#sq .gh{display:flex;align-items:center;justify-content:space-between;gap:8px}#sq .gh b{font-size:19px}#sqbox{min-height:60px;background:#fff;border-radius:10px;padding:4px}.tb.fw{table-layout:fixed}.tb.fw td,.tb.fw th{min-width:0;overflow:hidden;text-overflow:ellipsis}.tb th.gz{border:none;background:none}.tb tr.gr th[data-gh]{cursor:pointer}
+#ftd .card,#ghd .card{width:min(680px,100%);max-height:94%}.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-12px;margin:-12px -12px 0;padding:12px;background:var(--ui);z-index:2;border-bottom:1px solid var(--bd)}.mh b{font-size:18px}
+.ftn{font-size:14px;line-height:1.45;opacity:.9;margin:6px 0}.ftk{font-weight:700;margin:12px 0 4px}.ftr{display:flex;align-items:center;gap:8px;margin:5px 0}.ftr span{flex:0 0 34%;font-size:13px;opacity:.85}
+#ftl input,#ghl input{flex:1;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--ui2);color:inherit;font:inherit;font-size:16px}
+.ghr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px;border:1px solid var(--bd);border-radius:10px}.ghr>input{flex:1 1 100%}.ghs{font-size:13px}.ghs select{max-width:44vw}.ghn{opacity:.7;margin:10px 0}
+</style></head><body data-tool="pen">
 <div id="splash" title="Tap to start"><div class="sc"><div id="sph">MP</div><div class="k">A project of</div><div class="n">Madhav Poudyal</div>
 <div class="r">Mathematics Teacher<br>Manakamana Secondary School<br>Birtamode-01, Jhapa</div><div class="e">✉ madhavpoudyal1234@gmail.com</div><div class="t">Math Smartboard · tap to start</div></div></div>
 <iframe id="frame" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
@@ -228,7 +233,9 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <ul>
 <li><b>▦ Table</b> – opens a step-by-step helper.<span class="r">Step 1: choose how many rows and columns with + and −. (Or tap 📋 Ready-made for a frequency table, journal, ledger or trial balance.) Step 2: choose ✏️ <b>Marker</b> (empty cells you write in by hand) or ⌨️ <b>Keyboard</b> (you type headings, then tap a cell and type). A table appears on the board that you can move and resize with 👆 Move.</span></li>
 <li><b>Typing in cells</b> – tap a cell and type. Formulas start with <b>=</b>, for example <b>=A2+B2</b> or <b>=sum(A2:A6)</b>. The answer shows in the cell.</li>
-<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>🧮 Column maths</b> makes a new column from another (for example x²).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>✎ Σ text</b> lets you write your own letters or symbols in that row (for example <b>N = Σf = {v}</b>, where <b>{v}</b> is the live number); <b>⫴ Group</b> puts a heading over several columns; <b>↔ Width</b> makes the chosen column narrower or wider; <b>🧮 Column maths</b> works out a column from other columns: you choose a <b>＋ New column</b> or one you already have (its old contents are replaced; ↶ brings them back).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li><b>Group headings</b> – tap <b>⫴ Group</b>, then ＋ Add group. Type the name (for example Marks), and choose its first and last column. Your normal heading row becomes the sub-headings (Theory, Practical). Tap a group heading to change it later.</li>
+<li><b>Column width</b> – tap <b>↔ Width</b>, tap any cell in the column, then ◀ Narrower or Wider ▶. <b>↺ Auto</b> returns all columns to automatic widths. You can do this any time by double-tapping the table with 👆 Move.</li>
 <li>The Table button is not available inside Geometry or while a web page is open.</li>
 </ul>
 </details>
@@ -270,7 +277,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
  <br>• <b>PDF:</b> every page (up to 80) becomes a board page you can write on. Use ‹ › to turn pages. <b>🗑 Remove PDF</b> (bottom bar) takes the PDF pages away. Needs internet the first time to load the PDF reader.
  <br>• <b>Video or audio:</b> opens in a player on the board.
  <br>• <b>.html page:</b> opens the page inside the board.</li>
-<li><b>🔎 Search</b> – opens a Google search box. Type your words and press Enter.<span class="r">What happens: a YouTube video result opens inside the board. Any other result opens in a new browser tab (most websites do not allow being shown inside the board). Needs internet.</span></li>
+<li><b>🔎 Search</b> – opens a Google search box. Type your words and press Enter.<span class="r">What happens: tap <b>▶ Videos only (YouTube)</b> to search only YouTube. A YouTube video or playlist result plays inside the board. Any other result opens in a new browser tab (most websites do not allow being shown inside the board). Needs internet.</span></li>
 <li><b>🌐 Web</b> – paste a web address or a YouTube link.<span class="r">What happens: it opens inside the board. Some sites refuse to open this way; if it stays blank use <b>↗ Open outside</b>.</span></li>
 <li><b>While a page is open, a small bar appears:</b>
  <br><b>🖱️ Use page</b> – your touches go to the page itself (scroll, click, play).
@@ -321,7 +328,15 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <div style="text-align:right"><button class="on" onclick="$('#gd').style.display='none'">✖ Close guide</button></div>
 </div></div>
 <div id="sq" class="modal" onclick="if(event.target===this)closeSearch()"><div class="card" id="sqc"><div class="gh"><b>🔎 Search</b><button class="on" onclick="closeSearch()">✖ Close</button></div>
-<div id="sqmsg" style="font-size:14px;opacity:.85">Type what you want to find and press Enter. YouTube videos open inside the board; other results open in a new tab.</div><div id="sqbox" class="gcse-search"></div></div></div>
+<div id="sqmsg" style="font-size:14px;opacity:.85">Type what you want to find and press Enter. YouTube videos play inside the board; other results open in a new tab. Tap ▶ Videos only to search just YouTube.</div><div class="bar2" style="margin:6px 0"><button onclick="sqVideos()" title="Search only YouTube; the video plays inside the board">▶ Videos only (YouTube)</button></div><div id="sqbox" class="gcse-search"></div></div></div>
+<div id="ftd" class="modal"><div class="card" id="ftc"><div class="mh"><b>✎ Σ row text</b><button onclick="ftClose()">Cancel</button></div>
+<div class="ftn">Write any letters or symbols you want in the Σ rows, for example <code>N = Σf = {v}</code> or <code>Σfx = {v} cm</code>. <b>{v}</b> is the live number, so keep it where the number should appear. Leave a box unchanged to keep the normal Σ text.</div>
+<div id="ftsym" class="bar2"></div><div id="ftl"></div>
+<div class="bar2 end"><button onclick="ftReset()">↺ Reset</button><button class="on" onclick="ftSave()">✔ Save</button></div></div></div>
+<div id="ghd" class="modal"><div class="card" id="ghc"><div class="mh"><b>⫴ Group headings</b><button onclick="ghClose()">Cancel</button></div>
+<div class="ftn">A group heading sits above several columns, for example <b>Marks</b> above <b>Theory</b> and <b>Practical</b>. Your normal heading row becomes the sub-headings. For each group, type its name and choose its first and last column.</div>
+<div id="ghsym" class="bar2"></div><div id="ghl"></div>
+<div class="bar2 end"><button onclick="ghAdd()">＋ Add group</button><button class="on" onclick="ghSave()">✔ Save</button></div></div></div>
 <div id="camdlg"><div id="card"><b>📷 Camera could not start</b><div id="camtxt"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="camclose">Close</button><button id="camretry" class="on">Try again</button></div></div></div>
 <div id="cam"><div id="camh" title="Live view only. Nothing is recorded, stored or sent. Double-tap here for small / large."><span>📷</span><span><button id="copt" title="Show / hide camera options">⚙</button><button id="cban" title="Banner: show only the picture, resize freely">▭</button><button id="cfront" title="Switch front / back camera">🔄</button><button id="crot" title="Rotate picture 90°">⟳</button><button id="cflip" title="Flip left/right">⇋</button><button id="cbig" title="Small / large window">⤢</button><button id="cmin" title="Minimise">–</button><button id="cx" title="Turn camera off">✖</button></span></div>
 <div id="cbox"><video id="cvid" autoplay playsinline muted></video><div id="crt" title="Drag down to crop the top of the picture · double-tap to restore"></div><button id="cbx" title="Back to the normal window">⤢</button></div>
@@ -501,8 +516,8 @@ function enterFrame(kind){loadFrame(kind);$('#frame').style.display='block';if(!
 function openMedia(f){const u=URL.createObjectURL(f),v=/^audio\//.test(f.type)?'audio':'video';
  pageSrc=`<!doctype html><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh"><${v} src="${u}" controls autoplay playsinline style="max-width:100%;max-height:100%;${v==='audio'?'width:80%':''}"></${v}></body>`;enterFrame('media')}
 function openUrl(raw){let u=(raw||'').trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
- const yt=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i);if(yt)u='https://www.youtube.com/embed/'+yt[1]+'?rel=0&playsinline=1';
- pageUrl=u;enterFrame('url');toast(yt?'Video opened. If it will not play here, use ↗ Open outside.':'Some websites refuse to open inside other pages. If it stays blank, use ↗ Open outside.',5000)}
+ const yt=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i);if(yt)u='https://www.youtube.com/embed/'+yt[1]+'?rel=0&playsinline=1';const pl=!yt&&u.match(/youtube\.com\/playlist\?(?:.*&)?list=([\w-]+)/i);if(pl)u='https://www.youtube.com/embed/videoseries?list='+pl[1]+'&rel=0&playsinline=1';
+ pageUrl=u;enterFrame('url');toast((yt||pl)?'Video opened. If it will not play here, use ↗ Open outside.':'Some websites refuse to open inside other pages. If it stays blank, use ↗ Open outside.',5000)}
 function askUrl(){const u=prompt('Paste a web address or a YouTube link to open inside the board:',pageUrl||'https://');if(u&&u!=='https://')openUrl(u)}
 async function openHtml(f){pageSrc=withHelper(await f.text());$('#frame').style.display='block';loadFrame('html');if(!fr)boardView={ox,oy,Z,hist,redo};fr=true;pageInk={s:[],o:[]};anchors={};paths={};waiting.clear();ox=oy=0;Z=1;hist=[];redo=[];selected=null;renderObjs();setTool('interact')}
 $('#frame').onload=()=>{if(fr){waiting.clear();toPage({sb:'track',paths:Object.keys(paths)});draw()}if(fr)toast('Page loaded. Use the buttons at the top right to switch between using the page and writing on it.',4500)};
@@ -1075,15 +1090,19 @@ const tbFs=o=>o.fs||(o.ft===2?['sum','mean']:o.ft===1?['sum']:[]);
 function tbFoot(o,val,key){const F=FOOT.find(f=>f[0]===key)[2],out=[];for(let c=1;c<o.d[0].length;c++){const n=tbCol(o,val,c);out.push(tbTot(o,val,c)&&n.length?fmtV(F(n),key==='count'?'p':o.nf):'')}return out}
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 // Σ row cells can carry their own name: Σf = 20, Σfx = 570 (switch off with "Σ names")
-function footTxt(o,k,c,v){if(k!=='sum'||o.sl===0||v===''||!o.hd)return v;const h=String(o.d[0][c]||'').trim();return h?(/[\s×÷+−()|]/.test(h)?`Σ(${h}) = ${v}`:`Σ${h} = ${v}`):v}
+const footLab=(o,k,d)=>(o.fx&&o.fx[k+':lab'])||d;
+function footTxt(o,k,c,v){const cu=o.fx&&o.fx[k+':'+c];if(cu)return cu.includes('{v}')?cu.split('{v}').join(v):(v===''?cu:cu+' '+v);if(k!=='sum'||o.sl===0||v===''||!o.hd)return v;const h=String(o.d[0][c]||'').trim();return h?(/[\s×÷+−()|]/.test(h)?`Σ(${h}) = ${v}`:`Σ${h} = ${v}`):v}
 function tbHTML(o,anim){const val=tbCalc(o.d),W=o.d[0].length;let h=`<table class="tb${anim?' anim':''}">`,i=0;
  o.d.forEach((row,r)=>{const em=!(o.hd&&r===0)&&rowEmpty(row);h+=`<tr style="--i:${i++}">`;row.forEach((_,c)=>{const v=val(r,c),tg=o.hd&&r===0?'th':'td';h+=`<${tg} data-r="${r}" data-c="${c}"${typeof v==='number'?' class="n"':''}${v&&v.err&&!em?` title="${esc(v.err)}"`:''}>${em?'':esc(fmtV(v,o.nf))}</${tg}>`});h+='</tr>'});
  tbFs(o).forEach((k,j)=>{const F=FOOT.find(f=>f[0]===k);h+=`<tr class="ft${j?' ft2':''}" style="--i:${i++}">`;
   if(o.z){for(let c=0;c<W;c++){const n=tbCol(o,val,c),on=tbTot(o,val,c)&&n.length&&!(c===0&&k!=='sum');
-    h+=on?`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,fmtV(F[2](n),k==='count'?'p':o.nf)))}</td>`:c===0?`<td data-fc="0" data-fk="${k}" data-lab="1">${k==='sum'?'Total':F[1]}</td>`:'<td></td>'}}
-  else h+=`<td data-fc="0" data-fk="${k}" data-lab="1">${F[1]}</td>`+tbFoot(o,val,k).map((v,c)=>`<td class="n" data-fc="${c+1}" data-fk="${k}">${esc(footTxt(o,k,c+1,v))}</td>`).join('');
+    h+=on?`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,fmtV(F[2](n),k==='count'?'p':o.nf)))}</td>`:c===0?`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,k==='sum'?'Total':F[1]))}</td>`:(o.fx&&o.fx[k+':'+c]?`<td class="n">${esc(footTxt(o,k,c,''))}</td>`:'<td></td>')}}
+  else h+=`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,F[1]))}</td>`+tbFoot(o,val,k).map((v,c)=>`<td class="n" data-fc="${c+1}" data-fk="${k}">${esc(footTxt(o,k,c+1,v))}</td>`).join('');
   h+='</tr>'});
- return h.replace('<table class="tb',`<table class="tb${o.wr?' wr':''}`)+'</table>'}
+ const fw=o.cw&&o.cw.some(Boolean),cwv=c=>(o.cw&&o.cw[c])||6;let gr='';
+ if(o.gh&&o.gh.length){const by={};o.gh.forEach((g,gi)=>{if(g&&g.c>=0&&g.c<W)by[g.c]=[g,gi]});gr='<tr class="gr">';for(let c=0;c<W;){const e=by[c];if(e){const n=Math.max(1,Math.min(e[0].n,W-c));gr+=`<th colspan="${n}" data-gh="${e[1]}">${esc(e[0].t||'')}</th>`;c+=n}else{gr+='<th class="gz"></th>';c++}}gr+='</tr>'}
+ const cg=fw?'<colgroup>'+Array.from({length:W},(_,c)=>`<col style="width:${cwv(c)}em">`).join('')+'</colgroup>':'',tw=Array.from({length:W},(_,c)=>cwv(c)).reduce((a,b)=>a+b,0);
+ return h.replace('<table class="tb',`<table class="tb${o.wr?' wr':''}${fw?' fw':''}`).replace('">',()=>`"${fw?` style="width:${tw}em"`:''}>${cg}${gr}`)+'</table>'}
 const E5=n=>Array.from({length:n},()=>'');
 const TB_TPL={
  freq:{n:'Frequency table (x, f, fx)',d:[['x','f','fx'],['','','=A2*B2'],['','','=A3*B3'],['','','=A4*B4'],['','','=A5*B5'],['','','=A6*B6']],fs:['sum'],nf:'p',tc:[1,2]},
@@ -1120,12 +1139,12 @@ const COLOPS=[
  ['ksub','X − number   (step deviation d = x − A)',1,(X,_,R,k)=>`=${X}-${k}`,(x,y,k)=>`${x} − ${k}`],
  ['kdiv','X ÷ number',1,(X,_,R,k)=>`=${X}/${k}`,(x,y,k)=>`${x} ÷ ${k}`],
  ['log','log X',1,X=>`=LOG(${X})`,x=>`log ${x}`]];
-let tbE=null,colOp={op:'mul',x:0,y:1,k:'10'},tbNewCol=-1;
-function addColOp(){const E=tbE,op=COLOPS.find(o=>o[0]===colOp.op),r0=E.hd?1:0,L=colName,W=E.d[0].length,c=colApply(E,colOp.op,Math.min(colOp.x,W-1),Math.min(colOp.y,W-1),colOp.k);
- tbNewCol=c;E.foc=[r0,c];tbDraw();const w=$('#tbw');w.scrollTo({left:w.scrollWidth,behavior:'smooth'});
- $('#tbst').innerHTML=`✔ New column <b>${L(c)}</b>: ${esc(op[1].split('   ')[0])}. Its cells hold formulas like <code>${esc(E.d[r0][c])}</code>`}
+let tbE=null,colOp={op:'mul',x:0,y:1,k:'10',t:-1},tbNewCol=-1;
+function addColOp(){const E=tbE,op=COLOPS.find(o=>o[0]===colOp.op),r0=E.hd?1:0,L=colName,W=E.d[0].length,c=colApply(E,colOp.op,Math.min(colOp.x,W-1),Math.min(colOp.y,W-1),colOp.k,colOp.t>=W?-1:colOp.t);
+ if(c<0){$('#tbst').innerHTML='⚠ A column cannot be worked out from itself. Choose a different X / Y, or a different column for the result.';return}tbNewCol=c;E.foc=[r0,c];tbDraw();const w=$('#tbw');w.scrollTo({left:w.scrollWidth,behavior:'smooth'});
+ $('#tbst').innerHTML=`✔ ${colOp.t>=0&&colOp.t<W?'Column':'New column'} <b>${L(c)}</b>${colOp.t>=0&&colOp.t<W?' updated':''}: ${esc(op[1].split('   ')[0])}. Its cells hold formulas like <code>${esc(E.d[r0][c])}</code>`}
 function openTable(o){const ed=o&&o.k==='tb',t=TB_TPL.freq;
- tbE={o:ed?o:null,d:(ed?o.d:t.d).map(r=>[...r]),hd:ed?o.hd:1,fs:ed?[...tbFs(o)]:[...t.fs],nf:ed?o.nf:t.nf,tc:ed?(o.tc?[...o.tc]:null):[...t.tc],sl:ed?(o.sl??1):1,nt:ed&&o.nt?[...o.nt]:[],z:ed?o.z:0,wr:ed?o.wr||0:0,c:ed?o.c:color,foc:[1,0],pos:!ed&&o?o:null,ops:false};tbNewCol=-1;
+ tbE={o:ed?o:null,d:(ed?o.d:t.d).map(r=>[...r]),hd:ed?o.hd:1,fs:ed?[...tbFs(o)]:[...t.fs],nf:ed?o.nf:t.nf,tc:ed?(o.tc?[...o.tc]:null):[...t.tc],sl:ed?(o.sl??1):1,nt:ed&&o.nt?[...o.nt]:[],z:ed?o.z:0,wr:ed?o.wr||0:0,gh:ed&&o.gh?o.gh.map(g=>({...g})):[],cw:ed&&o.cw?[...o.cw]:null,fx:ed&&o.fx?{...o.fx}:{},c:ed?o.c:color,foc:[1,0],pos:!ed&&o?o:null,ops:false};tbNewCol=-1;
  tbSymBar();$('#tbd').style.display='flex';$('#tbd .card').classList.remove('pop');void $('#tbd').offsetWidth;$('#tbd .card').classList.add('pop');tbDraw()}
 const shiftRefs=(s,dr)=>s[0]!=='='?s:s.replace(/(\$?)([A-Za-z]{1,2})(\$?)(\d+)/g,(m,a,c,b,r)=>b?m:a+c+(+r+dr));
 // keep  A$2:A$6  style ranges covering every data row after rows are added or removed
@@ -1133,18 +1152,22 @@ const growRanges=E=>{const r0=(E.hd?1:0)+1,rN=E.d.length;E.d.forEach((row,r)=>ro
 function tbDraw(){const E=tbE,bar=$('#tbbar'),g=$('#tbg'),bt=$('#tbbtn'),ops=$('#tbops');bar.innerHTML='';g.innerHTML='';bt.innerHTML='';ops.innerHTML='';const[fr0,fc]=E.foc,W=E.d[0].length;
  const mk=(p,l,f,ti,on)=>{const b=document.createElement('button');b.textContent=l;if(ti)b.title=ti;if(on)b.className='on';b.onclick=f;p.appendChild(b);return b};
  const sel=(p,ti,opts,v,f)=>{const s=document.createElement('select');s.title=ti;opts.forEach(([k,l])=>s.add(new Option(l,k,0,String(k)===String(v))));s.onchange=()=>f(s.value);p.appendChild(s);return s};
- sel(bar,'Start from a ready-made table',[['','📋 Templates…'],...Object.entries(TB_TPL).map(([k,t])=>[k,t.n])],'',v=>{if(!v)return;const t=TB_TPL[v];E.d=t.d.map(r=>[...r]);E.fs=[...t.fs];E.nf=t.nf;E.tc=t.tc?[...t.tc]:null;E.hd=t.hd??1;E.foc=[E.hd,0];tbNewCol=-1;tbDraw()});
+ sel(bar,'Start from a ready-made table',[['','📋 Templates…'],...Object.entries(TB_TPL).map(([k,t])=>[k,t.n])],'',v=>{if(!v)return;const t=TB_TPL[v];E.d=t.d.map(r=>[...r]);E.gh=[];E.cw=null;E.fx={};E.fs=[...t.fs];E.nf=t.nf;E.tc=t.tc?[...t.tc]:null;E.hd=t.hd??1;E.foc=[E.hd,0];tbNewCol=-1;tbDraw()});
  const ew=document.createElement('span');ew.className='ew';ew.innerHTML='✏️ Empty table ';const rs=sel(ew,'Rows',[2,3,4,5,6,7,8,10,12,15].map(n=>[n,n+' rows']),E.wr?E.d.length:5,()=>{}),cs2=sel(ew,'Columns',[2,3,4,5,6,7,8].map(n=>[n,n+' columns']),E.wr?E.d[0].length:3,()=>{});
- mk(ew,'Make',()=>{const R=+rs.value,C=+cs2.value;E.d=Array.from({length:R},()=>E5(C));E.fs=[];E.tc=null;E.wr=1;E.hd=1;E.foc=[0,0];tbNewCol=-1;tbDraw();$('#tbst').innerHTML='✔ Empty table. Tap <b>Insert table</b> and write in it with the marker, or type in the cells here.'},'Blank cells to write in with the marker (or type here)');bar.appendChild(ew);
+ mk(ew,'Make',()=>{const R=+rs.value,C=+cs2.value;E.d=Array.from({length:R},()=>E5(C));E.gh=[];E.cw=null;E.fx={};E.fs=[];E.tc=null;E.wr=1;E.hd=1;E.foc=[0,0];tbNewCol=-1;tbDraw();$('#tbst').innerHTML='✔ Empty table. Tap <b>Insert table</b> and write in it with the marker, or type in the cells here.'},'Blank cells to write in with the marker (or type here)');bar.appendChild(ew);
  mk(bar,'＋ Row',()=>{const r=Math.max(fr0,E.hd?1:0),src=E.d[r]||E.d[E.d.length-1];E.d.splice(r+1,0,src.map(s=>String(s)[0]==='='?shiftRefs(String(s),1):''));
   // rows below the new one move down by one
   for(let q=r+2;q<E.d.length;q++)E.d[q]=E.d[q].map(s=>String(s)[0]==='='?String(s).replace(/(\$?)([A-Za-z]{1,2})(\$?)(\d+)/g,(m,a,c,b,n)=>b||+n<r+2?m:a+c+(+n+1)):s);
   growRanges(E);E.foc=[r+1,fc];E.newRow=r+1;tbDraw()},'Add a row below the selected cell');
  mk(bar,'− Row',()=>{if(E.d.length>1+(E.hd?1:0)){E.d.splice(fr0,1);growRanges(E);E.foc=[Math.min(fr0,E.d.length-1),fc];tbDraw()}},'Delete the selected row');
- mk(bar,'＋ Col',()=>{E.d.forEach(r=>r.splice(fc+1,0,''));if(E.tc)E.tc=E.tc.map(c=>c>fc?c+1:c);E.nt=(E.nt||[]).map(c=>c>fc?c+1:c);E.foc=[fr0,fc+1];tbNewCol=fc+1;tbDraw()},'Add an empty column to the right');
- mk(bar,'− Col',()=>{if(W>1){E.d.forEach(r=>r.splice(fc,1));if(E.tc)E.tc=E.tc.filter(c=>c!==fc).map(c=>c>fc?c-1:c);E.nt=shiftCols(E.nt,fc,-1)||[];E.foc=[fr0,Math.min(fc,W-2)];tbNewCol=-1;tbDraw()}},'Delete the selected column');
+ mk(bar,'＋ Col',()=>{colShift(E,fc+1,1);E.d.forEach(r=>r.splice(fc+1,0,''));if(E.tc)E.tc=E.tc.map(c=>c>fc?c+1:c);E.nt=(E.nt||[]).map(c=>c>fc?c+1:c);E.foc=[fr0,fc+1];tbNewCol=fc+1;tbDraw()},'Add an empty column to the right');
+ mk(bar,'− Col',()=>{if(W>1){colShift(E,fc,-1);E.d.forEach(r=>r.splice(fc,1));if(E.tc)E.tc=E.tc.filter(c=>c!==fc).map(c=>c>fc?c-1:c);E.nt=shiftCols(E.nt,fc,-1)||[];E.foc=[fr0,Math.min(fc,W-2)];tbNewCol=-1;tbDraw()}},'Delete the selected column');
  mk(bar,'⬇ Fill down',()=>{const s=String(E.d[fr0][fc]);for(let r=fr0+1;r<E.d.length;r++)E.d[r][fc]=s[0]==='='?shiftRefs(s,r-fr0):s;tbDraw()},'Copy the selected cell to every row below (formulas adjust their row numbers)');
- mk(bar,'🧮 Column tools',()=>{E.ops=!E.ops;tbDraw()},'Make a new column: x², f×x, |x|, x − x̄, c.f., % …',E.ops);
+ mk(bar,'⫴ Group heading',()=>ghOpen(E,()=>tbDraw()),'Put a heading over several columns (your heading row becomes the sub-headings)');
+  mk(bar,'↔ Narrower',()=>{cwBump(E,E.foc[1],-1);toast('Column '+colName(E.foc[1])+' made narrower. It shows on the board after you tap Insert / Update table.',2200)},'Make the selected column narrower');
+  mk(bar,'↔ Wider',()=>{cwBump(E,E.foc[1],1);toast('Column '+colName(E.foc[1])+' made wider. It shows on the board after you tap Insert / Update table.',2200)},'Make the selected column wider');
+  mk(bar,'↔ Auto',()=>{E.cw=null;toast('Column widths are automatic again.',1800)},'Automatic column widths');
+  mk(bar,'🧮 Column tools',()=>{E.ops=!E.ops;tbDraw()},'Make a new column: x², f×x, |x|, x − x̄, c.f., % …',E.ops);
  mk(bar,'📊 Stats',()=>tbStats(),'Statistics of the selected column');
  mk(bar,E.hd?'☑ Heading row':'☐ Heading row',()=>{E.hd=E.hd?0:1;tbDraw()},'First row is a heading',E.hd);
  sel(bar,'Number style',[['p','12.5'],['m','1,23,456.00 (accounts)']],E.nf,v=>{E.nf=v;tbDraw()});
@@ -1157,15 +1180,17 @@ function tbDraw(){const E=tbE,bar=$('#tbbar'),g=$('#tbg'),bt=$('#tbbtn'),ops=$('
   const lx=document.createElement('span');lx.textContent='X:';ops.appendChild(lx);sel(ops,'Column X',cols,Math.min(colOp.x,W-1),v=>colOp.x=+v);
   if(op[2]===2){const ly=document.createElement('span');ly.textContent='Y:';ops.appendChild(ly);sel(ops,'Column Y',cols,Math.min(colOp.y,W-1),v=>colOp.y=+v)}
   if(colOp.op[0]==='k'){const i=document.createElement('input');i.type='number';i.step='any';i.value=colOp.k;i.title='The number';i.oninput=()=>colOp.k=i.value;ops.appendChild(i)}
-  mk(ops,'＋ Add column',addColOp,'Add the new column at the right, with formulas in every row').className='on'}
+  const tl=document.createElement('span');tl.textContent='Result in:';ops.appendChild(tl);sel(ops,'Where the result goes',[[-1,'＋ New column'],...cols.map(([c,n])=>[c,'Column '+n])],colOp.t>=W?-1:colOp.t,v=>{colOp.t=+v;tbDraw()});
+   mk(ops,colOp.t>=0&&colOp.t<W?'✔ Fill column':'＋ Add column',addColOp,'Put the formula in the chosen column (a new one at the right, or one you already have)').className='on'}
  // footer rows: totals and statistics for the Σ columns
  const fb=$('#tbfoot');fb.innerHTML='<span style="font-size:13px;opacity:.8">Rows at the end (for Σ columns):</span>';
  mk(fb,E.sl?'☑ Σ names (Σf = …)':'☐ Σ names',()=>{E.sl=E.sl?0:1;tbDraw()},'Write Σ and the column heading in the total row, e.g. Σfx = 570',E.sl);
  FOOT.forEach(([k,l])=>mk(fb,l,()=>{E.fs=E.fs.includes(k)?E.fs.filter(q=>q!==k):FOOT.map(f=>f[0]).filter(q=>q===k||E.fs.includes(q));tbDraw()},'Add or remove this row at the end of the table',E.fs.includes(k)));
+ mk(fb,'✎ Σ text',()=>ftOpen(E,()=>tbDraw()),'Add your own letters or symbols to the Σ rows');
  const val=tbCalc(E.d),isT=c=>tbTot(E,val,c);
  let h='<tr><th></th>'+E.d[0].map((_,c)=>`<th><button class="cl${isT(c)?' on':''}" data-c="${c}" title="Tap: include this column in the rows at the end (Σ) or not">${colName(c)}${isT(c)?' Σ':''}</button></th>`).join('')+'</tr>';
  E.d.forEach((row,r)=>{h+=`<tr${E.newRow===r?' class="nr"':''}><th>${r+1}</th>`+row.map((_,c)=>`<td class="${E.hd&&r===0?'hdr':''}${c===tbNewCol?' nc':''}" style="--d:${r*35}ms"><input data-r="${r}" data-c="${c}" autocomplete="off"></td>`).join('')+'</tr>'});
- E.fs.forEach(k=>{h+=`<tr class="ftr"><th></th><td>${FOOT.find(f=>f[0]===k)[1]}</td>`+tbFoot(E,val,k).map((v,c)=>`<td>${esc(footTxt(E,k,c+1,v))}</td>`).join('')+'</tr>'});
+ E.fs.forEach(k=>{h+=`<tr class="ftr"><th></th><td>${esc(footLab(E,k,FOOT.find(f=>f[0]===k)[1]))}</td>`+tbFoot(E,val,k).map((v,c)=>`<td>${esc(footTxt(E,k,c+1,v))}</td>`).join('')+'</tr>'});
  g.innerHTML=h;E.newRow=-1;
  g.querySelectorAll('button.cl').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,cur=[];for(let k=0;k<W;k++)if(isT(k))cur.push(k);E.tc=cur.includes(c)?cur.filter(k=>k!==c):[...cur,c].sort((a,b)=>a-b);if(!E.fs.length)E.fs=['sum'];tbDraw()});
  g.querySelectorAll('input').forEach(inp=>{const r=+inp.dataset.r,c=+inp.dataset.c;inp.value=E.d[r][c];
@@ -1194,7 +1219,7 @@ function tbStats(){const E=tbE,c=E.foc[1],val=tbCalc(E.d),n=tbCol(E,val,c);if(!n
  $('#tbst').innerHTML=t}
 function tbSave(){const E=tbE;if(!E)return;snap();let o=E.o;const fresh=!o;
  if(!o){const pos=E.pos||{x:WX(innerWidth*.3),y:WY(viewBox()[1]+30)};o={id:uid(),k:'tb',x:pos.x,y:pos.y,f:Math.max(12,Math.round(fSize*.7))/Z};pushO(o)}
- Object.assign(o,{d:E.d,hd:E.hd,fs:E.fs,nf:E.nf,tc:E.tc,nt:E.nt,c:E.c,sl:E.sl,wr:E.wr});if(E.z)o.z=1;delete o.ft;$('#tbd').style.display='none';tbE=null;
+ Object.assign(o,{d:E.d,hd:E.hd,fs:E.fs,nf:E.nf,tc:E.tc,nt:E.nt,c:E.c,sl:E.sl,wr:E.wr,gh:E.gh&&E.gh.length?E.gh:undefined,cw:E.cw&&E.cw.some(Boolean)?E.cw:undefined,fx:E.fx&&Object.keys(E.fx).length?E.fx:undefined});if(E.z)o.z=1;delete o.ft;$('#tbd').style.display='none';tbE=null;
  // only this table is redrawn (no full board redraw), so inserting is instant; rows slide in
  refreshObj(o,true);if(fresh&&!E.pos)centerObj(o);if(E.wr&&fresh){setTool('pen');toast('Empty table ready: write in it with the marker.',3000)}else{if(tool!=='hand')setTool('hand');selected=o;showSel()}ui();save()}
 // ---------- ▦ simple table maker: ① rows × columns → ② marker or keyboard → ③ headings; then type straight into the table on the board
@@ -1264,7 +1289,8 @@ function tbClose(){if(!te)return;const o=te.o,d=tbDiv(o);te=null;const i=tbIn();
 function tbDone(){if(!te)return;const o=te.o,sn=te.ch;tbClose();if(sn){clearTimeout(tbSaveSoon.t);save()}if(tool==='hand'&&P().o.includes(o)){selected=o;showSel()}ui()}
 // tapping inside the table while typing: a cell moves there; a Σ cell is removed (its label removes the whole Σ row)
 function tbTap(e){const t=e.target.closest&&e.target.closest('td,th');if(!t||!te)return;const o=te.o;
- if(t.dataset.fk){const k=t.dataset.fk;tbSnap();
+ if(t.dataset.gh!=null){tbIn().blur();ghOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap());return}
+  if(t.dataset.fk){const k=t.dataset.fk;tbSnap();
   if(t.dataset.lab){o.fs=tbFs(o).filter(x=>x!==k);toast(k==='sum'?'Σ row removed. Tap Σ in the table toolbar to bring it back.':'Row removed.',2600)}
   else{const c=+t.dataset.fc;o.nt=[...new Set([...(o.nt||[]),c])];toast('Σ removed for that column. Tap Σ in the table toolbar to bring all back.',2600)}
   tbRender();tbFocus();tbSaveSoon();return}
@@ -1273,10 +1299,10 @@ function tbAddRow(o,r){const src=o.d[r];o.d.splice(r+1,0,src.map(s=>String(s)[0]
  for(let q=r+2;q<o.d.length;q++)o.d[q]=o.d[q].map(s=>String(s)[0]==='='?String(s).replace(/(\$?)([A-Za-z]{1,2})(\$?)(\d+)/g,(m,a,c,b,n)=>b||+n<r+2?m:a+c+(+n+1)):s);growRanges(o)}
 const shiftCols=(L,c,dd)=>L&&L.filter(q=>!(dd<0&&q===c)).map(q=>q>=c+(dd<0?1:0)?q+dd:q);
 // one place that makes a new column from existing ones (used by the board toolbar and the ⋯ More dialog)
-function colApply(E,key,x,y,k){const op=COLOPS.find(o=>o[0]===key),W=E.d[0].length,r0=E.hd?1:0,rN=E.d.length,c=W,L=colName;x=Math.min(x,W-1);y=Math.min(y,W-1);
+function colApply(E,key,x,y,k,tgt){const op=COLOPS.find(o=>o[0]===key),W=E.d[0].length,r0=E.hd?1:0,rN=E.d.length,ex=tgt!=null&&tgt>=0&&tgt<W,c=ex?tgt:W,L=colName;x=Math.min(x,W-1);y=Math.min(y,W-1);if(ex&&(x===c||(TWO_OPS.includes(key)&&y===c)))return -1;
  const R={x:`${L(x)}$${r0+1}:${L(x)}$${rN}`,y:`${L(y)}$${r0+1}:${L(y)}$${rN}`},kk=String(k||'0').trim()||'0',nm=q=>E.hd?String(E.d[0][q]||L(q)).trim()||L(q):L(q);
- E.d.forEach((row,r)=>{let v='';if(E.hd&&r===0)v=op[4](nm(x),nm(y),kk);else if(key==='cum')v=r===r0?`=${L(x)}${r+1}`:`=${L(c)}${r}+${L(x)}${r+1}`;else v=op[3](L(x)+(r+1),L(y)+(r+1),R,kk);row.push(v)});
- if(key==='cum')E.nt=[...(E.nt||[]),c];else if(E.tc)E.tc=[...E.tc,c];return c}
+ E.d.forEach((row,r)=>{let v='';if(ex&&E.hd&&r===0&&String(row[c]??'').trim())return;if(E.hd&&r===0)v=op[4](nm(x),nm(y),kk);else if(key==='cum')v=r===r0?`=${L(x)}${r+1}`:`=${L(c)}${r}+${L(x)}${r+1}`;else v=op[3](L(x)+(r+1),L(y)+(r+1),R,kk);if(ex)row[c]=v;else row.push(v)});
+ if(key==='cum')E.nt=[...new Set([...(E.nt||[]),c])];else{if(ex&&E.nt)E.nt=E.nt.filter(q=>q!==c);if(E.tc&&!E.tc.includes(c))E.tc=[...E.tc,c]}return c}
 const ONE_OPS=['sq','cube','sqrt','abs','dev','absdev','sqdev','cum','pct','rel','ksub','kmul','kdiv','kadd','log'],TWO_OPS=['mul','mulsq','wabs','wsq','add','sub','div','mid'];
 function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style.display='block';b.style.top=$('#top').getBoundingClientRect().bottom+'px';b.innerHTML='';
  const o=te.o,W=o.d[0].length,r0=o.hd?1:0,hdr=o.hd&&te.r===0,nm=q=>o.hd?String(o.d[0][q]||colName(q)).trim()||colName(q):colName(q),hasSum=tbFs(o).includes('sum');
@@ -1289,22 +1315,25 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
  mk(r1,'− Row',()=>{if(hdr){toast('Tap a cell below the heading row to remove that row.',2200);return}if(o.d.length-r0<=1){toast('A table needs at least one row.',2000);return}
   tbSnap();o.d.splice(te.r,1);growRanges(o);te.r=Math.min(te.r,o.d.length-1);tbRender();tbFocus();tbSaveSoon()},'Remove the row of this cell');
  mk(r1,'＋ Col',()=>{tbSnap();o.d.forEach(r=>r.push(''));tbSaveSoon();te.ops=false;te.fb=null;te.c=W;te.r=o.hd?0:r0;tbRender(W);tbFocus();setTimeout(tbPos,600)},'Add a column at the right end (type its heading)');
- mk(r1,'− Col',()=>{if(W<=1){toast('A table needs at least one column.',2000);return}tbSnap();const c=te.c;o.d.forEach(r=>r.splice(c,1));o.tc=shiftCols(o.tc,c,-1)||null;o.nt=shiftCols(o.nt,c,-1)||[];
+ mk(r1,'− Col',()=>{if(W<=1){toast('A table needs at least one column.',2000);return}tbSnap();const c=te.c;colShift(o,c,-1);o.d.forEach(r=>r.splice(c,1));o.tc=shiftCols(o.tc,c,-1)||null;o.nt=shiftCols(o.nt,c,-1)||[];
   te.c=Math.min(c,W-2);tbRender();tbFocus();tbSaveSoon();toast('Column removed (↶ undo brings it back).',2000)},'Remove the column of this cell');
  mk(r1,'Σ',()=>{tbSnap();if(hasSum){o.fs=tbFs(o).filter(k=>k!=='sum');toast('Σ row removed.',1600)}else{o.fs=['sum',...tbFs(o)];o.nt=[];o.sl=1}tbRender();tbFocus();tbSaveSoon()},hasSum?'Remove the Σ row (or tap a Σ cell to remove just that one)':'Show Σ of every column at the end',hasSum);
- mk(r1,'🧮 Column maths',()=>{if(te.ops){te.ops=false;te.fb=null;tbtUI();tbPos();return}tbSnap();o.d.forEach(r=>r.push(''));fbStart(o,W);setTimeout(tbPos,600);tbSaveSoon()},'Make a new column from this one: x², f·x, |x − x̄|, c.f. …',te.ops);
+ if(tbFs(o).length)mk(r1,'✎ Σ text',()=>{tbIn().blur();ftOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap())},'Add your own letters or symbols to the Σ row');
+  mk(r1,'⫴ Group',()=>{tbIn().blur();ghOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap())},'Put a heading over several columns (your heading row becomes the sub-headings)');
+  mk(r1,'↔ Width',()=>{te.ops=te.ops==='w'?false:'w';te.fb=null;tbtUI()},'Make a column narrower or wider',te.ops==='w');
+  mk(r1,'🧮 Column maths',()=>{if(te.ops){te.ops=false;te.fb=null;tbtUI();tbPos();return}te.tgt=null;te.ops='t';tbtUI()},'Work out a column with a formula: in a new column or in one you already have',te.ops);
  if(!hdr)mk(r1,tbKb==='t'?'abc':'123',()=>{tbKb=tbKb==='t'?'d':'t';tbFocus()},'Switch keyboard: numbers or letters');
  mk(r1,'⋯ More',()=>{tbDone();openTable(o)},'Number style, colour, statistics, templates …');
- if(te.ops==='b'&&te.fb){const fb=te.fb,r2=row('ops');lb(r2,'New column =');
+ if(te.ops==='b'&&te.fb){const fb=te.fb,r2=row('ops');lb(r2,fb.ex?'Column <b>'+colName(fb.c)+'</b> =':'New column =');
   const pv=document.createElement('span');pv.className='fbp';pv.textContent=fb.tok.length?fb.tok.map(t=>t.d).join(' ').replace(/ ([²³ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g,'$1').replace(/\( /g,'(').replace(/ \)/g,')').replace(/\| /g,'|').replace(/ \|/g,'|'):'tap columns and signs below';r2.appendChild(pv);
   mk(r2,'⌫',()=>{if(fb.tok.length){tbSnap();fb.tok.pop();fbApply();tbtUI()}},'Remove the last item');
   mk(r2,'Clear',()=>{tbSnap();fb.tok=[];fbApply();tbtUI()});
   mk(r2,'✔ Done',()=>{te.ops=false;te.fb=null;te.r=r0;tbRender();tbFocus();toast('Column made. Tap a heading to rename it.',2200)},'Keep this column').classList.add('done');
-  mk(r2,'⚡ Quick',()=>{if(!fb.tok.length||!String(o.d[r0][fb.c]||'').trim()){o.d.forEach(r=>r.splice(fb.c,1));o.tc=shiftCols(o.tc,fb.c,-1)||null}te.fb=null;te.ops='q';te.c=Math.max(0,fb.c-1);tbRender();tbFocus()},'One-tap columns: x², c.f., % …');
-  const r3=row('ops'),T=(l,e,d)=>mk(r3,esc(l),()=>fbAdd({k:'t',e,d:d??l}));lb(r3,'Columns:');
-  for(let q=0;q<fb.c;q++)mk(r3,'<b>c'+(q+1)+'</b> '+esc(String(o.d[0][q]||'').trim().slice(0,8)),()=>fbAdd({k:'c',c:q,d:bnm(o,q)}),'Column '+colName(q)+' (c'+(q+1)+')');
-  lb(r3,'x̄ of:');for(let q=0;q<fb.c;q++)mk(r3,'x̄'+(q+1),()=>fbAdd({k:'m',c:q,d:'x̄('+bnm(o,q)+')'}),'Mean of column c'+(q+1));
-  lb(r3,'Σ of:');for(let q=0;q<fb.c;q++)mk(r3,'Σ'+(q+1),()=>fbAdd({k:'s',c:q,d:'Σ'+bnm(o,q)}),'Total of column c'+(q+1));
+  mk(r2,'⚡ Quick',()=>{if(fb.ex){o.d.forEach((r,i)=>r[fb.c]=fb.old[i]);o.tc=fb.oldTc;o.nt=fb.oldNt;te.tgt=fb.c;te.fb=null;te.ops='q';te.c=fb.c>0?fb.c-1:Math.min(1,W-1);tbRender();tbFocus();return}te.tgt=null;if(!fb.tok.length||!String(o.d[r0][fb.c]||'').trim()){o.d.forEach(r=>r.splice(fb.c,1));o.tc=shiftCols(o.tc,fb.c,-1)||null}te.fb=null;te.ops='q';te.c=Math.max(0,fb.c-1);tbRender();tbFocus()},'One-tap columns: x², c.f., % …');
+  const fq=[...Array(fb.ex?W:fb.c).keys()].filter(q=>q!==fb.c),r3=row('ops'),T=(l,e,d)=>mk(r3,esc(l),()=>fbAdd({k:'t',e,d:d??l}));lb(r3,'Columns:');
+  for(const q of fq)mk(r3,'<b>c'+(q+1)+'</b> '+esc(String(o.d[0][q]||'').trim().slice(0,8)),()=>fbAdd({k:'c',c:q,d:bnm(o,q)}),'Column '+colName(q)+' (c'+(q+1)+')');
+  lb(r3,'x̄ of:');for(const q of fq)mk(r3,'x̄'+(q+1),()=>fbAdd({k:'m',c:q,d:'x̄('+bnm(o,q)+')'}),'Mean of column c'+(q+1));
+  lb(r3,'Σ of:');for(const q of fq)mk(r3,'Σ'+(q+1),()=>fbAdd({k:'s',c:q,d:'Σ'+bnm(o,q)}),'Total of column c'+(q+1));
   const r4=row('ops');T('+','+');T('−','-','−');T('×','*','×');T('÷','/','÷');T('( )','(','(');T(')',')',')');
   mk(r4,'a²',()=>fbAdd({k:'t',e:'^2',d:'²'}));mk(r4,'a³',()=>fbAdd({k:'t',e:'^3',d:'³'}));
   mk(r4,'aⁿ',()=>{const n=prompt('Power n (a number):','4');if(n==null||!/^-?\d+(\.\d+)?$/.test(n.trim()))return;const m=n.trim();fbAdd({k:'t',e:'^('+m+')',d:[...m].map(ch=>SUP[ch]||ch).join('')})});
@@ -1312,15 +1341,24 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
   mk(r4,'|a|',()=>{const n=fb.tok.filter(t=>t.e==='ABS(').length-fb.tok.filter(t=>t.k==='t'&&t.e===')'&&t.abs).length;
    if(n>0)fbAdd({k:'t',e:')',d:'|',abs:1});else fbAdd({k:'t',e:'ABS(',d:'|'})},'Modulus: tap once to open, again to close');
   [...'0123456789.'].forEach(ch=>T(ch,ch));
-  mk(r4,'Cancel',()=>{tbSnap();o.d.forEach(r=>r.splice(fb.c,1));o.tc=shiftCols(o.tc,fb.c,-1)||null;te.fb=null;te.ops=false;te.c=Math.max(0,fb.c-1);te.r=r0;tbRender();tbFocus();tbSaveSoon()},'Remove this new column')}
- else if(te.ops==='q'){const x=te.c,hx=nm(x),r2=row('ops');lb(r2,`From <b>${esc(hx)}</b>:`);
+  mk(r4,'Cancel',()=>{tbSnap();if(fb.ex){o.d.forEach((r,i)=>r[fb.c]=fb.old[i]);o.tc=fb.oldTc;o.nt=fb.oldNt;te.fb=null;te.ops=false;te.r=r0;tbRender();tbFocus();tbSaveSoon();return}o.d.forEach(r=>r.splice(fb.c,1));o.tc=shiftCols(o.tc,fb.c,-1)||null;te.fb=null;te.ops=false;te.c=Math.max(0,fb.c-1);te.r=r0;tbRender();tbFocus();tbSaveSoon()},fb.ex?'Put the old column back':'Remove this new column')}
+ else if(te.ops==='q'){const x=te.c,hx=nm(x),r2=row('ops');lb(r2,`From <b>${esc(hx)}</b>${te.tgt!=null?' → into column <b>'+colName(te.tgt)+'</b>':''}:`);
   const run=(key,y)=>{let k='';const op=COLOPS.find(q=>q[0]===key);if(/^k/.test(key)){k=prompt(key==='ksub'?`Assumed value A for d = ${hx} − A:`:`Number for ${op[1].split('   ')[0]}:`,key==='ksub'?'':'10');if(k==null||!String(k).trim())return}
-   tbSnap();const c=colApply(o,key,x,y??x,k);te.ops=false;te.c=c;te.r=o.hd?0:r0;tbRender(c);tbFocus();setTimeout(tbPos,600);tbSaveSoon();toast(`New column ${nm(c)} ✔`,1800)};
+   const tg=te.tgt!=null?te.tgt:null;if(tg!=null&&(x===tg||(TWO_OPS.includes(key)&&(y??x)===tg))){toast('A column cannot be worked out from itself. Tap a cell in another column first.',3200);return}tbSnap();const c=colApply(o,key,x,y??x,k,tg);te.tgt=null;te.ops=false;te.c=c;te.r=o.hd?0:r0;tbRender(c);tbFocus();setTimeout(tbPos,600);tbSaveSoon();toast(tg!=null?`Column ${nm(c)} updated ✔ (↶ undo brings the old one back)`:`New column ${nm(c)} ✔`,2000)};
   ONE_OPS.forEach(key=>{const op=COLOPS.find(q=>q[0]===key);mk(r2,esc(op[4](hx,'',key[0]==='k'?(key==='ksub'?'A':'k'):'')),()=>run(key),op[1].replace(/\s{2,}/g,' — '))});
-  const others=[...Array(W).keys()].filter(q=>q!==x);if(others.length){if(te.py<0||te.py===x||te.py>=W)te.py=others.find(q=>q>x)??others[0];const hy=nm(te.py),r3=row('ops');lb(r3,'with');
+  const others=[...Array(W).keys()].filter(q=>q!==x&&q!==te.tgt);if(others.length){if(te.py<0||te.py===x||te.py>=W)te.py=others.find(q=>q>x)??others[0];const hy=nm(te.py),r3=row('ops');lb(r3,'with');
    others.forEach(q=>mk(r3,esc(nm(q)),()=>{te.py=q;tbtUI()},'Use this column as the second column',q===te.py));lb(r3,':');
    TWO_OPS.forEach(key=>{const op=COLOPS.find(q=>q[0]===key);mk(r3,esc(op[4](hx,hy,'')),()=>run(key,te.py),op[1].replace(/\s{2,}/g,' — '))})}}
- else if(hdr){const r2=row('sym');lb(r2,'Symbols:');symBtns(r2,tbIn)}
+   else if(te.ops==='t'){const r2=row('ops');lb(r2,'Put the formula in:');
+   mk(r2,'＋ New column',()=>{tbSnap();o.d.forEach(r=>r.push(''));fbStart(o,W);setTimeout(tbPos,600);tbSaveSoon()},'Add a fresh column at the right');
+   for(let q=0;q<W;q++)mk(r2,'<b>'+colName(q)+'</b> '+esc(nm(q).slice(0,8)),()=>{tbSnap();fbStartEx(o,q);setTimeout(tbPos,600);tbSaveSoon()},'Use column '+colName(q)+' (its old numbers are replaced; ↶ undo brings them back)');
+   mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close')}
+  else if(te.ops==='w'){const r2=row('ops'),cc=Math.min(te.c,W-1);lb(r2,'Column <b>'+colName(cc)+'</b> width:');
+   mk(r2,'◀ Narrower',()=>{tbSnap();cwBump(o,cc,-1);tbRender();tbFocus();tbSaveSoon()},'Make this column narrower');
+   mk(r2,'Wider ▶',()=>{tbSnap();cwBump(o,cc,1);tbRender();tbFocus();tbSaveSoon()},'Make this column wider');
+   mk(r2,'↺ Auto',()=>{tbSnap();o.cw=null;tbRender();tbFocus();tbSaveSoon()},'Automatic widths for all columns again');
+   mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close');lb(r2,'Tap any cell to choose another column')}
+  else if(hdr){const r2=row('sym');lb(r2,'Symbols:');symBtns(r2,tbIn)}
  else{const r2=row('hint');lb(r2,'Type, then <b>Enter</b> ↓ · tap any cell · tap a <b>Σ</b> cell to remove it')}}
 
 // ---------- formula builder: a new column made from earlier columns (c1, c2, c3 …) with + − × ÷ powers roots modulus, shown in maths notation
@@ -1332,9 +1370,10 @@ function fbRows(o,r){const r0=o.hd?1:0,rN=o.d.length,L=colName,rng=c=>`${L(c)}$$
 function fbBuild(o,f){return te.fb.tok.map(f).join('')}
 function fbApply(){const o=te.o,fb=te.fb,c=fb.c,r0=o.hd?1:0;if(c>=o.d[0].length)return;
  let ok=!!fb.tok.length;if(ok){try{mCompile(fbRows(o,r0),true)}catch{ok=false}}
- o.d.forEach((row,r)=>{if(o.hd&&r===0){row[c]=fb.tok.length?fb.tok.map(t=>t.d).join('').replace(/([+\-−×÷])/g,' $1 ').replace(/\s+/g,' ').trim():''}else row[c]=ok?'='+fbRows(o,r):''});
+ o.d.forEach((row,r)=>{if(fb.ex&&!fb.tok.length){row[c]=fb.old[r];return}if(o.hd&&r===0){if(fb.ex&&String(fb.old[0]??'').trim())return;row[c]=fb.tok.length?fb.tok.map(t=>t.d).join('').replace(/([+\-−×÷])/g,' $1 ').replace(/\s+/g,' ').trim():''}else row[c]=ok?'='+fbRows(o,r):''});
  if(o.tc&&!o.tc.includes(c))o.tc=[...o.tc,c];tbRender(c);tbPos()}
 function fbStart(o,c){te.fb={c,tok:[]};te.ops='b';te.c=c;te.r=0;tbRender(c);tbFocus()}
+function fbStartEx(o,c){te.fb={c,tok:[],ex:1,old:o.d.map(r=>r[c]),oldTc:o.tc?[...o.tc]:null,oldNt:[...(o.nt||[])]};te.ops='b';te.c=c;te.r=0;tbRender(c);tbFocus()}
 function fbAdd(t){tbSnap();te.fb.tok.push(t);fbApply();tbtUI()}
 // the typing box sits exactly over the cell being filled
 (()=>{const i=document.createElement('input');i.id='tbin';i.autocomplete='off';i.spellcheck=false;document.body.appendChild(i);
@@ -1648,13 +1687,53 @@ const SPLASH_PHOTO='';
 // ---------- Google search box (Programmable Search Engine); the Google script loads only when first opened, so the board still starts fast and works offline
 let sqLoaded=0;
 function openSearch(){$('#sq').style.display='flex';if(sqLoaded)return;sqLoaded=1;
- window.__gcse={parsetags:'explicit',callback:()=>{try{google.search.cse.element.render({div:'sqbox',tag:'search',attributes:{linkTarget:'_blank'}})}catch{}}};
+ window.__gcse={parsetags:'explicit',callback:()=>{try{google.search.cse.element.render({div:'sqbox',tag:'search',attributes:{linkTarget:'_blank',gname:'sq'}})}catch{}}};
  const g=document.createElement('script');g.async=true;g.src='https://cse.google.com/cse.js?cx=56739c8f2a2c34d0c';
  g.onerror=()=>{sqLoaded=0;$('#sqmsg').textContent='Search needs an internet connection. Check the connection and press 🔎 Search again.'};document.head.appendChild(g)}
 function closeSearch(){$('#sq').style.display='none'}
-// a YouTube result opens inside the board; every other result keeps opening in a new tab
-$('#sq').addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;const u=a.dataset.ctorig||a.href||'';
- if(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{11}/i.test(u)){e.preventDefault();e.stopPropagation();closeSearch();openUrl(u)}},true);
+// a YouTube video or playlist result opens and plays inside the board; every other result keeps opening in a new tab
+$('#sq').addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a');if(!a)return;let u=a.dataset.ctorig||a.href||'';const g=u.match(/^https?:\/\/(?:www\.)?google\.[^/]+\/url\?(?:.*&)?(?:q|url)=([^&]+)/i);if(g){try{u=decodeURIComponent(g[1])}catch{}}
+ if(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|playlist\?(?:.*&)?list=)|youtu\.be\/)[\w-]+/i.test(u)){e.preventDefault();e.stopPropagation();closeSearch();openUrl(u)}},true);
+function sqVideos(){const i=$('#sqbox input.gsc-input'),q=(i&&i.value||'').replace(/^\s*site:youtube\.com\s*/i,'').trim();if(!q){toast('Type what you want to watch first.',2200);return}
+ try{google.search.cse.element.getElement('sq').execute('site:youtube.com '+q)}catch{toast('Search is still loading or offline. Wait a moment and try again.',2600)}}
+
+// ---------- table extras: your own text in the Σ rows, group headings over columns, adjustable column widths
+let ftS=null,ftSymDone=0,ghS=null,ghSymDone=0;
+function colShift(o,c,dd){if(o.gh)o.gh=o.gh.map(g=>{let a=g.c,n=g.n;if(dd>0){if(c<=a)a++;else if(c<a+n)n++}else{if(c<a)a--;else if(c<a+n)n--}return{...g,c:a,n}}).filter(g=>g.n>0);if(o.cw&&o.cw.length>c){if(dd>0)o.cw.splice(c,0,0);else o.cw.splice(c,1)}}
+const ftAuto=(o,k,c)=>{const F=FOOT.find(f=>f[0]===k);if(c==='lab')return o.z?(k==='sum'?'Total':F[1]):F[1];const val=tbCalc(o.d);if(!(tbTot(o,val,c)&&tbCol(o,val,c).length))return '';const sv=o.fx;o.fx=null;const t=footTxt(o,k,c,'{v}');o.fx=sv;return t};
+function ftOpen(o,done,pre){const rows=tbFs(o);if(!rows.length){toast('Turn the Σ row on first (Σ button).',2400);return}
+ const W=o.d[0].length,c0=o.z?0:1,L=$('#ftl');L.innerHTML='';ftS={o,done,pre,cur:null};
+ rows.forEach(k=>{const F=FOOT.find(f=>f[0]===k),h=document.createElement('div');h.className='ftk';h.textContent=F[1]+' row';L.appendChild(h);
+  const add=(key,label,auto)=>{const r=document.createElement('label');r.className='ftr';const sp=document.createElement('span');sp.textContent=label;r.appendChild(sp);const i=document.createElement('input');i.autocomplete='off';i.spellcheck=false;i.dataset.key=key;i.dataset.auto=auto;i.value=(o.fx&&o.fx[key])||auto;i.placeholder='(empty)';i.onfocus=()=>{ftS.cur=i};r.appendChild(i);L.appendChild(r)};
+  add(k+':lab','First box',ftAuto(o,k,'lab'));
+  for(let c=c0;c<W;c++){const hn=o.hd&&String(o.d[0][c]||'').trim();add(k+':'+c,'Column '+colName(c)+(hn?' · '+hn:''),ftAuto(o,k,c))}});
+ if(!ftSymDone){ftSymDone=1;const p=$('#ftsym');symBtns(p,()=>ftS&&ftS.cur);const b=document.createElement('button');b.textContent='{v} number';b.title='Insert the live number here';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const i=ftS&&ftS.cur;if(!i)return;if(document.activeElement!==i)i.focus({preventScroll:true});const a=i.selectionStart??i.value.length,z=i.selectionEnd??a;i.setRangeText('{v}',a,z,'end')};p.appendChild(b)}
+ $('#ftd').style.display='flex';$('#ftc').scrollTop=0}
+function ftClose(){$('#ftd').style.display='none'}
+function ftReset(){$('#ftl').querySelectorAll('input').forEach(i=>{i.value=i.dataset.auto})}
+function ftSave(){const S=ftS;if(!S)return;const fx={};$('#ftl').querySelectorAll('input').forEach(i=>{const v=i.value.trim();if(v&&v!==i.dataset.auto)fx[i.dataset.key]=v});
+ if(S.pre)S.pre();S.o.fx=Object.keys(fx).length?fx:undefined;ftClose();if(S.done)S.done()}
+function ghOpen(o,done,pre){ghS={o,done,pre,list:(o.gh||[]).map(g=>({...g})),cur:null};ghDraw();$('#ghd').style.display='flex';$('#ghc').scrollTop=0}
+function ghClose(){$('#ghd').style.display='none'}
+function ghDraw(){const S=ghS,o=S.o,W=o.d[0].length,L=$('#ghl');L.innerHTML='';
+ const cn=c=>colName(c)+(o.hd&&String(o.d[0][c]||'').trim()?' · '+String(o.d[0][c]).trim().slice(0,10):'');
+ if(!S.list.length){const p=document.createElement('div');p.className='ghn';p.textContent='No group headings yet. Tap ＋ Add group.';L.appendChild(p)}
+ S.list.forEach((g,i)=>{const r=document.createElement('div');r.className='ghr';
+  const t=document.createElement('input');t.value=g.t||'';t.placeholder='Group name, e.g. Marks';t.autocomplete='off';t.oninput=()=>{g.t=t.value};t.onfocus=()=>{S.cur=t};r.appendChild(t);
+  const mkSel=(lab,val,f)=>{const w=document.createElement('label');w.className='ghs';w.append(lab+' ');const s=document.createElement('select');for(let c=0;c<W;c++)s.add(new Option(cn(c),c,0,c===val));s.onchange=()=>f(+s.value);w.appendChild(s);r.appendChild(w)};
+  mkSel('From',g.c,v=>{const e=g.c+g.n-1;g.c=v;g.n=Math.max(1,e-v+1);ghDraw()});
+  mkSel('To',g.c+g.n-1,v=>{g.n=Math.max(1,v-g.c+1);ghDraw()});
+  const x=document.createElement('button');x.textContent='✖';x.title='Remove this group';x.onclick=()=>{S.list.splice(i,1);ghDraw()};r.appendChild(x);L.appendChild(r)});
+ if(!ghSymDone){ghSymDone=1;symBtns($('#ghsym'),()=>ghS&&ghS.cur)}}
+function ghAdd(){const S=ghS,W=S.o.d[0].length,cov=Array(W).fill(0);S.list.forEach(g=>{for(let c=g.c;c<g.c+g.n&&c<W;c++)cov[c]=1});let a=cov.indexOf(0);if(a<0){toast('Every column is already in a group.',2200);return}
+ S.list.push({c:a,n:a+1<W&&!cov[a+1]?2:1,t:''});ghDraw();const ins=$('#ghl').querySelectorAll('.ghr>input');if(ins.length)ins[ins.length-1].focus()}
+function ghSave(){const S=ghS;if(!S)return;const list=S.list.filter(g=>String(g.t||'').trim()).map(g=>({c:g.c,n:g.n,t:String(g.t).trim()})).sort((a,b)=>a.c-b.c);
+ for(let i=1;i<list.length;i++)if(list[i].c<list[i-1].c+list[i-1].n){toast('Groups cannot overlap. Change From / To.',3000);return}
+ if(S.pre)S.pre();S.o.gh=list.length?list:undefined;ghClose();if(S.done)S.done()}
+function cwNow(o){const W=o.d[0].length;let est=Array.from({length:W},(_,c)=>{let m=2;o.d.forEach(r=>{m=Math.max(m,String(r[c]??'').length)});return Math.min(30,Math.max(2.4,Math.round((1.4+.62*m)*10)/10))});
+ try{const d=tbDiv(o),t=d&&d.querySelector('table');if(t){const fs=parseFloat(getComputedStyle(t).fontSize)||16;est=est.map((e,c)=>{const x=t.querySelector(`[data-r="${o.hd?1:0}"][data-c="${c}"]`)||t.querySelector(`[data-c="${c}"]`);return x&&x.offsetWidth?Math.round(x.offsetWidth/fs*10)/10:e})}}catch{}
+ return est}
+function cwBump(o,c,dir){const W=o.d[0].length;c=Math.max(0,Math.min(c,W-1));const cur=cwNow(o).map((v,i)=>(o.cw&&o.cw[i])||v);cur[c]=Math.max(2.4,Math.min(40,Math.round((cur[c]+dir)*10)/10));o.cw=cur}
 // ---------- boot
 try{localStorage.removeItem('wbsym')}catch{}
 addEventListener('resize',()=>{size_();layout();placeSteps();placeNxt();keepCam()});initGeo();size_();ui();renderObjs();
