@@ -51,6 +51,7 @@ input[type=range]{width:54px;flex:none}label.s{font-size:11px;opacity:.75;flex:n
 #cam{position:fixed;left:20px;top:100px;width:300px;z-index:7;display:none;background:var(--ui);border:1px solid var(--bd);border-radius:12px;box-shadow:0 6px 24px #0005;overflow:hidden;touch-action:none;font-size:12px}
 #camh{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 3px 8px;cursor:move;gap:4px}#camh button{height:26px;min-width:26px;padding:0 4px}
 #cbox{position:relative;width:100%;aspect-ratio:var(--ar,16/9);background:#000;overflow:hidden}#cam.free #cbox{aspect-ratio:auto}#cvid{position:absolute;left:50%;top:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%)}#camf{padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}#camf button,#camf select{height:28px;min-width:0;font-size:12px;padding:0 6px}
+#crt{position:absolute;left:0;right:0;top:0;height:26px;z-index:2;touch-action:none;cursor:ns-resize}#crt::after{content:'';position:absolute;left:50%;top:6px;width:54px;height:6px;margin-left:-27px;border-radius:3px;background:#fffc;box-shadow:0 0 0 1px #0008}
 #crs{position:absolute;right:0;bottom:0;width:30px;height:30px;touch-action:none;cursor:nwse-resize;background:linear-gradient(135deg,transparent 55%,#888 55%,#888 65%,transparent 65%,transparent 78%,#888 78%,#888 88%,transparent 88%)}
 #cam.min #cbox,#cam.min #camf,#cam.min #crs{display:none}#cam:not(.opt) #camf{display:none}#camh{padding:2px 3px 2px 6px}#camh button{min-width:28px!important;padding:0 3px!important}
 #cam.banner{border-radius:6px;box-shadow:0 4px 14px #0005}#cam.banner #camh,#cam.banner #camf{display:none}#cam.banner #cbox{cursor:move;touch-action:none}
@@ -137,7 +138,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <div id="help"><div id="card"><div id="helptxt"></div><div style="text-align:right"><button class="on" onclick="this.closest('#help').style.display='none'">Got it</button></div></div></div>
 <div id="camdlg"><div id="card"><b>📷 Camera could not start</b><div id="camtxt"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="camclose">Close</button><button id="camretry" class="on">Try again</button></div></div></div>
 <div id="cam"><div id="camh" title="Live view only. Nothing is recorded, stored or sent. Double-tap here for small / large."><span>📷</span><span><button id="copt" title="Show / hide camera options">⚙</button><button id="cban" title="Banner: show only the picture, resize freely">▭</button><button id="cfront" title="Switch front / back camera">🔄</button><button id="crot" title="Rotate picture 90°">⟳</button><button id="cflip" title="Flip left/right">⇋</button><button id="cbig" title="Small / large window">⤢</button><button id="cmin" title="Minimise">–</button><button id="cx" title="Turn camera off">✖</button></span></div>
-<div id="cbox"><video id="cvid" autoplay playsinline muted></video><button id="cbx" title="Back to the normal window">⤢</button></div>
+<div id="cbox"><video id="cvid" autoplay playsinline muted></video><div id="crt" title="Drag down to crop the top of the picture · double-tap to restore"></div><button id="cbx" title="Back to the normal window">⤢</button></div>
 <div id="camf"><select id="csel" title="Camera"></select><select id="car" title="Window shape"><option value="16/9">Landscape 16:9</option><option value="4/3">Landscape 4:3</option><option value="free">Free size</option></select><select id="cfit" title="Picture"><option value="cover">Fill window</option><option value="contain">Show whole picture</option></select><input type="range" id="cop" min="30" max="100" value="100" title="Transparency">
 <span id="tb"><button data-t="0">😀 0</button><button data-t="1">😐 0</button><button data-t="2">😕 0</button><button data-t="r">↺</button></span>
 <select id="cpl" title="Teaching reminders"><option value="0">Reminders off</option><option value="5">Remind every 5 min</option><option value="10">Every 10 min</option><option value="15">Every 15 min</option></select>
@@ -158,7 +159,7 @@ let pageInk={s:[],o:[]},boardView=null,pages=[{s:[],o:[]}],cur=0,ox=0,oy=0,Z=1,t
 const WX=x=>(x-ox)/Z,WY=y=>(y-oy)/Z,fg=()=>BG[bg][1],P=()=>fr?pageInk:pages[cur],uid=()=>Math.random().toString(36).slice(2,9),sc=s=>s.h&&s.c==='auto'?'#ffd60a':s.c==='auto'?fg():s.c;
 try{const d=JSON.parse(localStorage.getItem('wb')||'null');if(d){pages=d.pages;cur=d.cur;bg=d.bg;grid=d.grid}}catch{}
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('wbp')||'{}')||{}}catch{}
-let eSize=PREF.eSize||36,eMode=PREF.eMode||'area',fSize=PREF.fSize||28,zoomZ=PREF.zoomZ||3,fineAim=PREF.fineAim??true,stepsMini=PREF.stepsMini??(Math.min(innerWidth,innerHeight)<700),stepsPos=PREF.stepsPos||null,camAR=(PREF.cam&&PREF.cam.ar)||'16/9',camFit=(PREF.cam&&PREF.cam.fit)||'cover',camFacing=(PREF.cam&&PREF.cam.facing)||'user',camRot=0,autoStep=PREF.autoStep??false,nxtPos=PREF.nxtPos||null,fabPos=PREF.fabPos||null,optsOpen=false,dash=PREF.dash||0,extLine=null,needleMark=PREF.needleMark??true,optsT=0,hintT=0,lastHint='',camW=(PREF.cam&&PREF.cam.w)||360;
+let camRat=9/16,camT=0,eSize=PREF.eSize||36,eMode=PREF.eMode||'area',fSize=PREF.fSize||28,zoomZ=PREF.zoomZ||3,fineAim=PREF.fineAim??true,stepsMini=PREF.stepsMini??(Math.min(innerWidth,innerHeight)<700),stepsPos=PREF.stepsPos||null,camAR=(PREF.cam&&PREF.cam.ar)||'16/9',camFit=(PREF.cam&&PREF.cam.fit)||'cover',camFacing=(PREF.cam&&PREF.cam.facing)||'user',camRot=0,autoStep=PREF.autoStep??false,nxtPos=PREF.nxtPos||null,fabPos=PREF.fabPos||null,optsOpen=false,dash=PREF.dash||0,extLine=null,needleMark=PREF.needleMark??true,optsT=0,hintT=0,lastHint='',camW=(PREF.cam&&PREF.cam.w)||360;
 if(PREF.sty)sty=PREF.sty;
 function savePrefs(){try{localStorage.setItem('wbp',JSON.stringify({sty,smooth,unitCm,gMode,eSize,eMode,fSize,zoomZ,fineAim,stepsMini,stepsPos,autoStep,needleMark,dash,nxtPos,fabPos,cam:{ar:camAR,fit:camFit,facing:camFacing,w:camW}}))}catch{}}
 // ---------- pictures (images and PDF pages) are kept in IndexedDB; the page only stores their id
@@ -182,7 +183,7 @@ const TOOLS=[['pen','✏️','Marker / pen'],['hl','🖍️','Highlighter'],['er
 const COLS=['auto','#e11d48','#2563eb','#16a34a','#f59e0b','#9333ea','#0891b2','#db2777'];
 function setTool(k){if(document.activeElement&&document.activeElement.isContentEditable)document.activeElement.blur();if(te&&k!=='hand')tbDone();
  if(k!==tool)optsOpen=false;tool=k;cs=null;dn=null;if(k!=='hand')selected=null;$('#meas').style.display='none';if(k!=='interact')inkOff=false;
- if(k==='geo'&&Z!==1){setZoom(1,innerWidth/2,innerHeight/2,1);toast('Zoom set to 100% so the instruments measure true centimetres.',3000)}
+ if(k==='geo')for(const q of[...KINDS,'comp'])if(G[q].on&&!geoSeen(q))initGeo(q);
  const b=document.body;b.dataset.tool=k;b.classList.remove('gm-move','gm-line','gm-arc','gm-join');joinA=null;if(k!=='geo')moveOn=false;if(moveOn)b.classList.add('gm-move');clearLoupe();if(k==='geo')b.classList.add('gm-'+gm);
  draw();ui();gr();if(k==='interact'&&fr)$('#frame').focus()}
 // tapping the active tool again deselects it and returns to the pen
@@ -407,6 +408,10 @@ $('#mc').onclick=()=>{$('#dlg').classList.remove('show');mc=null};
 $('#mo').onclick=()=>{const v=$('#mi').value.trim();$('#dlg').classList.remove('show');if(!mc||!v){mc=null;return}snap();
  if(mc.id)mc.s=v;else pushO({id:uid(),k:'m',x:mc.x,y:mc.y,s:v,c:color,f:fSize/Z});mc=null;all()};
 // ---------- geometry instruments
+// Instruments live in BOARD coordinates, so they zoom and pan with the writing; only the screen layer is transformed.
+const GW=v=>({clientX:(v.clientX-ox)/Z,clientY:(v.clientY-oy)/Z,sx:v.clientX,sy:v.clientY,pointerId:v.pointerId,isPrimary:v.isPrimary,pointerType:v.pointerType});
+const gdrag=(e,mv,fin)=>drag(e,v=>{if(!two)mv(GW(v))},()=>{if(two){document.body.classList.remove('aiming');hideMeas();clearLoupe();cs=null;draw();gr();return}if(fin)fin()}),s2=q=>[q[0]*Z+ox,q[1]*Z+oy];
+let HS=1;
 // x,y = screen position of the instrument's zero point; a = angle; L = size in px.
 // Resizing changes the length only, so 1 cm on the scale stays the same.
 var S30=L=>L/Math.sqrt(3);
@@ -416,8 +421,12 @@ const DEF={
  sq30:{min:8*CM,max:26*CM,step:CM,c:L=>[L/3,S30(L)/3],rot:L=>[L*.45,S30(L)*.45],siz:L=>[25,S30(L)*.66],E:L=>[[0,0,L,0],[0,0,0,S30(L)],[L,0,0,S30(L)]]},
  prot:{min:130,max:420,step:10,c:()=>[0,0],rot:L=>[0,-L-18],siz:L=>[L-4,9],E:L=>[[-L-14,0,L+14,0],[-L-14,18,L+14,18]]}};
 const KINDS=Object.keys(DEF);
-const G={ruler:{on:0,x:0,y:0,a:0,L:17*CM},sq45:{on:0,x:0,y:0,a:0,L:10*CM},sq30:{on:0,x:0,y:0,a:0,L:12*CM},prot:{on:0,x:0,y:0,a:0,L:200},comp:{on:0,N:[0,0],Q:[0,0],hs:-1,down:1,L:250}};
-function initGeo(){const w=innerWidth,h=innerHeight;Object.assign(G.ruler,{x:Math.max(20,w/2-G.ruler.L/2),y:h*.66});Object.assign(G.sq45,{x:w*.1,y:h*.28});Object.assign(G.sq30,{x:w*.5,y:h*.28});Object.assign(G.prot,{x:w/2,y:h*.62});G.comp.N=[w*.4,h*.7];G.comp.Q=[w*.4+4*CM,h*.7]}
+const G={ruler:{on:0,x:0,y:0,a:0,k:1,L:17*CM},sq45:{on:0,x:0,y:0,a:0,k:1,L:10*CM},sq30:{on:0,x:0,y:0,a:0,k:1,L:12*CM},prot:{on:0,x:0,y:0,a:0,k:1,L:200},comp:{on:0,N:[0,0],Q:[0,0],hs:-1,down:1,L:250}};
+function initGeo(only){const w=innerWidth,h=innerHeight,V=(x,y)=>[(x-ox)/Z,(y-oy)/Z],put=(k,x,y)=>{if(!only||only===k){const q=V(x,y);G[k].x=q[0];G[k].y=q[1];if(only)G[k].k=Z===1?1:Math.max(.3,Math.min(2.5,1))}};
+ put('ruler',Math.max(20,w/2-G.ruler.L*Z/2),h*.66);put('sq45',w*.1,h*.28);put('sq30',w*.5,h*.28);put('prot',w/2,h*.62);
+ if(!only||only==='comp'){const N=V(w*.4,h*.7);G.comp.N=N;G.comp.Q=[N[0]+4*CM,N[1]]}}
+// is the instrument's anchor on screen? (if not, bring it back into view when Geometry opens)
+function geoSeen(k){const g=G[k],a=k==='comp'?G.comp.N:[g.x,g.y],p=s2(a);return p[0]>-30&&p[0]<innerWidth+30&&p[1]>-30&&p[1]<innerHeight+30}
 const tk=(L,lab)=>{let s='<g fill="none" stroke="#1e3a5f" stroke-width=".8" font-size="11" pointer-events="none">';const n=Math.floor(L/MM+.05);for(let i=0;i<=n;i++){const x=(i*CM/10).toFixed(1),l=i%10?i%5?7:12:18;s+=`<path d="M${x} 0v${l}"/>`;if(lab&&i%10==0)s+=`<text x="${x}" y="31" text-anchor="middle" stroke="none" fill="#1e3a5f">${i/10}</text>`}return s+'</g>'};
 function protBody(R){let t='',l='';for(let d=0;d<=180;d++){const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a),n=d%10?d%5?7:11:16;t+=`M${(R*c).toFixed(1)} ${(-R*s).toFixed(1)}L${((R-n)*c).toFixed(1)} ${(-(R-n)*s).toFixed(1)}`;
   if(d%10==0){const at=r=>`translate(${(r*c).toFixed(1)} ${(-r*s).toFixed(1)}) rotate(${90-d})`;l+=`<text transform="${at(R-27)}" text-anchor="middle" dominant-baseline="middle">${d}</text>`;if(R>=170)l+=`<text transform="${at(R-46)}" text-anchor="middle" dominant-baseline="middle" opacity=".7">${180-d}</text>`}}
@@ -427,12 +436,12 @@ function body(k,L){
  if(k==='sq45')return `<path data-p="body" fill-rule="evenodd" d="M0 0H${L}L0 ${L}Z M55 55H${L-145}L55 ${L-145}Z" fill="rgba(90,200,120,.38)" stroke="#2f855a" stroke-width="1.5"/>${tk(L-CM,1)}`;
  if(k==='sq30')return `<path data-p="body" fill-rule="evenodd" d="M0 0H${L}L0 ${S30(L)}Z M50 50H${L*.62}L50 ${S30(L)*.62}Z" fill="rgba(255,170,70,.38)" stroke="#c05621" stroke-width="1.5"/>${tk(L-2*CM,1)}`;
  return protBody(L)}
-const handle=(p,[x,y],ic)=>`<g data-p="${p}"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#1e3a8a">${ic}</text></g>`;
-const xbtn=([x,y])=>`<g data-p="x"><title>Put this instrument away</title><circle cx="${x}" cy="${y}" r="16" fill="#e11d48" stroke="#fff" stroke-width="2.5"/><path d="M${x-6} ${y-6}L${x+6} ${y+6}M${x+6} ${y-6}L${x-6} ${y+6}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></g>`;
+const hsc=(x,y)=>` transform="translate(${x} ${y}) scale(${HS}) translate(${-x} ${-y})"`,handle=(p,[x,y],ic)=>`<g data-p="${p}"${hsc(x,y)}><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="#1e3a8a">${ic}</text></g>`;
+const xbtn=([x,y])=>`<g data-p="x"${hsc(x,y)}><title>Put this instrument away</title><circle cx="${x}" cy="${y}" r="16" fill="#e11d48" stroke="#fff" stroke-width="2.5"/><path d="M${x-6} ${y-6}L${x+6} ${y+6}M${x+6} ${y-6}L${x-6} ${y+6}" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></g>`;
 const XPOS={ruler:()=>[24,47],sq45:L=>[26,L*.45],sq30:L=>[26,S30(L)*.45],prot:L=>[-L*.55,-30]};
-const l2s=(k,x,y)=>{const g=G[k],c=Math.cos(g.a),s=Math.sin(g.a);return[g.x+x*c-y*s,g.y+x*s+y*c]};
+const l2s=(k,x,y)=>{const g=G[k],c=Math.cos(g.a),s=Math.sin(g.a),q=g.k||1;return[g.x+(x*c-y*s)*q,g.y+(x*s+y*c)*q]};
 function edges(){const r=[];for(const k of KINDS)if(G[k].on)DEF[k].E(G[k].L).forEach(e=>{const a=l2s(k,e[0],e[1]),b=l2s(k,e[2],e[3]);r.push([a[0],a[1],b[0],b[1]])});return r}
-function nearEdge(x,y,lim=28){if(Z!==1)return null;let best=null,bd=lim;for(const e of edges()){const d=dseg([x,y],[e[0],e[1]],[e[2],e[3]]);if(d<bd){bd=d;best=e}}return best}
+function nearEdge(x,y,lim=28){lim/=Z;let best=null,bd=lim;for(const e of edges()){const d=dseg([x,y],[e[0],e[1]],[e[2],e[3]]);if(d<bd){bd=d;best=e}}return best}
 function proj(x,y,e){const dx=e[2]-e[0],dy=e[3]-e[1],t=Math.max(-.05,Math.min(1.05,((x-e[0])*dx+(y-e[1])*dy)/(dx*dx+dy*dy)));return[e[0]+t*dx,e[1]+t*dy]}
 // ---------- compass
 const radius=()=>Math.hypot(G.comp.Q[0]-G.comp.N[0],G.comp.Q[1]-G.comp.N[1]);
@@ -451,16 +460,16 @@ function compSVG(){const c=G.comp,L=c.L,{d,u,H}=compGeom(),[nx,ny]=c.N,[qx,qy]=c
  <path d="M${A}L${B}" stroke="#6d7480" stroke-width="3.5"/><g transform="translate(${M}) rotate(${deg(B[0]-A[0],B[1]-A[1])})"><rect x="-6" y="-11" width="12" height="22" rx="3" fill="url(#metal)" stroke="#333"/><path d="M-6 -6H6M-6 -2H6M-6 2H6M-6 6H6" stroke="#555" stroke-width=".8"/></g>
  <g data-p="K" transform="translate(${H}) rotate(${ha})"><rect x="10" y="-5" width="14" height="10" fill="url(#metal)" stroke="#3a414c"/><rect x="21" y="-9" width="36" height="18" rx="5" fill="url(#metal)" stroke="#3a414c"/><path d="${ridges}" stroke="#4a5260" stroke-width="1.2"/><circle cx="42" r="24" fill="rgba(0,0,0,.001)"/></g>
  <circle data-p="move" cx="${H[0]}" cy="${H[1]}" r="16" fill="url(#metal)" stroke="#333" stroke-width="1.5"/><circle cx="${H[0]}" cy="${H[1]}" r="6" fill="#7b828e" stroke="#333" pointer-events="none"/><path d="M${H[0]-4} ${H[1]-4}l8 8" stroke="#222" stroke-width="2" pointer-events="none"/>`;
-  if(tool==='geo'&&(gm==='move'||moveOn)){const ring=(p,[x,y],col,n)=>`<circle data-p="${p}" cx="${x}" cy="${y}" r="21" fill="rgba(0,0,0,.001)" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+38}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${n}</text>`;
+  if(tool==='geo'&&(gm==='move'||moveOn)){const ring=(p,[x,y],col,n)=>`<g${hsc(x,y)}><circle data-p="${p}" cx="${x}" cy="${y}" r="21" fill="rgba(0,0,0,.001)" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/><text x="${x}" y="${y+38}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${n}</text></g>`;
   s+=ring('N',c.N,'#2563eb','needle')+ring('Q',c.Q,'#e11d48','radius')+handle('size',at(c.N,.58),'⤡')+handle('K',[K[0]+u[0]*30,K[1]+u[1]*30],'↻')}
  s+=xbtn([H[0]-u[0]*10-u[1]*58,H[1]-u[1]*10+u[0]*58]);
  return s+`<text x="${K[0]+30}" y="${K[1]+5}" font-size="15" font-weight="700" fill="#2563eb" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">r = ${(d/CM).toFixed(1)} cm</text></g>`}
 const GRAD=`<defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b93a1"/><stop offset=".35" stop-color="#f4f6f9"/><stop offset=".7" stop-color="#aab1bd"/><stop offset="1" stop-color="#646c79"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89b00"/><stop offset=".4" stop-color="#ffd84d"/><stop offset="1" stop-color="#c98a00"/></linearGradient></defs>`;
 function gr(noInk){let s='';const act=tool==='geo'&&(gm==='move'||moveOn);
- for(const k of KINDS){const g=G[k];if(!g.on)continue;const d=DEF[k];
-  s+=`<g data-g="${k}" transform="translate(${g.x} ${g.y}) rotate(${g.a*180/Math.PI})">${body(k,g.L)}${act?handle('rot',d.rot(g.L),'⟳')+handle('size',d.siz(g.L),'⤡'):''}${xbtn(XPOS[k](g.L))}</g>`}
- if(tool==='geo'&&gm==='line')for(const e of edges())s+=`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="#2563eb" stroke-width="4" stroke-dasharray="9 7" opacity=".8"/>`;
- $('#geo').innerHTML=s;$('#comp').innerHTML=(G.comp.on?GRAD+compSVG():'')+marks();if(!noInk)drawInk()}
+ const vis=tool==='geo';for(const k of KINDS){const g=G[k];if(!g.on||!vis)continue;const d=DEF[k];HS=1/(Z*(g.k||1));
+  s+=`<g data-g="${k}" transform="translate(${g.x} ${g.y}) rotate(${g.a*180/Math.PI}) scale(${g.k||1})">${body(k,g.L)}${act?handle('rot',d.rot(g.L),'⟳')+handle('size',d.siz(g.L),'⤡'):''}${xbtn(XPOS[k](g.L))}</g>`}
+ if(vis&&gm==='line')for(const e of edges())s+=`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="#2563eb" stroke-width="${4/Z}" stroke-dasharray="${9/Z} ${7/Z}" opacity=".8"/>`;
+ HS=1/Z;const T=`<g transform="translate(${ox} ${oy}) scale(${Z})">`;$('#geo').innerHTML=T+s+'</g>';$('#comp').innerHTML=T+(G.comp.on&&vis?GRAD+compSVG():'')+marks()+'</g>';if(!noInk)drawInk()}
 // ---------- geometry mode
 let moveOn=false,arcStep='centre',rLock=false,joinA=null,joinB=null,joinInk=true,joinExt=false,lastJoin='',arcMode='arc',arcFromPt=false,busy=false;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -508,20 +517,20 @@ function userRadius(cm){rLock=true;setRadius(cm,true);if(arcStep==='point'){arcF
 function setArcMode(m){arcMode=m;gr();gui()}
 function afterCentre(){if(rLock){arcFromPt=false;if(arcMode==='circle')runCircle();else setStep('draw')}else setStep('point')}
 function setRadius(cm,force){const c=G.comp;if(!(cm>0)||(rLock&&!force))return;let r=Math.min(Math.max(cm*CM,10),890);if(r>2*c.L-10)c.L=(r+10)/2;const a=Math.atan2(c.Q[1]-c.N[1],c.Q[0]-c.N[0]);c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)];gr();gui()}
-function addArc(p){const c=G.comp,cx=c.N[0]-ox,cy=c.N[1]-oy;snap();pushS({c:color,w:size,v:1,g:1,ctr:[cx,cy],p});
- if(needleMark&&!P().s.some(q=>q.st==='pin'&&Math.hypot(q.p[0][0]-cx,q.p[0][1]-cy)<1.5))pushS({c:color,w:3,v:1,st:'pin',p:[[cx,cy,3]]});save();draw()}
+function addArc(p){const c=G.comp,cx=c.N[0],cy=c.N[1];snap();pushS({c:color,w:size/Z,v:1,g:1,ctr:[cx,cy],p});
+ if(needleMark&&!P().s.some(q=>q.st==='pin'&&Math.hypot(q.p[0][0]-cx,q.p[0][1]-cy)<1.5))pushS({c:color,w:3/Z,v:1,st:'pin',p:[[cx,cy,3/Z]]});save();draw()}
 async function runCircle(){if(busy)return;const c=G.comp,r=radius(),a0=Math.atan2(c.Q[1]-c.N[1],c.Q[0]-c.N[0]);busy=true;gui();
- const put=a=>c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)],s=c.down?{c:color,w:size,v:1,p:[[c.Q[0]-ox,c.Q[1]-oy,size]]}:null;let ang=a0;
- await anim(Math.min(2800,Math.max(1200,r*5)),t=>{const na=a0+ease(t)*Math.PI*2,n=Math.max(1,Math.ceil(Math.abs(na-ang)/.02));for(let i=1;i<=n;i++){put(ang+(na-ang)*i/n);if(s){s.p.push([c.Q[0]-ox,c.Q[1]-oy,size]);liveArc(s)}}ang=na;gr(1)});
+ const put=a=>c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)],s=c.down?{c:color,w:size/Z,v:1,p:[[c.Q[0],c.Q[1],size/Z]]}:null;let ang=a0;
+ await anim(Math.min(2800,Math.max(1200,r*5)),t=>{const na=a0+ease(t)*Math.PI*2,n=Math.max(1,Math.ceil(Math.abs(na-ang)/.02));for(let i=1;i<=n;i++){put(ang+(na-ang)*i/n);if(s){s.p.push([c.Q[0],c.Q[1],size/Z]);liveArc(s)}}ang=na;gr(1)});
  cs=null;if(s)addArc(s.p);busy=false;if(autoStep){arcStep='centre';arcFromPt=false}else arcFromPt=true;gr();gui()}
 function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$('#hint'),sx=b.scrollLeft;b.style.display=on?'flex':'none';h.style.display=on?'block':'none';{const ht=on?hintText():'';if(ht!==lastHint){lastHint=ht;h.textContent=ht;showHint()}}b.innerHTML='';st.innerHTML='';st.style.display=on&&(gm==='arc'||gm==='join')?'flex':'none';if(!on)return;
  let box=b;const mk=(l,f,sel,dis)=>{const x=document.createElement('button');x.textContent=l;if(sel)x.className='on';if(dis)x.disabled=true;x.onclick=f;box.appendChild(x);return x},sep=()=>box.insertAdjacentHTML('beforeend','<span class="sep"></span>');
  [['move','✋ Move / resize'],['line','╱ Draw line'],['join','📏 Join 2 points']].forEach(([k,l])=>mk(l,()=>setGm(k),gm===k));sep();
- [['ruler','📏 Ruler'],['sq45','◺ 45°'],['sq30','◿ 30°-60°'],['prot','◠ Protractor'],['comp','🧭 Compass']].forEach(([k,l])=>mk(l,()=>{if(k==='comp'){if(!G.comp.on||gm!=='arc'){G.comp.on=1;setGm('arc')}else{G.comp.on=0;setGm('move')}return}G[k].on=G[k].on?0:1;gr();gui()},G[k].on));
+ [['ruler','📏 Ruler'],['sq45','◺ 45°'],['sq30','◿ 30°-60°'],['prot','◠ Protractor'],['comp','🧭 Compass']].forEach(([k,l])=>mk(l,()=>{if(k==='comp'){if(!G.comp.on||gm!=='arc'){G.comp.on=1;setGm('arc')}else{G.comp.on=0;setGm('move')}return}G[k].on=G[k].on?0:1;if(G[k].on&&!geoSeen(k))initGeo(k);gr();gui()},G[k].on));
  mk('ℹ️',showHint).title='Show the instructions again';if(gm==='line'||gm==='join')mk(['━ Solid line','┈ Dotted line','╌ Dashed line'][dash],()=>{dash=(dash+1)%3;savePrefs();gui()},dash>0).title='Line style for Draw line and Join';
  sep();mk('🔍 Zoom ×'+zoomZ,()=>{zoomZ={2:3,3:4,4:6,6:2}[zoomZ]||3;savePrefs();gui();toast('Magnifier zoom ×'+zoomZ,1500)});
  mk(fineAim?'🎯 Fine aim on':'🎯 Fine aim off',()=>{fineAim=!fineAim;savePrefs();gui();toast(fineAim?'Fine aim: the point moves slower than your finger for exact placing.':'Fine aim off: the point follows your finger.',3500)},fineAim);
- sep();mk('Hide all',()=>{for(const k in G)G[k].on=0;setGm('move')});mk('✔ Done',()=>setTool('pen'));b.scrollLeft=sx;
+ sep();mk('➖ Tools',()=>toolSize(1/1.2),false,busy).title='Make the ruler, set squares and protractor smaller';mk('➕ Tools',()=>toolSize(1.2),false,busy).title='Make the ruler, set squares and protractor bigger';sep();mk('Hide all',()=>{for(const k in G)G[k].on=0;setGm('move')});mk('✔ Done',()=>setTool('pen'));b.scrollLeft=sx;
  box=st;const mini=stepsMini;
  // panel tools: drag handle, smaller/bigger, move to top/bottom
  const grip=document.createElement('button');grip.textContent='⠿';grip.className='grip';grip.title='Drag to move this panel anywhere';grip.onpointerdown=stepsDrag;st.appendChild(grip);
@@ -551,10 +560,10 @@ function stepsDrag(e){e.preventDefault();const st=$('#steps'),r=st.getBoundingCl
 // ---------- exact points: line ends, crossings and arc centres
 function snapPoints(){const pts=[],lines=[];
  for(const s of P().s){if(s.k==='i'||s.h)continue;
-  if(s.v&&!s.g){const xs=s.p.map(q=>q[0]),ys=s.p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x1-x0<16&&y1-y0<16){const f=off(s);if(f.vis)pts.push([(x0+x1)/2+ox+f.x,(y0+y1)/2+oy+f.y]);continue}}
-  if(!(s.g||s.p.length===2||(!s.v&&!s.m&&s.p.length<=5)))continue;const f=off(s);if(!f.vis)continue;const p=s.p.map(q=>[q[0]+ox+f.x,q[1]+oy+f.y]);
+  if(s.v&&!s.g){const xs=s.p.map(q=>q[0]),ys=s.p.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(x1-x0<16&&y1-y0<16){const f=off(s);if(f.vis)pts.push([(x0+x1)/2+f.x,(y0+y1)/2+f.y]);continue}}
+  if(!(s.g||s.p.length===2||(!s.v&&!s.m&&s.p.length<=5)))continue;const f=off(s);if(!f.vis)continue;const p=s.p.map(q=>[q[0]+f.x,q[1]+f.y]);
   const closed=Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<2;if(!closed)pts.push(p[0],p[p.length-1]);
-  if(!s.v&&p.length>2&&p.length<=5)pts.push(...p.slice(1,-1));if(s.ctr)pts.push([s.ctr[0]+ox+f.x,s.ctr[1]+oy+f.y]);
+  if(!s.v&&p.length>2&&p.length<=5)pts.push(...p.slice(1,-1));if(s.ctr)pts.push([s.ctr[0]+f.x,s.ctr[1]+f.y]);
   const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);lines.push({p,b:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})}
  const apart=(a,b)=>a[2]<b[0]-1||b[2]<a[0]-1||a[3]<b[1]-1||b[3]<a[1]-1,box=(a,c)=>[Math.min(a[0],c[0]),Math.min(a[1],c[1]),Math.max(a[0],c[0]),Math.max(a[1],c[1])];
  for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const A=lines[i],B=lines[j];if(apart(A.b,B.b))continue;
@@ -562,30 +571,30 @@ function snapPoints(){const pts=[],lines=[];
    for(let n=1;n<B.p.length;n++){const c=B.p[n-1],d=B.p[n],den=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);if(Math.abs(den)<1e-9)continue;
     const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den,u=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den;if(t>=0&&t<=1&&u>=0&&u<=1)pts.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])}}}
  return pts}
-function snapTo(x,y,pts,lim=20){let best=null,bd=lim;for(const q of pts){const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=q}}return best?{p:[...best],on:true}:{p:[x,y],on:false}}
+function snapTo(x,y,pts,lim=20/Z){let best=null,bd=lim;for(const q of pts){const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=q}}return best?{p:[...best],on:true}:{p:[x,y],on:false}}
 // magnifier shown above the finger while aiming
 function clearLoupe(){fctx.setTransform(dpr,0,0,dpr,0,0);fctx.clearRect(0,0,innerWidth,innerHeight)}
 // magnifier: shows the ink, the instrument edges and the ruler's mm marks around the aimed point
-function loupe(x,y,q){clearLoupe();const R=Math.round(Math.min(90,Math.max(62,innerWidth*.09))),Z=zoomZ,[px,py]=q.p,half=R/Z,
-  cx=Math.max(R+4,Math.min(innerWidth-R-4,x)),cy=y>R*2+140?y-R-60:y+R+60,M=(w)=>[cx+(w[0]-px)*Z,cy+(w[1]-py)*Z],ln=(A,B)=>{fctx.beginPath();fctx.moveTo(A[0],A[1]);fctx.lineTo(B[0],B[1]);fctx.stroke()};
+function loupe(x,y,q){clearLoupe();const R=Math.round(Math.min(90,Math.max(62,innerWidth*.09))),ZM=zoomZ,[wx,wy]=q.p,px=wx*Z+ox,py=wy*Z+oy,half=R/ZM,
+  cx=Math.max(R+4,Math.min(innerWidth-R-4,x)),cy=y>R*2+140?y-R-60:y+R+60,M=(w)=>[cx+(w[0]*Z+ox-px)*ZM,cy+(w[1]*Z+oy-py)*ZM],ln=(A,B)=>{fctx.beginPath();fctx.moveTo(A[0],A[1]);fctx.lineTo(B[0],B[1]);fctx.stroke()};
  fctx.save();fctx.beginPath();fctx.arc(cx,cy,R,0,7);fctx.fillStyle=BG[bg][0];fctx.fill();fctx.clip();
  for(const c of[cv,ink])fctx.drawImage(c,(px-half)*dpr,(py-half)*dpr,2*half*dpr,2*half*dpr,cx-R,cy-R,2*R,2*R);
  fctx.lineCap='round';
  for(const k of KINDS){const g=G[k];if(!g.on)continue;fctx.strokeStyle='rgba(30,64,175,.9)';fctx.lineWidth=2;for(const e of DEF[k].E(g.L))ln(M(l2s(k,e[0],e[1])),M(l2s(k,e[2],e[3])));
   if(k==='prot')continue;const Lt=k==='ruler'?g.L:k==='sq45'?g.L-CM:g.L-2*CM,n=Math.floor(Lt/MM+.05);fctx.lineWidth=1;fctx.fillStyle='#1e3a5f';fctx.strokeStyle='#1e3a5f';fctx.font='bold 13px system-ui';fctx.textAlign='center';fctx.textBaseline='middle';
-  for(let i=0;i<=n;i++){const lx=i*MM,W0=l2s(k,lx,0);if(Math.hypot(W0[0]-px,W0[1]-py)>half*1.5)continue;const l=i%10?i%5?7:12:18;ln(M(W0),M(l2s(k,lx,l)));if(i%10===0){const T=M(l2s(k,lx,l+9));fctx.fillText(i/10,T[0],T[1])}}}
+  for(let i=0;i<=n;i++){const lx=i*MM,W0=l2s(k,lx,0);const S0=s2(W0);if(Math.hypot(S0[0]-px,S0[1]-py)>half*1.5)continue;const l=i%10?i%5?7:12:18;ln(M(W0),M(l2s(k,lx,l)));if(i%10===0){const T=M(l2s(k,lx,l+9));fctx.fillText(i/10,T[0],T[1])}}}
  fctx.restore();const col=q.on?'#16a34a':'#2563eb';fctx.strokeStyle=col;fctx.lineWidth=q.on?5:2;fctx.beginPath();fctx.arc(cx,cy,R,0,7);fctx.stroke();
  fctx.lineWidth=1.5;fctx.beginPath();fctx.moveTo(cx-18,cy);fctx.lineTo(cx+18,cy);fctx.moveTo(cx,cy-18);fctx.lineTo(cx,cy+18);fctx.stroke();
- fctx.font='bold 12px system-ui';fctx.textAlign='center';fctx.fillStyle=col;fctx.fillText((q.on?'✔ exact point · ':'')+'×'+Z,cx,cy+R+14);
+ fctx.font='bold 12px system-ui';fctx.textAlign='center';fctx.fillStyle=col;fctx.fillText((q.on?'✔ exact point · ':'')+'×'+ZM,cx,cy+R+14);
  fctx.beginPath();fctx.arc(px,py,q.on?11:6,0,7);fctx.stroke()}
 // aim with the magnifier; the point is taken when the finger lifts.
 // Fine aim: the point moves at about a third of the finger's speed, so small corrections are easy.
 function aim(e,move,done){const pts=snapPoints(),s0=[e.clientX,e.clientY];let q;document.body.classList.add('aiming');
- const go=v=>{const k=fineAim?.35:1;q=snapTo(s0[0]+(v.clientX-s0[0])*k,s0[1]+(v.clientY-s0[1])*k,pts,fineAim?14:20);if(move)move(q.p);loupe(v.clientX,v.clientY,q)};go(e);
- drag(e,go,()=>{document.body.classList.remove('aiming');clearLoupe();done(q.p)})}
-function marks(){if(tool!=='geo')return'';let s='';const dot=([x,y],t,col)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="${col}"/><text x="${x+11}" y="${y-10}" font-size="17" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text></g>`;
- if((gm==='join'||gm==='line')&&extLine&&!busy&&P().s.includes(extLine)&&extLine.p.length===2){const f=off(extLine),A=[extLine.p[0][0]+ox+f.x,extLine.p[0][1]+oy+f.y],B=[extLine.p[1][0]+ox+f.x,extLine.p[1][1]+oy+f.y],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,u=[(B[0]-A[0])/d,(B[1]-A[1])/d],deg=Math.atan2(u[1],u[0])*180/Math.PI;
-  const hd=(P2,k,r)=>`<g data-p="${k}" transform="translate(${P2[0]} ${P2[1]}) rotate(${r})"><title>Drag to extend or shorten the line</title><circle r="16" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M-5 -7L7 0L-5 7Z" fill="#fff"/></g>`;
+ const go=v=>{const k=fineAim?.35:1;q=snapTo(s0[0]+(v.clientX-s0[0])*k,s0[1]+(v.clientY-s0[1])*k,pts,(fineAim?14:20)/Z);if(move)move(q.p);loupe(v.sx,v.sy,q)};go(e);
+ gdrag(e,go,()=>{document.body.classList.remove('aiming');clearLoupe();done(q.p)})}
+function marks(){if(tool!=='geo')return'';let s='';const dot=([x,y],t,col)=>`<g pointer-events="none"${hsc(x,y)}><circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="${col}"/><text x="${x+11}" y="${y-10}" font-size="17" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text></g>`;
+ if((gm==='join'||gm==='line')&&extLine&&!busy&&P().s.includes(extLine)&&extLine.p.length===2){const f=off(extLine),A=[extLine.p[0][0]+f.x,extLine.p[0][1]+f.y],B=[extLine.p[1][0]+f.x,extLine.p[1][1]+f.y],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,u=[(B[0]-A[0])/d,(B[1]-A[1])/d],deg=Math.atan2(u[1],u[0])*180/Math.PI;
+  const hd=(P2,k,r)=>`<g data-p="${k}" transform="translate(${P2[0]} ${P2[1]}) rotate(${r}) scale(${HS})"><title>Drag to extend or shorten the line</title><circle r="16" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M-5 -7L7 0L-5 7Z" fill="#fff"/></g>`;
   s+=hd([B[0]+u[0]*26,B[1]+u[1]*26],'eB',deg)+hd([A[0]-u[0]*26,A[1]-u[1]*26],'eA',deg+180)}
  if(gm==='join'&&joinA)s+=dot(joinA,'A','#16a34a');if(gm==='join'&&joinB)s+=dot(joinB,'B','#16a34a');if(gm==='arc'&&G.comp.on&&arcStep==='point')s+=dot(G.comp.N,'needle','#2563eb');return s}
 // put the ruler edge exactly on A–B (0 at the left-hand point) and rule the line
@@ -595,14 +604,14 @@ async function joinPoints(A,B){if(B[0]<A[0]||(B[0]===A[0]&&B[1]<A[1]))[A,B]=[B,A
   r.on=1;r.L=Math.min(DEF.ruler.max,Math.max(r.L,Math.ceil(d/CM+(joinExt?1:0))*CM));
   // 1. the ruler slides onto the two points
   await anim(450,t=>{const k=ease(t);r.x=x0+(A[0]-x0)*k;r.y=y0+(A[1]-y0)*k;r.a=a0+da*k;gr()});r.x=A[0];r.y=A[1];r.a=a1;gr();
-  if(joinInk){const P0=[A[0]-ux*ext,A[1]-uy*ext],P1=[B[0]+ux*ext,B[1]+uy*ext],len=d+2*ext,ang=Math.atan2(-.5*uy-.87*ux,-.5*ux+.87*uy),w=[P0[0]-ox,P0[1]-oy],s={c:color,w:size,g:1,ds:dash,p:[w,w]};
+  if(joinInk){const P0=[A[0]-ux*ext,A[1]-uy*ext],P1=[B[0]+ux*ext,B[1]+uy*ext],len=d+2*ext,ang=Math.atan2(-.5*uy-.87*ux,-.5*ux+.87*uy),w=[P0[0],P0[1]],s={c:color,w:size/Z,g:1,ds:dash,p:[w,w]};
    // 2. the pencil is lowered onto the first point
-   await anim(260,t=>pencilFx(P0,ang,60*(1-ease(t)),ease(t)));
+   await anim(260,t=>pencilFx(s2(P0),ang,60*(1-ease(t)),ease(t)));
    // 3. it draws along the ruler edge
-   await anim(Math.min(1800,Math.max(700,len*2.2)),t=>{const q=ease(t),tip=[P0[0]+(P1[0]-P0[0])*q,P0[1]+(P1[1]-P0[1])*q];s.p=[w,[tip[0]-ox,tip[1]-oy]];cs=s;draw();pencilFx(tip,ang,0,1)});
-   s.p=[w,[P1[0]-ox,P1[1]-oy]];cs=null;snap();extLine={c:color,w:size,g:1,ds:dash,p:s.p};pushS(extLine);save();draw();
+   await anim(Math.min(1800,Math.max(700,len*2.2)),t=>{const q=ease(t),tip=[P0[0]+(P1[0]-P0[0])*q,P0[1]+(P1[1]-P0[1])*q];s.p=[w,[tip[0],tip[1]]];cs=s;draw();pencilFx(s2(tip),ang,0,1)});
+   s.p=[w,[P1[0],P1[1]]];cs=null;snap();extLine={c:color,w:size/Z,g:1,ds:dash,p:s.p};pushS(extLine);save();draw();
    // 4. it lifts away
-   await anim(260,t=>pencilFx(P1,ang,60*ease(t),1-ease(t)));clearLoupe()}
+   await anim(260,t=>pencilFx(s2(P1),ang,60*ease(t),1-ease(t)));clearLoupe()}
   lastJoin=(d/CM).toFixed(1)+' cm · drag the green ▶ arrows to extend';return true}
  finally{busy=false;cs=null}}
 // follow one finger/pen until it lifts
@@ -610,54 +619,57 @@ function drag(e,mv,fin){const id=e.pointerId,m=v=>{if(v.pointerId===id)mv(v)},up
 // sweep the compass; jump=true starts the pencil where the board was touched
 function sweep(e,jump,cb,dry){const c=G.comp,r=radius(),pAng=v=>Math.atan2(v.clientY-c.N[1],v.clientX-c.N[0]);let pa=pAng(e),ang=jump?pa:Math.atan2(c.Q[1]-c.N[1],c.Q[0]-c.N[0]),total=0;
  const put=a=>c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)];put(ang);gr();
- const s=c.down&&!dry?{c:color,w:size,v:1,p:[[c.Q[0]-ox,c.Q[1]-oy,size]]}:null;document.body.classList.add('aiming');
- drag(e,v=>{const na=pAng(v);let d=na-pa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;pa=na;total+=Math.abs(d);
+ const s=c.down&&!dry?{c:color,w:size/Z,v:1,p:[[c.Q[0],c.Q[1],size/Z]]}:null;document.body.classList.add('aiming');
+ gdrag(e,v=>{const na=pAng(v);let d=na-pa;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;pa=na;total+=Math.abs(d);
    const n=Math.max(1,Math.ceil(Math.abs(d)/.02));
-   for(let i=1;i<=n;i++){put(ang+d*i/n);if(s){s.p.push([c.Q[0]-ox,c.Q[1]-oy,size]);liveArc(s)}}ang+=d;gr(1)},
+   for(let i=1;i<=n;i++){put(ang+d*i/n);if(s){s.p.push([c.Q[0],c.Q[1],size/Z]);liveArc(s)}}ang+=d;gr(1)},
   // an accidental tap (almost no sweep) leaves no mark
   ()=>{document.body.classList.remove('aiming');const ok=!!s&&total*r>8;cs=null;if(ok)addArc(s.p);else draw();if(cb)cb(ok)})}
 for(const el of[$('#geo'),$('#comp')])el.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-p]');if(el&&(el.dataset.p==='eA'||el.dataset.p==='eB')&&!busy){e.preventDefault();e.stopPropagation();extDrag(e,el.dataset.p);return}if(el&&el.dataset.p==='x'&&!busy){e.preventDefault();e.stopPropagation();putAway(el.closest('[data-g]').dataset.g);return}if(!el||tool!=='geo'||busy)return;e.preventDefault();geoDrag(e,el.closest('[data-g]').dataset.g,el.dataset.p)});
 // drag the green arrows to lengthen the line straight on, beyond either point (or shorten it)
-function extDrag(e,k){const L=extLine,p0=L.p.map(q=>[...q]),A=p0[0],B=p0[1],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,u=[(B[0]-A[0])/d,(B[1]-A[1])/d],f=off(L);let moved=false;document.body.classList.add('aiming');
- drag(e,v=>{const q=[v.clientX-ox-f.x,v.clientY-oy-f.y];if(!moved){snap();moved=true}
+function extDrag(e,k){e=GW(e);const L=extLine,p0=L.p.map(q=>[...q]),A=p0[0],B=p0[1],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,u=[(B[0]-A[0])/d,(B[1]-A[1])/d],f=off(L);let moved=false;document.body.classList.add('aiming');
+ gdrag(e,v=>{const q=[v.clientX-f.x,v.clientY-f.y];if(!moved){snap();moved=true}
   if(k==='eB'){const t=Math.max(5,(q[0]-A[0])*u[0]+(q[1]-A[1])*u[1]);L.p=[A,[A[0]+u[0]*t,A[1]+u[1]*t]]}else{const t=Math.max(5,(B[0]-q[0])*u[0]+(B[1]-q[1])*u[1]);L.p=[[B[0]-u[0]*t,B[1]-u[1]*t],B]}
   const len=Math.hypot(L.p[1][0]-L.p[0][0],L.p[1][1]-L.p[0][1]),ex=(len-d)/CM;draw();gr();measure(v,(len/CM).toFixed(1)+' cm ('+(ex>=0?'+':'')+ex.toFixed(1)+')')},
  ()=>{document.body.classList.remove('aiming');hideMeas();if(moved)save();gr()})}
+// ➖ ➕ Tools: smaller or bigger ruler, set squares and protractor (each keeps its centre). The compass follows the zoom or its own size handle.
+function toolSize(f){let n=0;for(const k of KINDS){const g=G[k];if(!g.on)continue;const D=DEF[k],[cx,cy]=D.c(g.L),C=l2s(k,cx,cy),nk=Math.max(.3,Math.min(2.5,(g.k||1)*f));if(nk===(g.k||1))continue;g.k=nk;const c=Math.cos(g.a),s=Math.sin(g.a);g.x=C[0]-(cx*c-cy*s)*nk;g.y=C[1]-(cx*s+cy*c)*nk;n++}
+ gr();if(!n)toast('Tools are already at their smallest / biggest size.',1800)}
 // red ✖: put one instrument away
 function putAway(k){G[k].on=0;const any=KINDS.some(q=>G[q].on)||G.comp.on;
  if(tool==='geo'){if(!any)setTool('pen');else if((k==='comp'&&gm==='arc')||((gm==='line'||gm==='join')&&!KINDS.some(q=>G[q].on)))setGm('move');else{gr();gui()}}else gr();
  toast({ruler:'Ruler',sq45:'45° set square',sq30:'30°-60° set square',prot:'Protractor',comp:'Compass'}[k]+' put away. Bring it back from 📐 Geometry.',2500)}
 // ✋ in the compass / join panel: move and resize instruments, the pencil does not draw
 function toggleMove(){moveOn=!moveOn;document.body.classList.toggle('gm-move',moveOn);gr();gui();}
-function geoDrag(e,k,part){const g=G[k],sx=e.clientX,sy=e.clientY;
+function geoDrag(e,k,part){e=GW(e);const g=G[k],sx=e.clientX,sy=e.clientY;
  if(k==='comp'){const c=g,n0=[...c.N],q0=[...c.Q];
   if(part==='K')return sweep(e,false,null,gm==='move'||moveOn);
-  if(part==='N'||part==='move')return drag(e,v=>{const dx=v.clientX-sx,dy=v.clientY-sy;c.N=[n0[0]+dx,n0[1]+dy];c.Q=[q0[0]+dx,q0[1]+dy];gr()});
-  if(part==='Q'&&rLock){const r=radius();return drag(e,v=>{const a=Math.atan2(v.clientY-c.N[1],v.clientX-c.N[0]);c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)];gr()})}
-  if(part==='Q')return drag(e,v=>{const dx=v.clientX-c.N[0],dy=v.clientY-c.N[1],d=Math.hypot(dx,dy)||1,m=Math.min(Math.max(Math.round(d/MM)*CM/10,10),2*c.L-10);c.Q=[c.N[0]+dx/d*m,c.N[1]+dy/d*m];gr()},gui);
+  if(part==='N'||part==='move')return gdrag(e,v=>{const dx=v.clientX-sx,dy=v.clientY-sy;c.N=[n0[0]+dx,n0[1]+dy];c.Q=[q0[0]+dx,q0[1]+dy];gr()});
+  if(part==='Q'&&rLock){const r=radius();return gdrag(e,v=>{const a=Math.atan2(v.clientY-c.N[1],v.clientX-c.N[0]);c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)];gr()})}
+  if(part==='Q')return gdrag(e,v=>{const dx=v.clientX-c.N[0],dy=v.clientY-c.N[1],d=Math.hypot(dx,dy)||1,m=Math.min(Math.max(Math.round(d/MM)*CM/10,10),2*c.L-10);c.Q=[c.N[0]+dx/d*m,c.N[1]+dy/d*m];gr()},gui);
   const mx=(n0[0]+q0[0])/2,my=(n0[1]+q0[1])/2,d0=Math.hypot(sx-mx,sy-my),L0=c.L;
-  return drag(e,v=>{c.L=Math.max(150,radius()/2+5,Math.min(450,L0+(Math.hypot(v.clientX-mx,v.clientY-my)-d0)*1.5));gr()})}
+  return gdrag(e,v=>{c.L=Math.max(150,radius()/2+5,Math.min(450,L0+(Math.hypot(v.clientX-mx,v.clientY-my)-d0)*1.5));gr()})}
  const D=DEF[k];
  if(part==='rot'){const[cx,cy]=D.c(g.L),C=l2s(k,cx,cy),a0=Math.atan2(sy-C[1],sx-C[0])-g.a;
-  drag(e,v=>{let a=Math.atan2(v.clientY-C[1],v.clientX-C[0])-a0;const q=Math.PI/12,near=Math.round(a/q)*q;if(Math.abs(a-near)<.025)a=near;g.a=a;
-   g.x=C[0]-(cx*Math.cos(a)-cy*Math.sin(a));g.y=C[1]-(cx*Math.sin(a)+cy*Math.cos(a));gr();let t=Math.round(-a*180/Math.PI)%360;measure(v,(t<0?t+360:t)+'°')},hideMeas)}
+  gdrag(e,v=>{let a=Math.atan2(v.clientY-C[1],v.clientX-C[0])-a0;const q=Math.PI/12,near=Math.round(a/q)*q;if(Math.abs(a-near)<.025)a=near;g.a=a;
+   g.x=C[0]-(cx*Math.cos(a)-cy*Math.sin(a))*(g.k||1);g.y=C[1]-(cx*Math.sin(a)+cy*Math.cos(a))*(g.k||1);gr();let t=Math.round(-a*180/Math.PI)%360;measure(v,(t<0?t+360:t)+'°')},hideMeas)}
  else if(part==='size'){const L0=g.L,c=Math.cos(g.a),s=Math.sin(g.a),vertical=k==='sq45'||k==='sq30';
   // measure the drag along the edge that carries the handle
-  const along=v=>{const dx=v.clientX-sx,dy=v.clientY-sy;return vertical?(-dx*s+dy*c)*(k==='sq30'?Math.sqrt(3):1)/.66:dx*c+dy*s};
-  drag(e,v=>{g.L=Math.max(D.min,Math.min(D.max,Math.round((L0+along(v))/D.step)*D.step));gr();measure(v,k==='prot'?'size '+Math.round(g.L/2)+'%':Math.round(g.L/CM)+' cm')},hideMeas)}
- else{const x0=g.x,y0=g.y;drag(e,v=>{g.x=x0+v.clientX-sx;g.y=y0+v.clientY-sy;gr()})}}
-function measure(e,t){const m=$('#meas');m.textContent=t;m.style.display='block';m.style.left=Math.min(innerWidth-160,e.clientX+18)+'px';m.style.top=Math.max(4,e.clientY-40)+'px'}
+  const kk=g.k||1,along=v=>{const dx=(v.clientX-sx)/kk,dy=(v.clientY-sy)/kk;return vertical?(-dx*s+dy*c)*(k==='sq30'?Math.sqrt(3):1)/.66:dx*c+dy*s};
+  gdrag(e,v=>{g.L=Math.max(D.min,Math.min(D.max,Math.round((L0+along(v))/D.step)*D.step));gr();measure(v,k==='prot'?'size '+Math.round(g.L/2)+'%':Math.round(g.L/CM)+' cm')},hideMeas)}
+ else{const x0=g.x,y0=g.y;gdrag(e,v=>{g.x=x0+v.clientX-sx;g.y=y0+v.clientY-sy;gr()})}}
+function measure(e,t){const m=$('#meas');m.textContent=t;m.style.display='block';m.style.left=Math.min(innerWidth-160,(e.sx??e.clientX)+18)+'px';m.style.top=Math.max(4,(e.sy??e.clientY)-40)+'px'}
 function hideMeas(){$('#meas').style.display='none'}
 // drawing while in geometry mode
-function geoDown(e){if(!e.isPrimary||busy)return;if(moveOn){toast('✋ Move is on: tap ✋ Moving to draw',1800);return}const x=e.clientX,y=e.clientY,c=G.comp;
+function geoDown(e){if(!e.isPrimary||busy)return;if(moveOn){toast('✋ Move is on: tap ✋ Moving to draw',1800);return}e=GW(e);const x=e.clientX,y=e.clientY,c=G.comp;
  if(gm==='arc'){
   if(arcStep==='draw'){if(arcMode==='circle')runCircle();else sweep(e,!arcFromPt,ok=>{if(ok&&autoStep){arcStep='centre';arcFromPt=false}else if(ok)arcFromPt=true;gr();gui()})}
   else if(arcStep==='centre'){const v=[c.Q[0]-c.N[0],c.Q[1]-c.N[1]],to=p=>{c.N=[...p];c.Q=[p[0]+v[0],p[1]+v[1]];gr()};aim(e,to,p=>{to(p);if(autoStep)afterCentre();else{gr();gui()}})}
   else{const to=p=>{const d=Math.hypot(p[0]-c.N[0],p[1]-c.N[1]);if(d<10)return false;if(d>2*c.L-10)c.L=Math.min(450,(d+10)/2);const m=Math.min(d,2*c.L-10);c.Q=[c.N[0]+(p[0]-c.N[0])/d*m,c.N[1]+(p[1]-c.N[1])/d*m];gr();return true};
    aim(e,to,p=>{if(!to(p)){toast('Too close to the needle. Touch a point farther away.');return}arcFromPt=true;if(!autoStep){gr();gui()}else if(arcMode==='circle')runCircle();else setStep('draw')})}}
  else if(gm==='join')aim(e,null,p=>{if(!joinA){joinA=p;lastJoin='';gr();gui()}else{const A=joinA;joinB=p;gr();joinPoints(A,p).then(ok=>{if(ok)joinA=null;joinB=null;draw();gr();gui()})}});
- else if(gm==='line'){const pts=snapPoints(),sn=snapTo(x,y,pts),ed=sn.on?null:nearEdge(x,y,36),q=ed?proj(x,y,ed):sn.p,a=[q[0]-ox,q[1]-oy];let b=a;cs={c:color,w:size,g:1,ds:dash,p:[a,a]};loupe(x,y,{p:q,on:sn.on});document.body.classList.add('aiming');
-  drag(e,v=>{if(!cs)return;const end=snapTo(v.clientX,v.clientY,pts),q=end.on?end.p:ed?proj(v.clientX,v.clientY,ed):end.p;b=[q[0]-ox,q[1]-oy];cs.p=[a,b];draw();loupe(v.clientX,v.clientY,{p:q,on:end.on});
+ else if(gm==='line'){const pts=snapPoints(),sn=snapTo(x,y,pts),ed=sn.on?null:nearEdge(x,y,36),q=ed?proj(x,y,ed):sn.p,a=[q[0],q[1]];let b=a;cs={c:color,w:size/Z,g:1,ds:dash,p:[a,a]};loupe(e.sx,e.sy,{p:q,on:sn.on});document.body.classList.add('aiming');
+  gdrag(e,v=>{if(!cs)return;const end=snapTo(v.clientX,v.clientY,pts),q=end.on?end.p:ed?proj(v.clientX,v.clientY,ed):end.p;b=[q[0],q[1]];cs.p=[a,b];draw();loupe(v.sx,v.sy,{p:q,on:end.on});
     let t=Math.round(Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI);measure(v,(Math.hypot(b[0]-a[0],b[1]-a[1])/CM).toFixed(1)+' cm · '+(t<0?t+360:t)+'°')},
    ()=>{hideMeas();clearLoupe();document.body.classList.remove('aiming');const s=cs;cs=null;if(s&&Math.hypot(b[0]-a[0],b[1]-a[1])>3){snap();extLine={c:s.c,w:s.w,g:1,ds:s.ds,p:s.p};pushS(extLine);save()}draw();gr()})}}
 // ---------- select, move, resize
@@ -715,22 +727,25 @@ for(const el of[cv,objs,$('#sel')])el.addEventListener('wheel',e=>{if(!fr)return
 // two fingers: scroll the opened page, or pinch to zoom / drag to pan the board, without leaving the writing tool
 const touches=new Map;let two=false,pinch=null;
 const pinchStart=()=>{const[a,b]=[...touches.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],Z,ox,oy}};
-cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2&&tool!=='geo'){two=true;cs=null;dn=null;document.body.classList.remove('drawing');clearLoupe();draw();if(!fr)pinchStart()}},true);
-cv.addEventListener('pointermove',e=>{const q=touches.get(e.pointerId);if(!q)return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(!two)return;
+const tdown=e=>{if(e.pointerType!=='touch')return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(touches.size===2){two=true;cs=null;dn=null;document.body.classList.remove('drawing','aiming');hideMeas();clearLoupe();draw();if(tool==='geo')gr();if(!fr)pinchStart()}};
+cv.addEventListener('pointerdown',tdown,true);
+// Geometry: a finger resting on an instrument counts too, so two fingers pan and pinch the board here as well
+addEventListener('pointerdown',e=>{if(tool==='geo'&&e.target!==cv&&e.target.closest&&e.target.closest('#geo,#comp'))tdown(e)},true);
+addEventListener('pointermove',e=>{if(tool==='geo'&&e.target!==cv&&e.pointerType==='touch'&&touches.has(e.pointerId))tmove(e)},true);
+const tmove=e=>{const q=touches.get(e.pointerId);if(!q)return;touches.set(e.pointerId,[e.clientX,e.clientY]);if(!two)return;
  if(fr){scrollPage(e.clientX,e.clientY,(q[0]-e.clientX)/touches.size,(q[1]-e.clientY)/touches.size);return}
  if(touches.size<2||!pinch)return;const[a,b]=[...touches.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],nz=clampZ(pinch.Z*d/pinch.d),wx=(pinch.m[0]-pinch.ox)/pinch.Z,wy=(pinch.m[1]-pinch.oy)/pinch.Z;
- Z=nz;ox=m[0]-wx*Z;oy=m[1]-wy*Z;viewChanged()},true);
+ Z=nz;ox=m[0]-wx*Z;oy=m[1]-wy*Z;viewChanged()};
+cv.addEventListener('pointermove',tmove,true);
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{touches.delete(e.pointerId);if(touches.size<2&&pinch){pinch=null;zoomDone()}if(!touches.size)setTimeout(()=>{if(!touches.size)two=false})},true);
 // mouse wheel pans the board; Ctrl + wheel (or a trackpad pinch) zooms at the pointer
 cv.addEventListener('wheel',e=>{if(fr)return;e.preventDefault();if(e.ctrlKey||e.metaKey)setZoom(Z*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY);else{ox-=e.deltaX;oy-=e.deltaY;viewChanged();zoomDone()}},{passive:false});
 // ---------- zoom: the board is an infinite canvas; ink, text, tables and graphs are vectors, so they stay sharp at every zoom
 const ZMIN=.1,ZMAX=6,clampZ=z=>Math.max(ZMIN,Math.min(ZMAX,z));
-function viewChanged(){draw();objT();showSel();if(te)tbPos();const l=$('#zl');if(l)l.textContent=Math.round(Z*100)+'%'}
+function viewChanged(){draw();objT();showSel();if(tool==='geo')gr(1);if(te)tbPos();const l=$('#zl');if(l)l.textContent=Math.round(Z*100)+'%'}
 let zdT=0;function zoomDone(){clearTimeout(zdT);zdT=setTimeout(()=>{renderObjs();showSel()},120)}
 function setZoom(nz,cx=innerWidth/2,cy=innerHeight/2,quiet){nz=clampZ(nz);if(Math.abs(nz-1)<.02)nz=1;const wx=(cx-ox)/Z,wy=(cy-oy)/Z;
- if(nz!==1&&tool==='geo')setTool('pen');
- if(nz!==1&&(KINDS.some(k=>G[k].on)||G.comp.on)){for(const k in G)G[k].on=0;gr();if(!quiet)toast('Instruments put away: they measure true centimetres only at 100%.',3000)}
- Z=nz;ox=cx-wx*Z;oy=cy-wy*Z;viewChanged();zoomDone()}
+  Z=nz;ox=cx-wx*Z;oy=cy-wy*Z;viewChanged();zoomDone()}
 // the part of the screen that shows the board (below the toolbar, above the page bar)
 function viewBox(){const hide=document.body.classList.contains('hide'),t=hide?0:$('#top').offsetHeight,b=hide?0:$('#bot').offsetHeight+10;return[0,t,innerWidth,innerHeight-b]}
 // box around everything on the page, in board units
@@ -1404,14 +1419,14 @@ function camOff(){if(cstream)cstream.getTracks().forEach(t=>t.stop());cstream=nu
 $('#csel').onchange=e=>camOn(e.target.value);$('#cx').onclick=camOff;$('#cmin').onclick=()=>$('#cam').classList.toggle('min');
 let flip=0;$('#cflip').onclick=()=>{flip=!flip;camLayout()};
 // floating landscape window: any size, picture can be rotated if the device gives a portrait image
-function camLayout(){const b=$('#cbox'),v=$('#cvid'),W=b.clientWidth,H=b.clientHeight,r=camRot%180!==0;v.style.width=(r?H:W)+'px';v.style.height=(r?W:H)+'px';v.style.objectFit=camFit;v.style.transform=`translate(-50%,-50%) rotate(${camRot}deg)${flip?' scaleX(-1)':''}`}
-function camShape(){const c=$('#cam'),b=$('#cbox');c.classList.toggle('free',camAR==='free');if(camAR==='free'){if(!b.style.height)b.style.height=Math.round(b.clientWidth*9/16||200)+'px'}else{b.style.height='';b.style.setProperty('--ar',camAR)}$('#car').value=camAR;$('#cfit').value=camFit;camLayout()}
+function camLayout(){const b=$('#cbox'),v=$('#cvid'),W=b.clientWidth,H=b.clientHeight,free=camAR==='free',tp=free?camT*W:0,FH=free?Math.max(H+tp,Math.round(camRat*W)):H,r=camRot%180!==0;if(free&&W)camRat=FH/W;v.style.top=(FH/2-tp)+'px';v.style.width=(r?FH:W)+'px';v.style.height=(r?W:FH)+'px';v.style.objectFit=camFit;v.style.transform=`translate(-50%,-50%) rotate(${camRot}deg)${flip?' scaleX(-1)':''}`}
+function camShape(){const c=$('#cam'),b=$('#cbox');camT=0;c.classList.toggle('free',camAR==='free');if(camAR==='free'){if(!b.style.height)b.style.height=Math.round(b.clientWidth*9/16||200)+'px'}else{b.style.height='';b.style.setProperty('--ar',camAR)}$('#car').value=camAR;$('#cfit').value=camFit;camLayout()}
 function keepCam(){const c=$('#cam');if(c.style.display!=='block')return;if(c.offsetWidth>innerWidth-8)c.style.width=(innerWidth-8)+'px';const r=c.getBoundingClientRect();c.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left))+'px';c.style.top=Math.max(0,Math.min(innerHeight-Math.min(r.height,innerHeight),r.top))+'px';camLayout()}
 function saveCam(){camW=$('#cam').offsetWidth;savePrefs()}
 $('#copt').onclick=()=>{$('#cam').classList.toggle('opt');keepCam()};
 let banAR=null;
 function setBanner(on){const c=$('#cam');if(on===c.classList.contains('banner'))return;c.classList.toggle('banner',on);c.classList.remove('min');
- if(on){banAR=camAR;const b=$('#cbox'),h=b.clientHeight;camAR='free';camShape();b.style.height=h+'px'}else{camAR=banAR||'16/9';camShape()}keepCam()}
+ if(on){banAR=camAR;const b=$('#cbox'),h=b.clientHeight;camAR='free';camShape();camRat=h/(b.clientWidth||1);b.style.height=h+'px'}else{camAR=banAR||'16/9';camShape()}keepCam()}
 $('#cban').onclick=()=>setBanner(true);$('#cbx').onclick=e=>{e.stopPropagation();setBanner(false)};
 // in banner mode the picture itself is the handle for moving the window
 $('#cbox').onpointerdown=e=>{const c=$('#cam');if(!c.classList.contains('banner')||e.target.closest('button'))return;e.preventDefault();const r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
@@ -1420,7 +1435,7 @@ $('#car').onchange=e=>{camAR=e.target.value;camShape();savePrefs();keepCam()};
 $('#cfit').onchange=e=>{camFit=e.target.value;camLayout();savePrefs()};
 $('#crot').onclick=()=>{camRot=(camRot+90)%360;camLayout()};
 $('#cfront').onclick=()=>{camFacing=camFacing==='user'?'environment':'user';savePrefs();camOn()};
-const camBig=()=>{const c=$('#cam'),big=c.offsetWidth<innerWidth*.5;c.style.width=(big?Math.min(innerWidth-20,Math.max(560,innerWidth*.6)):Math.min(360,innerWidth-20))+'px';if(camAR==='free')$('#cbox').style.height=Math.round(c.offsetWidth*9/16)+'px';keepCam();saveCam()};
+const camBig=()=>{const c=$('#cam'),big=c.offsetWidth<innerWidth*.5;c.style.width=(big?Math.min(innerWidth-20,Math.max(560,innerWidth*.6)):Math.min(360,innerWidth-20))+'px';if(camAR==='free'){camT=0;camRat=9/16;$('#cbox').style.height=Math.round(c.offsetWidth*9/16)+'px'}keepCam();saveCam()};
 $('#cbig').onclick=camBig;$('#camh').ondblclick=e=>{if(!e.target.closest('button'))camBig()};
 try{new ResizeObserver(camLayout).observe($('#cbox'))}catch{}
 $('#cop').oninput=e=>$('#cam').style.opacity=e.target.value/100;
@@ -1430,6 +1445,12 @@ function tl(){const t=tally[0]+tally[1]+tally[2],b=$('#tb').children;['😀','�
 $('#tb').onclick=e=>{const k=e.target.dataset.t;if(k==null)return;if(k==='r')tally=[0,0,0];else tally[+k]++;tl()};
 $('#camh').onpointerdown=e=>{if(e.target.closest('button'))return;const c=$('#cam'),r=c.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
  const mv=v=>{c.style.left=Math.max(0,Math.min(innerWidth-70,v.clientX-dx))+'px';c.style.top=Math.max(0,Math.min(innerHeight-34,v.clientY-dy))+'px'};const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+// crop from the top: the window's top edge moves down and the picture stays where it is (double-tap restores)
+$('#crt').onpointerdown=e=>{e.preventDefault();e.stopPropagation();const c=$('#cam'),b=$('#cbox');
+ if(camAR!=='free'){const h=b.clientHeight;camAR='free';camShape();camRat=h/(b.clientWidth||1);b.style.height=h+'px'}
+ const W=b.clientWidth,H0=b.clientHeight,t0=camT*W,top0=c.getBoundingClientRect().top,y0=e.clientY;
+ drag(e,v=>{let dy=v.clientY-y0;dy=Math.max(-t0,Math.min(H0-40,dy));if(top0+dy<0)dy=-top0;camT=(t0+dy)/W;b.style.height=(H0-dy)+'px';c.style.top=(top0+dy)+'px';camLayout()},()=>{keepCam();saveCam()})};
+$('#crt').ondblclick=e=>{e.stopPropagation();const c=$('#cam'),b=$('#cbox'),W=b.clientWidth,t=camT*W;if(!t)return;camT=0;b.style.height=(b.clientHeight+t)+'px';c.style.top=Math.max(0,c.getBoundingClientRect().top-t)+'px';camLayout();keepCam()};
 $('#crs').onpointerdown=e=>{e.preventDefault();e.stopPropagation();const c=$('#cam'),b=$('#cbox'),w0=c.offsetWidth,h0=b.offsetHeight,x0=e.clientX,y0=e.clientY;
  drag(e,v=>{c.style.width=Math.max(c.classList.contains('banner')?80:200,Math.min(innerWidth-c.getBoundingClientRect().left-4,w0+v.clientX-x0))+'px';if(camAR==='free')b.style.height=Math.max(40,Math.min(innerHeight*.95,h0+v.clientY-y0))+'px';camLayout()},()=>{keepCam();saveCam()})};
 // ---------- opening screen: shows for 5 seconds, then fades away (tap to skip)
