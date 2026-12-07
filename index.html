@@ -17,8 +17,6 @@ body.gm-line #cv,body.gm-arc #cv,body.gm-join #cv{cursor:crosshair}
 #steps button{height:42px;padding:0 11px;font-size:15px}#steps .grip{cursor:grab;touch-action:none;font-size:22px;padding:0 6px;background:transparent}#steps.mini{padding:4px;gap:4px}#steps.mini button{height:38px;padding:0 9px}
 body.aiming #toast,body.aiming #steps,body.aiming #hint,body.aiming #gbar{opacity:.12;pointer-events:none;transition:opacity .15s}#steps .sw{width:30px;min-width:30px;height:30px;padding:0;font-size:0}#steps input{width:68px;height:42px;font-size:16px}
 body.hide #steps{display:none!important}body.gm-arc #bot,body.gm-join #bot{display:none}body.gm-arc #toast,body.gm-join #toast{bottom:45%}
-#help{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;z-index:11;padding:10px}
-#help ol{padding-left:20px;line-height:1.5;font-size:15px}
 button:disabled{opacity:.28;cursor:default}
 #sel{position:fixed;display:none;z-index:5;border:2px dashed var(--ac);touch-action:none;cursor:move}
 #sel button{position:absolute;width:36px;height:36px;border-radius:50%;background:#fff;color:#1e3a8a;border:2px solid var(--ac);padding:0;touch-action:none}
@@ -101,7 +99,7 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 #fab{position:fixed;left:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:7;width:54px;height:54px;border-radius:50%;padding:0;display:none;align-items:center;justify-content:center;background:var(--ui);border:4px solid var(--fc,#111);box-shadow:0 4px 14px #0005;font-size:22px}
 #fab i{display:block;border-radius:50%;background:var(--fc,#111)}#fab.on{outline:3px solid var(--ac);outline-offset:2px}body.drawing #fab{opacity:.35}
 #opts{bottom:calc(126px + env(safe-area-inset-bottom,0px))}#opts .csw{width:40px;min-width:40px;height:40px;border-radius:50%;padding:0;border:3px solid var(--bd)}#opts .csw.on{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac)}
-#toast{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111d;color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;z-index:9;display:none;max-width:90%}
+#toast{pointer-events:none;position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111d;color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;z-index:9;display:none;max-width:90%}
 #fab{touch-action:none}#fab.mv{transform:scale(1.12);box-shadow:0 8px 24px #0007}
 #tbz .card{width:min(470px,100%);gap:12px}.tzh{display:flex;justify-content:space-between;align-items:center;font-size:18px}.tzh span{font-size:13px;opacity:.7}
 .tzq{font-size:19px;font-weight:600}.tznote{font-size:13px;opacity:.7;text-align:center}
@@ -123,6 +121,9 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 #tbin{position:fixed;z-index:8;display:none;margin:0;box-sizing:border-box;border:3px solid var(--ac);border-radius:3px;background:var(--ui);padding:0 .3em;outline:none;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text;box-shadow:0 2px 10px #0004}
 .obj.tbed{pointer-events:auto!important;border-color:transparent!important}.tbed .tb td,.tbed .tb th{cursor:text}.tbed .tb .cur{outline:3px solid var(--ac);outline-offset:-2px}.tbed .tb tr.ft td[data-fk]{cursor:pointer}
 .tb td.nc,.tb th.nc{animation:colIn .5s ease-out both;animation-delay:var(--d)}
+#gd .card{width:min(760px,100%);max-height:94%;-webkit-user-select:text;user-select:text}#gd .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-12px;margin:-12px -12px 0;padding:12px;background:var(--ui);z-index:2;border-bottom:1px solid var(--bd)}#gd .gh b{font-size:19px}
+#gd details{border:1px solid var(--bd);border-radius:12px;padding:0 12px;background:var(--ui2)}#gd summary{cursor:pointer;font-weight:700;font-size:16px;padding:13px 0;list-style:none}#gd summary::-webkit-details-marker{display:none}#gd summary::before{content:'▸  '}#gd details[open]>summary::before{content:'▾  '}
+#gd ul,#gd ol{margin:2px 0 12px;padding-left:20px;line-height:1.5;font-size:15px}#gd li{margin-bottom:9px}#gd p{margin:4px 0 10px;line-height:1.5;font-size:15px}#gd .r{display:block;margin-top:3px;padding-left:9px;border-left:3px solid var(--ac);font-size:14px;opacity:.95}
 </style></head><body data-tool="pen">
 <div id="splash" title="Tap to start"><div class="sc"><div id="sph">MP</div><div class="k">A project of</div><div class="n">Madhav Poudyal</div>
 <div class="r">Mathematics Teacher<br>Manakamana Secondary School<br>Birtamode-01, Jhapa</div><div class="e">✉ madhavpoudyal1234@gmail.com</div><div class="t">Math Smartboard · tap to start</div></div></div>
@@ -135,7 +136,189 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <div class="bar2" id="tbbar"></div><div class="bar2" id="tbsym"></div><div class="bar2" id="tbops"></div><div class="bar2" id="tbfoot"></div><div id="tbw"><table id="tbg"></table></div><div id="tbst"></div><div class="bar2 end" id="tbbtn"></div></div></div>
 <div id="gpd" class="modal"><div class="card"><b>📈 Graph <span style="font-weight:400;font-size:13px;opacity:.75">· type equations, the graph updates as you type</span></b>
 <div class="bar2" id="gpmode"></div><div id="gpv"></div><div id="gpl"></div><div id="gperr"></div><div class="bar2" id="gpex"></div><div class="bar2" id="gprng"></div><div class="bar2" id="gpopt"></div><div class="bar2 end" id="gpbtn"></div></div></div>
-<div id="help"><div id="card"><div id="helptxt"></div><div style="text-align:right"><button class="on" onclick="this.closest('#help').style.display='none'">Got it</button></div></div></div>
+<div id="gd" class="modal" onclick="if(event.target===this)this.style.display='none'"><div class="card" id="gdc">
+<div class="gh"><b>📖 User Guide</b><button class="on" onclick="$('#gd').style.display='none'">✖ Close</button></div>
+<p>Welcome! This guide explains every button in plain words, and tells you <b>what happens</b> when you touch it. Tap a title below to open it. Nothing here can break the board: the <b>↶ Undo</b> button is always there to take back a mistake.</p>
+
+<details open><summary>🚀 Quick start (read this first)</summary>
+<ol>
+<li><b>Write:</b> the ✏️ marker is already chosen. Just drag your finger or pen on the board.</li>
+<li><b>Change colour or thickness:</b> tap the round button at the bottom-left of the screen, or use the colour dots and the Size slider in the top bar.</li>
+<li><b>Made a mistake?</b> Tap <b>↶</b> in the top bar. Tap <b>↷</b> to bring it back.</li>
+<li><b>Need more room?</b> Tap <b>＋ Page</b> at the bottom for a fresh page, or zoom out with two fingers.</li>
+<li><b>Your work is saved by itself</b> on this device. Close the app and come back: your pages are still there.</li>
+</ol>
+<p><b>Every time you open the app</b> you start with a <b>white board</b> and a <b>medium black marker</b>, so it is always ready to use. (Your pages and writing are kept. Only the colour, board colour and pen style start fresh.)</p>
+</details>
+
+<details><summary>🧰 The top toolbar</summary>
+<ul>
+<li><b>▲ / ☰ (top-left corner)</b> – hides or shows all the bars.<span class="r">What happens: the board gets the whole screen. Tap ☰ to bring the bars back. Nothing is deleted.</span></li>
+<li><b>Sliding the bar</b> – the toolbar is long. Slide it left and right with your finger to see every button.</li>
+<li><b>Greyed-out buttons</b> – a button looks faded when it cannot be used right now (for example ▦ Table while you are in Geometry). Leave that mode and it works again.</li>
+<li><b>Tapping the chosen tool again</b> un-chooses it and takes you back to the ✏️ marker.</li>
+</ul>
+</details>
+
+<details><summary>✏️ Writing and drawing tools</summary>
+<ul>
+<li><b>✏️ Marker / pen</b> – write or draw freely.<span class="r">What happens: a line follows your finger. Write slowly for thicker, neater lines. When you lift, the stroke is smoothed. Use the Smooth slider: higher = steadier handwriting, lower = follows your hand exactly.</span></li>
+<li><b>🖍️ Highlighter</b> – a wide see-through pen.<span class="r">What happens: you can still read the writing underneath. With the black/white colour it is yellow.</span></li>
+<li><b>🧽 Eraser</b> – rub out.<span class="r">What happens: "Erase part" removes only what you touch. "Erase whole stroke" removes the entire line you touch. Touching typed text, a formula or a picture removes that whole item. Tables and graphs are protected from the eraser; delete them with their own Delete button. ↶ brings erased things back. Choose the eraser size with S / M / L / XL.</span></li>
+<li><b>╱ Line, ➜ Arrow, ▭ Rectangle, ◯ Ellipse</b> – drag from one corner to the opposite one.<span class="r">What happens: you see the shape grow while you drag; when you lift, it stays. Start a line or arrow right next to a geometry ruler edge and it sticks perfectly straight along the ruler and shows its length in cm.</span></li>
+<li><b>T Text</b> – tap where you want words. Type, then tap anywhere else to finish.<span class="r">What happens: a text box appears at that spot. If you leave it empty it disappears. Tap existing text with T chosen to edit it. Use the Font slider or A− / A+ for the size.</span></li>
+<li><b>∑ Type math</b> – tap where the formula should go.<span class="r">What happens: a box opens. Type the formula (or tap the symbol buttons like a/b, √, π, ≤). You see a live preview. Tap <b>Insert</b> to place it, <b>Cancel</b> to leave. Tap a formula with ∑ chosen to change it. The formula preview needs internet the first time.</span></li>
+<li><b>🔴 Laser</b> – a red trail that follows your finger to point at things.<span class="r">What happens: the trail fades away by itself. Nothing is saved or drawn on the board.</span></li>
+<li><b>🖱️ Interact</b> – only appears when you have opened a web page or .html file. See "Open files and web pages".</li>
+</ul>
+<p><b>Important – pen and finger:</b> once the screen has felt a stylus (pen), it assumes a finger touching is your resting palm and will <b>not</b> write or erase with the finger. This stops accidental marks. 👆 Move and 🔴 Laser still work with a finger. To use your finger for writing again, close and reopen the app.</p>
+</details>
+
+<details><summary>🎨 Colours, thickness and pen styles</summary>
+<ul>
+<li><b>Colour dots (top bar)</b> – tap one to change colour. The first dot (half black, half white) is the <b>automatic</b> colour: black on a white board, white on a dark board, so you can always see it.<span class="r">What happens: new writing uses that colour. Writing you already made keeps its colour. If you have something selected with 👆 Move, the colour of that item changes.</span></li>
+<li><b>Size slider</b> – drag for thinner or thicker lines. The word beside it changes with the tool: "Size" for pens, "Eraser", or "Font" for text.</li>
+<li><b>Round floating button (bottom-left)</b> – tap it for big colour circles, sizes (Thin, M, Thick, XL, Jumbo), − / + buttons, and, for the pen, picture tiles of every style.<span class="r">What happens: tapping a choice applies it and the panel closes. It also closes by itself after a few seconds or when you touch the board. <b>You can drag this button anywhere</b> on the screen if it is in your way. You start with size M (medium).</span></li>
+<li><b>Stroke style (drop-down)</b> – Round marker (the start-up style), Chisel marker, Whiteboard, Felt-tip, Fine pen, Brush (presses harder = thicker with a stylus), Chalk, Pencil.<span class="r">What happens: only new writing changes. Old writing is not changed.</span></li>
+</ul>
+</details>
+
+<details><summary>↶ Undo, ↷ Redo, 🗑 Clear and ✨ Organize</summary>
+<ul>
+<li><b>↶ Undo / ↷ Redo</b> – step back or forward through your last actions on this page (up to 80).<span class="r">What happens: the last stroke, shape, move, erase or clear is taken back. Changing to another page starts a fresh undo history for that page.</span></li>
+<li><b>🗑 Clear page</b> – wipes everything on the current page.<span class="r">What happens: the page becomes empty at once. Tap ↶ straight away if it was a mistake. Other pages are not touched.</span></li>
+<li><b>✨ Organize</b> – tidies the board.<span class="r">What happens: all writing is lined up neatly, in the order you wrote it, at one even size. Tap ↶ if you do not like it. It does not work while a web page or a PDF page is showing.</span></li>
+</ul>
+</details>
+
+<details><summary>🖼️ Board colour and background</summary>
+<ul>
+<li><b>Board colour (drop-down)</b> – White, Black or Green.<span class="r">What happens: the board changes colour at once. Ink with the automatic colour flips between black and white so it stays readable. Coloured ink stays the same. The next time you open the app the board starts white again.</span></li>
+<li><b>Background (drop-down)</b> – Plain, Square grid, Dots, Graph paper (mm), Graph + axes.<span class="r">What happens: only the lines behind your writing change. Your writing is not touched. This choice is remembered.</span></li>
+</ul>
+</details>
+
+<details><summary>📄 Pages, zooming and moving around</summary>
+<ul>
+<li><b>‹ and › (bottom bar)</b> – go to the previous or next page. The "2 / 5" in the middle tells you where you are.</li>
+<li><b>＋ Page</b> – adds a blank page right after this one and takes you there.</li>
+<li><b>🗑 Page</b> – deletes this page and everything on it (appears when you have more than one page).<span class="r">What happens: the app asks you to confirm first. After you confirm it cannot be undone.</span></li>
+<li><b>− , percentage , ＋</b> – zoom out, zoom in. Tap the percentage to go back to 100%.</li>
+<li><b>⤢ Fit</b> – zooms so that everything you wrote fits on the screen.<span class="r">What happens: if you are using geometry instruments, they are put away when Fit needs to zoom.</span></li>
+<li><b>⌂</b> – back to the start of the page at 100%.</li>
+<li><b>Two fingers</b> – pinch to zoom, drag to slide the board around. You never have to leave your pen to do this. (Mouse: wheel slides, Ctrl + wheel zooms.)</li>
+<li>The board is endless. Your writing stays sharp at every zoom.</li>
+</ul>
+</details>
+
+<details><summary>👆 Move – select, move, resize, copy, delete</summary>
+<ul>
+<li><b>Tap something</b> (a stroke, text, formula, table, graph, picture) – a dashed box appears around it.</li>
+<li><b>Drag the item</b> – moves it.</li>
+<li><b>🗑 (top-left corner of the box)</b> – deletes it. ↶ brings it back.</li>
+<li><b>⧉ (top-right corner)</b> – makes a copy slightly down and to the right of the original, ready to drag.</li>
+<li><b>⤡ (bottom-right corner)</b> – drag to make it bigger or smaller. Text and formulas change their letter size.</li>
+<li><b>Double-tap</b> text, a formula, a table or a graph – opens it for editing.</li>
+<li><b>Tap empty space and drag</b> – slides the whole board (nothing is moved or changed).</li>
+<li><b>With an item selected</b>, pick another colour to recolour it, or use the size slider to change a text size.</li>
+</ul>
+</details>
+
+<details><summary>▦ Tables</summary>
+<ul>
+<li><b>▦ Table</b> – opens a step-by-step helper.<span class="r">Step 1: choose how many rows and columns with + and −. (Or tap 📋 Ready-made for a frequency table, journal, ledger or trial balance.) Step 2: choose ✏️ <b>Marker</b> (empty cells you write in by hand) or ⌨️ <b>Keyboard</b> (you type headings, then tap a cell and type). A table appears on the board that you can move and resize with 👆 Move.</span></li>
+<li><b>Typing in cells</b> – tap a cell and type. Formulas start with <b>=</b>, for example <b>=A2+B2</b> or <b>=sum(A2:A6)</b>. The answer shows in the cell.</li>
+<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>🧮 Column maths</b> makes a new column from another (for example x²).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li>The Table button is not available inside Geometry or while a web page is open.</li>
+</ul>
+</details>
+
+<details><summary>📈 Graphs</summary>
+<ul>
+<li><b>📈 Graph</b> – type an equation such as <b>y = x^2</b>. The picture updates while you type. If you make a typing mistake, a red message tells you what to fix.</li>
+<li><b>📐 On the board graph paper</b> – the curve is drawn with a pen on the board's own graph paper, with axes and numbers. Pick the scale (for example 1 unit = 1 cm). <span class="r">What happens: your board background switches to graph paper with axes so the curve has something to sit on.</span></li>
+<li><b>🗂 As a graph card</b> – a separate graph that you can move and resize with 👆 Move and write on. Buttons: <b>🔍＋ / 🔍−</b> zoom the graph, <b>⬜ Equal units</b> makes the x and y scale the same, <b>☑ Grid</b> and <b>☑ Numbers</b> show or hide them.</li>
+<li><b>🧹 Clear drawn curves</b> removes the curves from the board paper. <b>🗑 Delete graph</b> removes a graph card completely.</li>
+<li>Double-tap a graph card with 👆 Move to change it later.</li>
+</ul>
+</details>
+
+<details><summary>📐 Geometry instruments (ruler, set squares, protractor, compass)</summary>
+<p><b>Start:</b> tap <b>📐 Geometry</b> (top bar). A ruler appears. Other writing tools turn grey because now <b>only the instruments respond</b> to your touch. Tap <b>✔ Done</b> (or 📐 again) to go back to the pen. Your drawn lines stay on the board.</p>
+<ul>
+<li><b>✋ Move / resize</b> – drag an instrument to move it. <b>⟳</b> rotates it (it clicks into place at every 15°). <b>⤡</b> makes it bigger or smaller. Red <b>✖</b> puts that instrument away. No ink is drawn in this mode.</li>
+<li><b>📏 Ruler, ◺ 45°, ◿ 30°-60°, ◠ Protractor, 🧭 Compass</b> – tap to bring one onto the board; tap again to put it away.<span class="r">What happens: putting an instrument away never rubs out the lines you already drew with it.</span></li>
+<li><b>╱ Draw line</b> – drag along a ruler edge, or from one point to another. The ends jump to nearby exact points (line ends, crossings, compass centres), so lines meet perfectly. Green ▶ arrows extend the last line.</li>
+<li><b>📏 Join 2 points</b> – <b>touch the first point A</b>, slide to aim (a magnifier shows the exact spot; the circle turns green on an exact point), lift. Then <b>touch point B</b> the same way. The ruler slides onto both points and a pencil draws the line.<span class="r">Options: <b>✎ Pencil off</b> only places the ruler so you can draw along it yourself. <b>⟷ Extend ends</b> carries the line a little past both points. <b>✖ Clear A</b> forgets the first point so you can start again. The line style button gives Solid, Dotted or Dashed lines.</span></li>
+<li><b>🧭 Compass – three simple touches</b>:
+ <br><b>① Needle:</b> touch where the needle point goes.
+ <br><b>② Pencil:</b> touch the point the pencil must reach. The compass opens to exactly that distance.
+ <br><b>③ Sweep</b> (Arc mode): drag around the needle; the arc draws from the pencil point. In <b>◯ Circle</b> mode the compass draws the whole circle by itself.
+ <br><b>The green ▶ button</b> floats on the screen. Press it to move to the next step (or turn on <b>⏭ Auto next step</b>). You can drag it anywhere.</li>
+<li><b>Compass extras</b> – <b>− / +</b> and the cm box set an exact radius. <b>⇄ Swap</b> exchanges needle and pencil. <b>🔒</b> keeps the same radius, so for the next arc you only touch the new centre. <b>◯ Full circle</b> draws a circle right now. <b>✎ Pencil down / up</b> – "up" moves the compass without drawing. <b>• Needle mark</b> leaves a small dot at each centre.</li>
+<li><b>🔍 Zoom ×</b> – changes the magnifier strength (×2, ×3, ×4, ×6) shown while you aim. <b>🎯 Fine aim</b> – the point moves slower than your finger, so tiny adjustments are easy.</li>
+<li><b>➖ Tools / ➕ Tools</b> – make all instruments smaller or bigger. <b>Hide all</b> puts every instrument away (your drawing stays).</li>
+<li><b>Using a pen along an instrument:</b> a pen stroke that starts next to a ruler edge snaps into a straight line along the edge.</li>
+<li><b>The small control panel</b> (compass / join): <b>⠿</b> drag it anywhere on the screen; <b>A− / A+</b> make the whole panel smaller or bigger (you can still drag it to every corner); <b>▴ / ▾</b> show fewer or more buttons; <b>⇅</b> jump it to the top or bottom; <b>✋ Move</b> lets you move instruments without drawing.</li>
+</ul>
+</details>
+
+<details><summary>📂 Open files, PDFs and web pages</summary>
+<ul>
+<li><b>📂 Open</b> – choose a file from your device.
+ <br>• <b>Picture:</b> it is placed on the board. You can move and resize it with 👆 Move. It is kept on this device.
+ <br>• <b>PDF:</b> every page (up to 80) becomes a board page you can write on. Use ‹ › to turn pages. <b>🗑 Remove PDF</b> (bottom bar) takes the PDF pages away. Needs internet the first time to load the PDF reader.
+ <br>• <b>Video or audio:</b> opens in a player on the board.
+ <br>• <b>.html page:</b> opens the page inside the board.</li>
+<li><b>🌐 Web</b> – paste a web address or a YouTube link.<span class="r">What happens: it opens inside the board. Some sites refuse to open this way; if it stays blank use <b>↗ Open outside</b>.</span></li>
+<li><b>While a page is open, a small bar appears:</b>
+ <br><b>🖱️ Use page</b> – your touches go to the page itself (scroll, click, play).
+ <br><b>✏️ Write on it</b> – your touches write on top of the page. Writing sticks to the page content as it scrolls.
+ <br><b>🙈 Hide ink / 👁 Show ink</b> – hides or shows your writing without deleting it.
+ <br><b>⟲ Restart</b> – loads the page again from the start.
+ <br><b>✖ Close</b> – closes the page and returns you to your board.</li>
+<li>While a page is open, ▦ Table, 📈 Graph and ✨ Organize are switched off.</li>
+</ul>
+</details>
+
+<details><summary>📷 Class camera</summary>
+<p>Tap <b>📷</b> in the top bar and allow the camera. A small live window appears so you can see the room. <b>It only shows a live picture. Nothing is recorded, stored or sent anywhere.</b> Tap 📷 again (or ✖ in the window) to turn it off.</p>
+<ul>
+<li><b>Drag the title strip</b> – moves the window anywhere. <b>Double-tap it</b> for small / large.</li>
+<li><b>⚙</b> – shows or hides the options row (camera choice, window shape, fit, transparency, student counter, reminders).</li>
+<li><b>▭ Banner</b> – shows only the picture, and you can resize it freely.</li>
+<li><b>🔄</b> front / back camera. <b>⟳</b> turn the picture 90°. <b>⇋</b> flip left/right (mirror).</li>
+<li><b>⤢</b> small / large window. <b>–</b> minimise.</li>
+<li><b>Corner handle</b> – drag to resize. <b>Thin strip at the top of the picture</b> – drag down to crop the top; double-tap it to restore.</li>
+<li><b>Transparency slider</b> – lets you see the board behind the camera window.</li>
+<li><b>😀 😐 😕 counter</b> – tap to count how many students look "got it", "unsure" or "lost". The advice line under it changes with your counts. <b>↺</b> resets.</li>
+<li><b>Teaching reminders</b> – choose off, or a short teaching tip every 5, 10 or 15 minutes.</li>
+<li>If the camera cannot start, a message explains why (usually permission is blocked) and offers <b>Try again</b>.</li>
+</ul>
+</details>
+
+<details><summary>💾 Saving, sharing and full screen</summary>
+<ul>
+<li><b>Automatic saving</b> – your pages, writing, text, tables and pictures are saved on this device as you work. You do not need a Save button.</li>
+<li><b>⬇️ Save page as PNG</b> – makes a picture of the current page that you can keep or share.</li>
+<li><b>⛶ Full screen</b> – hides the browser around the app. Tap again to leave.</li>
+</ul>
+</details>
+
+<details><summary>🛟 Something not working? Quick fixes</summary>
+<ul>
+<li><b>My finger will not write</b> – a pen touched the screen earlier, so fingers are treated as a palm. Close and reopen the app, or write with the pen.</li>
+<li><b>I cannot see my writing</b> – the colour may be the same as the board. Pick another colour dot.</li>
+<li><b>The toolbar disappeared</b> – tap ☰ in the top-left corner.</li>
+<li><b>A button is faded</b> – it is not available in this mode. Tap ✔ Done (Geometry) or ✖ Close (web page) first.</li>
+<li><b>The little panel is covering my drawing</b> – drag its ⠿ handle to any place, make it smaller with A−, or tap ⇅.</li>
+<li><b>I deleted something by mistake</b> – tap ↶ straight away.</li>
+<li><b>The compass or ruler will not draw</b> – you may be in ✋ Move mode; tap "✋ Moving · tap to draw", or choose ╱ Draw line / 📏 Join.</li>
+<li><b>Formula or PDF did not load</b> – these need internet the first time. Check your connection and try again.</li>
+</ul>
+</details>
+<div style="text-align:right"><button class="on" onclick="$('#gd').style.display='none'">✖ Close guide</button></div>
+</div></div>
 <div id="camdlg"><div id="card"><b>📷 Camera could not start</b><div id="camtxt"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button id="camclose">Close</button><button id="camretry" class="on">Try again</button></div></div></div>
 <div id="cam"><div id="camh" title="Live view only. Nothing is recorded, stored or sent. Double-tap here for small / large."><span>📷</span><span><button id="copt" title="Show / hide camera options">⚙</button><button id="cban" title="Banner: show only the picture, resize freely">▭</button><button id="cfront" title="Switch front / back camera">🔄</button><button id="crot" title="Rotate picture 90°">⟳</button><button id="cflip" title="Flip left/right">⇋</button><button id="cbig" title="Small / large window">⤢</button><button id="cmin" title="Minimise">–</button><button id="cx" title="Turn camera off">✖</button></span></div>
 <div id="cbox"><video id="cvid" autoplay playsinline muted></video><div id="crt" title="Drag down to crop the top of the picture · double-tap to restore"></div><button id="cbx" title="Back to the normal window">⤢</button></div>
@@ -157,10 +340,10 @@ function PREF0(){try{return JSON.parse(localStorage.getItem('wbp')||'{}')||{}}ca
 let unitCm=PREF0().unitCm||1,gMode=PREF0().gMode||'board';
 let pageInk={s:[],o:[]},boardView=null,pages=[{s:[],o:[]}],cur=0,ox=0,oy=0,Z=1,tool='pen',color='auto',size=4,bg='white',grid='graph',sty='marker',smooth=PREF0().smooth??45,hist=[],redo=[],mjok=false,penSeen=false,gm='move',inkOff=false,pageSrc='',laser=[],raf=0,dpr=1,cs=null,fr=false,dn=null;
 const WX=x=>(x-ox)/Z,WY=y=>(y-oy)/Z,fg=()=>BG[bg][1],P=()=>fr?pageInk:pages[cur],uid=()=>Math.random().toString(36).slice(2,9),sc=s=>s.h&&s.c==='auto'?'#ffd60a':s.c==='auto'?fg():s.c;
-try{const d=JSON.parse(localStorage.getItem('wb')||'null');if(d){pages=d.pages;cur=d.cur;bg=d.bg;grid=d.grid}}catch{}
+try{const d=JSON.parse(localStorage.getItem('wb')||'null');if(d){pages=d.pages;cur=d.cur;grid=d.grid}}catch{}
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('wbp')||'{}')||{}}catch{}
 let camRat=9/16,camT=0,eSize=PREF.eSize||36,eMode=PREF.eMode||'area',fSize=PREF.fSize||28,zoomZ=PREF.zoomZ||3,fineAim=PREF.fineAim??true,stepsZ=PREF.stepsZ||1,stepsMini=PREF.stepsMini??(Math.min(innerWidth,innerHeight)<700),stepsPos=PREF.stepsPos||null,camAR=(PREF.cam&&PREF.cam.ar)||'16/9',camFit=(PREF.cam&&PREF.cam.fit)||'cover',camFacing=(PREF.cam&&PREF.cam.facing)||'user',camRot=0,autoStep=PREF.autoStep??false,nxtPos=PREF.nxtPos||null,fabPos=PREF.fabPos||null,optsOpen=false,dash=PREF.dash||0,extLine=null,needleMark=PREF.needleMark??true,optsT=0,hintT=0,lastHint='',camW=(PREF.cam&&PREF.cam.w)||360;
-if(PREF.sty)sty=PREF.sty;
+// start-up defaults on every run: white board, Round marker, medium (4) black (auto) ink
 function savePrefs(){try{localStorage.setItem('wbp',JSON.stringify({stepsZ,sty,smooth,unitCm,gMode,eSize,eMode,fSize,zoomZ,fineAim,stepsMini,stepsPos,autoStep,needleMark,dash,nxtPos,fabPos,cam:{ar:camAR,fit:camFit,facing:camFacing,w:camW}}))}catch{}}
 // ---------- pictures (images and PDF pages) are kept in IndexedDB; the page only stores their id
 const IMG=new Map();let idbP=null;
@@ -191,7 +374,7 @@ const pickTool=k=>setTool(tool===k?'pen':k);
 function ui(){const t=$('#top'),sx=t.scrollLeft,geo=tool==='geo';t.innerHTML='';
  const mk=(l,f,ti,on,off)=>{const b=document.createElement('button');b.textContent=l;b.title=ti;if(on)b.className='on';if(off)b.disabled=true;b.onclick=f;t.appendChild(b);return b};
  const sep=()=>t.insertAdjacentHTML('beforeend','<span class="sep"></span>');
- mk('📐 Geometry',()=>geo?setTool('pen'):enterGeo(),'Geometry mode: only the instruments work. Tap again to leave.',geo);
+ mk('📖 Guide',openGuide,'User guide: how to use every button and what each touch does');mk('📐 Geometry',()=>geo?setTool('pen'):enterGeo(),'Geometry mode: only the instruments work. Tap again to leave.',geo);
  for(const[m,l,ti]of[['join','📏 Join','Join two points with the ruler'],['arc','🧭 Compass','Compass: touch the needle point, then the pencil point']])mk(l,()=>geo&&gm===m?setTool('pen'):openGm(m),ti,geo&&gm===m);sep();
  TOOLS.forEach(([k,i,n])=>{if(k==='interact'&&!fr)return;mk(i,()=>pickTool(k),n+(k==='pen'?'':' (tap again to deselect)'),tool===k,geo)});
  mk('📷',()=>cstream?camOff():camOn(),'Class camera view (live mirror only, nothing recorded)',!!cstream);mk('📂 Open',()=>$('#pick').click(),'Open a picture, PDF, video, audio or .html page',false,geo);mk('🌐 Web',askUrl,'Open a web page or YouTube video inside the board',false,geo);mk('▦ Table',()=>tbWizard(),'Insert a table (statistics, accounts, data)',false,geo||fr);mk('📈 Graph',()=>openGraph(),'Draw graphs from equations',false,geo||fr);
@@ -496,9 +679,7 @@ function hintText(){
  return{centre:'COMPASS ①: touch where the NEEDLE goes. Slide to aim, lift to place.'+(rLock?' Radius '+r+' cm is kept, so this is the only touch needed.':' Next: touch the point the pencil must reach.'),
   point:'COMPASS ②: touch the point the PENCIL must reach. The compass opens to that exact distance.'+(arcMode==='circle'?' Then the circle draws itself.':''),
   draw:arcMode==='circle'?'COMPASS: tap anywhere (or ◯ Full circle) and the circle draws itself. Radius '+r+' cm':'COMPASS ③: drag around the needle to sweep the arc'+(arcFromPt?', it starts at the pencil point.':'. Touch where it should start.')+' Radius '+r+' cm'+(rLock?' 🔒':'')}[arcStep]+(autoStep?'':arcStep==='draw'?'  Done? Press the green ▶ for a new needle.':'  Touch again to adjust, then press the green ▶ button.')}
-const HELP={arc:'<b>🧭 Compass: just two touches</b><ol><li>Tap <b>🧭 Compass</b>. It appears ready to use.</li><li><b>① Needle:</b> touch the point where the needle stands. Slide to aim: the loupe turns green on exact points (line ends, crossings, old centres).</li><li><b>② Pencil:</b> touch the point the pencil must reach. The compass opens to exactly that distance.</li><li><b>◯ Circle mode:</b> the compass then draws the full circle by itself.<br><b>◜ Arc mode:</b> drag anywhere around the needle to sweep the arc. It starts at the pencil point.</li><li><b>🔒 Same radius:</b> for the next arc only touch the new centre, then sweep. You can also type a radius in cm, or use − +.</li><li>Choose the pencil colour and thickness in the bar. ↶ removes a wrong arc.</li><li>If the panel covers your drawing: <b>⠿</b> drag it away, <b>▾</b> make it smaller, or <b>⇅</b> send it to the top. It also fades while you aim or sweep.</li></ol>',
- join:'<b>📏 Joining two points with the ruler</b><ol><li>Tap <b>📏 Join</b> on the top bar.</li><li>Choose a pencil colour.</li><li>Touch the first point. A magnifier shows the exact spot with the ruler mm marks; slide until the circle turns green on a point, then lift. With <b>🎯 Fine aim</b> the point moves slower than your finger, so small corrections are easy. <b>🔍 Zoom</b> changes the magnification.</li><li>Small dots you marked with the pen also count as exact points.</li><li>Touch the second point the same way.</li><li>The ruler slides onto the two points and a pencil draws the line along it.</li><li><b>Pencil off</b> only places the ruler, so you can rule the line yourself in <b>Draw line</b>.</li></ol>'};
-function showHelp(k){$('#helptxt').innerHTML=HELP[k];$('#help').style.display='flex'}
+function openGuide(){$('#gd').style.display='flex';$('#gdc').scrollTop=0}
 function setGm(m){gm=m;moveOn=false;if(m==='arc'){G.comp.on=1;arcStep='centre';arcFromPt=false}if((m==='line'||m==='join')&&!KINDS.some(k=>G[k].on))G.ruler.on=1;if(m==='join')G.ruler.on=1;setTool('geo')}
 function openGm(m){document.body.classList.remove('hide');lastJoin='';setGm(m)}
 function enterGeo(){if(!KINDS.some(k=>G[k].on)&&!G.comp.on)G.ruler.on=1;document.body.classList.remove('hide');gm='move';setTool('geo')}
@@ -509,8 +690,8 @@ function nextLabel(){if(arcStep==='centre')return rLock?(arcMode==='circle'?'◯
 function nextStep(){if(busy)return;if(arcStep==='centre'){if(rLock){arcFromPt=false;arcMode==='circle'?runCircle():setStep('draw')}else setStep('point')}
  else if(arcStep==='point'){arcFromPt=true;arcMode==='circle'?runCircle():setStep('draw')}else{arcFromPt=false;setStep('centre')}}
 function swapComp(){if(busy)return;const c=G.comp;[c.N,c.Q]=[c.Q,c.N];c.hs=-c.hs;arcFromPt=true;gr();gui();toast('Needle and pencil swapped',1500)}
-function placeNxt(){const b=$('#nxt'),on=tool==='geo'&&gm==='arc'&&G.comp.on&&!moveOn;b.style.display=on?'block':'none';if(!on)return;b.textContent=nextLabel();b.disabled=busy;
- const r=b.getBoundingClientRect(),p=nxtPos||{x:10,y:innerHeight*.42};b.style.left=Math.max(0,Math.min(innerWidth-r.width,p.x))+'px';b.style.top=Math.max(0,Math.min(innerHeight-r.height,p.y))+'px'}
+function placeNxt(){const b=$('#nxt'),on=tool==='geo'&&gm==='arc'&&G.comp.on&&!moveOn;b.style.display=on?'block':'none';if(!on)return;b.style.zoom=stepsZ;b.textContent=nextLabel();b.disabled=busy;
+ const r=b.getBoundingClientRect(),p=nxtPos||{x:10,y:innerHeight*.42};b.style.left=(Math.max(0,Math.min(innerWidth-r.width,p.x))/stepsZ)+'px';b.style.top=(Math.max(0,Math.min(innerHeight-r.height,p.y))/stepsZ)+'px'}
 $('#nxt').onpointerdown=e=>{e.preventDefault();const b=$('#nxt'),r=b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false;
  drag(e,v=>{if(!moved&&Math.hypot(v.clientX-sx,v.clientY-sy)<10)return;moved=true;nxtPos={x:v.clientX-dx,y:v.clientY-dy};placeNxt()},()=>{if(moved)savePrefs();else nextStep()})};
 function userRadius(cm){rLock=true;setRadius(cm,true);if(arcStep==='point'){arcFromPt=true;setStep('draw')}}
@@ -523,11 +704,11 @@ async function runCircle(){if(busy)return;const c=G.comp,r=radius(),a0=Math.atan
  const put=a=>c.Q=[c.N[0]+r*Math.cos(a),c.N[1]+r*Math.sin(a)],s=c.down?{c:color,w:size/Z,v:1,p:[[c.Q[0],c.Q[1],size/Z]]}:null;let ang=a0;
  await anim(Math.min(2800,Math.max(1200,r*5)),t=>{const na=a0+ease(t)*Math.PI*2,n=Math.max(1,Math.ceil(Math.abs(na-ang)/.02));for(let i=1;i<=n;i++){put(ang+(na-ang)*i/n);if(s){s.p.push([c.Q[0],c.Q[1],size/Z]);liveArc(s)}}ang=na;gr(1)});
  cs=null;if(s)addArc(s.p);busy=false;if(autoStep){arcStep='centre';arcFromPt=false}else arcFromPt=true;gr();gui()}
-function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$('#hint'),sx=b.scrollLeft;b.style.display=on?'flex':'none';h.style.display=on?'block':'none';{const ht=on?hintText():'';if(ht!==lastHint){lastHint=ht;h.textContent=ht;showHint()}}b.innerHTML='';st.innerHTML='';st.style.display=on&&(gm==='arc'||gm==='join')?'flex':'none';if(!on)return;
+function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$('#hint'),sx=b.scrollLeft;b.style.display=on?'flex':'none';h.style.display='none';{const ht=on?hintText():'';if(ht!==lastHint){lastHint=ht;h.textContent=ht;showHint()}}b.innerHTML='';st.innerHTML='';st.style.display=on&&(gm==='arc'||gm==='join')?'flex':'none';if(!on)return;
  let box=b;const mk=(l,f,sel,dis)=>{const x=document.createElement('button');x.textContent=l;if(sel)x.className='on';if(dis)x.disabled=true;x.onclick=f;box.appendChild(x);return x},sep=()=>box.insertAdjacentHTML('beforeend','<span class="sep"></span>');
  [['move','✋ Move / resize'],['line','╱ Draw line'],['join','📏 Join 2 points']].forEach(([k,l])=>mk(l,()=>setGm(k),gm===k));sep();
  [['ruler','📏 Ruler'],['sq45','◺ 45°'],['sq30','◿ 30°-60°'],['prot','◠ Protractor'],['comp','🧭 Compass']].forEach(([k,l])=>mk(l,()=>{if(k==='comp'){if(!G.comp.on||gm!=='arc'){G.comp.on=1;setGm('arc')}else{G.comp.on=0;setGm('move')}return}G[k].on=G[k].on?0:1;if(G[k].on&&!geoSeen(k))initGeo(k);gr();gui()},G[k].on));
- mk('ℹ️',showHint).title='Show the instructions again';if(gm==='line'||gm==='join')mk(['━ Solid line','┈ Dotted line','╌ Dashed line'][dash],()=>{dash=(dash+1)%3;savePrefs();gui()},dash>0).title='Line style for Draw line and Join';
+ mk('📖 Guide',openGuide).title='Open the user guide: how to use every button';if(gm==='line'||gm==='join')mk(['━ Solid line','┈ Dotted line','╌ Dashed line'][dash],()=>{dash=(dash+1)%3;savePrefs();gui()},dash>0).title='Line style for Draw line and Join';
  sep();mk('🔍 Zoom ×'+zoomZ,()=>{zoomZ={2:3,3:4,4:6,6:2}[zoomZ]||3;savePrefs();gui();toast('Magnifier zoom ×'+zoomZ,1500)});
  mk(fineAim?'🎯 Fine aim on':'🎯 Fine aim off',()=>{fineAim=!fineAim;savePrefs();gui();toast(fineAim?'Fine aim: the point moves slower than your finger for exact placing.':'Fine aim off: the point follows your finger.',3500)},fineAim);
  sep();mk('➖ Tools',()=>toolSize(1/1.2),false,busy).title='Make the ruler, set squares and protractor smaller';mk('➕ Tools',()=>toolSize(1.2),false,busy).title='Make the ruler, set squares and protractor bigger';sep();mk('Hide all',()=>{for(const k in G)G[k].on=0;setGm('move')});mk('✔ Done',()=>setTool('pen'));b.scrollLeft=sx;
@@ -541,7 +722,7 @@ function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$(
  const swatches=()=>{COLS.forEach(c=>{const b=document.createElement('button');b.className='sw'+(color===c?' on':'');b.title='Pencil colour';b.style.background=c==='auto'?'linear-gradient(135deg,#111 50%,#fff 50%)':c;b.onclick=()=>{color=c;ui();gr()};st.appendChild(b)});
   const r=document.createElement('input');r.type='range';r.min=1;r.max=24;r.value=size;r.title='Pencil thickness';r.oninput=()=>size=+r.value;st.appendChild(r)};
  if(gm==='join'){if(!mini){mk(joinInk?'✎ Pencil on':'✎ Pencil off',()=>{joinInk=!joinInk;gui()},joinInk,busy);mk('⟷ Extend ends',()=>{joinExt=!joinExt;gui()},joinExt,busy);sep();
-  if(joinInk)swatches();sep()}mk('✖ Clear A',()=>{joinA=null;gr();gui()},false,!joinA||busy);if(!mini)mk('❓ How',()=>showHelp('join'))}
+  if(joinInk)swatches();sep()}mk('✖ Clear A',()=>{joinA=null;gr();gui()},false,!joinA||busy);}
  else if(gm==='arc'){if(!mini){mk('◜ Arc',()=>setArcMode('arc'),arcMode==='arc',busy);mk('◯ Circle',()=>setArcMode('circle'),arcMode==='circle',busy);sep()}
   mk('① Needle',()=>setStep('centre'),arcStep==='centre',busy);mk('② Pencil',()=>{rLock=false;setStep('point')},arcStep==='point',busy);if(arcMode==='arc')mk('③ Sweep',()=>{arcFromPt=true;setStep('draw')},arcStep==='draw',busy);sep();
   mk('−',()=>userRadius(Math.round(radius()/CM*10-1)/10),false,busy);
@@ -549,13 +730,13 @@ function gui(){placeNxt();const b=$('#gbar'),st=$('#steps'),on=tool==='geo',h=$(
   mk('+',()=>userRadius(Math.round(radius()/CM*10+1)/10),false,busy);
   mk('⇄ Swap',swapComp,false,busy).title='Exchange needle and pencil';
   mk(rLock?'🔒':'🔓',()=>{rLock=!rLock;if(rLock&&arcStep==='point'){arcFromPt=false;setStep('draw')}else gui()},rLock,busy).title='Keep the same radius';
-  if(!mini){sep();mk(needleMark?'• Needle mark on':'• Needle mark off',()=>{needleMark=!needleMark;savePrefs();gui()},needleMark,busy).title='Leave a needle spot at the centre of every arc';mk(autoStep?'⏭ Auto next step':'⏸ Next step by green button',()=>{autoStep=!autoStep;savePrefs();gui()},autoStep,busy).title='Choose if steps move on by themselves';sep();swatches();sep();mk('◯ Full circle',runCircle,false,busy);mk(G.comp.down?'✎ Pencil down':'✎ Pencil up',()=>{G.comp.down=G.comp.down?0:1;gr();gui()},G.comp.down,busy);mk('❓ How',()=>showHelp('arc'))}}
+  if(!mini){sep();mk(needleMark?'• Needle mark on':'• Needle mark off',()=>{needleMark=!needleMark;savePrefs();gui()},needleMark,busy).title='Leave a needle spot at the centre of every arc';mk(autoStep?'⏭ Auto next step':'⏸ Next step by green button',()=>{autoStep=!autoStep;savePrefs();gui()},autoStep,busy).title='Choose if steps move on by themselves';sep();swatches();sep();mk('◯ Full circle',runCircle,false,busy);mk(G.comp.down?'✎ Pencil down':'✎ Pencil up',()=>{G.comp.down=G.comp.down?0:1;gr();gui()},G.comp.down,busy)}}
  placeSteps();placeNxt()}
 // the compass / join panel can be made smaller, dragged anywhere, or sent to the top, so it never hides the work
 function guideSize(f){stepsZ=Math.max(.5,Math.min(2,+(stepsZ*f).toFixed(3)));savePrefs();placeSteps();placeNxt();toast('Guide size '+Math.round(stepsZ*100)+'%',900)}
 function placeSteps(){const st=$('#steps');st.style.zoom=stepsZ;$('#nxt').style.zoom=stepsZ;$('#hint').style.zoom=stepsZ;st.classList.toggle('mini',stepsMini);if(st.style.display==='none')return;
- if(stepsPos&&stepsPos.x!=null){const r=st.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth-r.width,stepsPos.x)),y=Math.max(0,Math.min(innerHeight-r.height,stepsPos.y));Object.assign(st.style,{left:x+'px',top:y+'px',bottom:'auto',transform:'none'})}
- else if(stepsPos&&stepsPos.dock==='top'){const h=$('#hint'),hb=h.style.display!=='none'?h.getBoundingClientRect().bottom:$('#gbar').getBoundingClientRect().bottom;Object.assign(st.style,{left:'50%',top:(hb+6)+'px',bottom:'auto',transform:'translateX(-50%)'})}
+ if(stepsPos&&stepsPos.x!=null){const r=st.getBoundingClientRect(),x=Math.max(0,Math.min(innerWidth-r.width,stepsPos.x)),y=Math.max(0,Math.min(innerHeight-r.height,stepsPos.y));Object.assign(st.style,{left:(x/stepsZ)+'px',top:(y/stepsZ)+'px',bottom:'auto',transform:'none'})}
+ else if(stepsPos&&stepsPos.dock==='top'){const h=$('#hint'),hb=h.style.display!=='none'?h.getBoundingClientRect().bottom:$('#gbar').getBoundingClientRect().bottom;Object.assign(st.style,{left:'50%',top:((hb+6)/stepsZ)+'px',bottom:'auto',transform:'translateX(-50%)'})}
  else Object.assign(st.style,{left:'',top:'',bottom:'',transform:''})}
 function stepsDrag(e){e.preventDefault();const st=$('#steps'),r=st.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
  drag(e,v=>{stepsPos={x:v.clientX-dx,y:v.clientY-dy};placeSteps()},savePrefs)}
