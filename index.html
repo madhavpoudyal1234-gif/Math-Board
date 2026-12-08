@@ -130,6 +130,8 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 #ftl input,#ghl input{flex:1;min-width:0;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--ui2);color:inherit;font:inherit;font-size:16px}
 .ghr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px;border:1px solid var(--bd);border-radius:10px}.ghr>input{flex:1 1 100%}.ghs{font-size:13px}.ghs select{max-width:44vw}.ghn{opacity:.7;margin:10px 0}
 #ghd,#ftd,#lkd{z-index:13}
+.tzpv i.h,.tzpv i.g{height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;font-weight:700;cursor:pointer;color:#fff;opacity:.8}.tzpv i.g{background:var(--ac);opacity:.9}.tzpv i.gz{border:none;opacity:0;height:26px}.tzpv i.sel{outline:3px solid var(--tx);opacity:1}
+.tzsp{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--bd);border-radius:12px}.tzsp .tzb button{min-width:48px;padding:0 12px}.tzgn{display:flex;align-items:center;gap:8px}.tzgn span{font-size:13px;opacity:.7}.tzgn input{flex:1;min-width:0;height:44px;font-size:18px;border:1px solid var(--bd);border-radius:10px;background:var(--ui2);color:var(--tx);padding:0 10px}.tzhl label span{min-width:24px}
 </style></head><body data-tool="pen">
 <div id="splash" title="Tap to start"><div class="sc"><div id="sph">MP</div><div class="k">A project of</div><div class="n">Madhav Poudyal</div>
 <div class="r">Mathematics Teacher<br>Manakamana Secondary School<br>Birtamode-01, Jhapa</div><div class="e">✉ madhavpoudyal1234@gmail.com</div><div class="t">Math Smartboard · tap to start</div></div></div>
@@ -234,8 +236,10 @@ mjx-assistive-mml{position:absolute!important;width:1px!important;height:1px!imp
 <ul>
 <li><b>▦ Table</b> – opens a step-by-step helper.<span class="r">Step 1: choose how many rows and columns with + and −. (Or tap 📋 Ready-made for a frequency table, journal, ledger or trial balance.) Step 2: choose ✏️ <b>Marker</b> (empty cells you write in by hand) or ⌨️ <b>Keyboard</b> (you type headings, then tap a cell and type). A table appears on the board that you can move and resize with 👆 Move.</span></li>
 <li><b>Typing in cells</b> – tap a cell and type. Formulas start with <b>=</b>, for example <b>=A2+B2</b> or <b>=sum(A2:A6)</b>. The answer shows in the cell.</li>
-<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>✎ Σ text</b> lets you write your own letters or symbols in that row, or simply <b>tap a Σ cell in the table and type there</b> (for example <b>N = Σf = {v}</b>, where <b>{v}</b> is the live number; leave {v} out and only your words are shown; <b>🗑 Remove Σ</b> removes that cell); <b>⫴ Group</b> puts a heading over several columns; <b>↔ Width</b> makes the chosen column narrower or wider; <b>🧮 Column maths</b> works out a column from other columns: you choose a <b>＋ New column</b> or one you already have (its old contents are replaced; ↶ brings them back).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
-<li><b>Setting up a new table (▦ Table)</b> – Step 1: choose rows and columns. Optional: <b>⫴ Sub-headings</b> puts a heading over the columns you choose (for example Marks over Theory and Practical). Step 2: choose <b>✏️ Marker</b>, <b>⌨️ Keyboard</b> or <b>📊 Continuous data</b>.<span class="r">Continuous data: type the first lower limit, the class width and the number of classes. You get Lower | Upper | f | x (mid) | fx | c.f. The mid-value x = (Lower + Upper) ÷ 2 works itself out, each Lower is taken from the Upper above it, and Σf and Σfx appear at the bottom. Then just type the frequencies f. Untick any column you do not need.</span></li>
+<li><b>Buttons while typing</b> – <b>✔ Done</b> finishes; <b>＋ Row / − Row</b> add or remove the row of the cell you are in; <b>＋ Col / − Col</b> do the same for columns; <b>Σ</b> adds or removes a totals row at the bottom; <b>✎ Σ text</b> lets you write your own letters or symbols in that row, or simply <b>tap a Σ cell in the table and type there</b> (for example <b>N = Σf = {v}</b>, where <b>{v}</b> is the live number; leave {v} out and only your words are shown; <b>🗑 Remove Σ</b> removes that cell); <b>⫴ Group</b> puts a heading over several columns (name and range); <b>⫴ Split col</b> splits one column into sub-columns; <b>↔ Width</b> makes the chosen column narrower or wider; <b>🧮 Column maths</b> works out a column from other columns: you choose a <b>＋ New column</b> or one you already have (its old contents are replaced; ↶ brings them back).<span class="r">What happens: a table must keep at least one row and one column. ↶ undo brings back removed rows or columns.</span></li>
+<li><b>Setting up a new table (▦ Table)</b> – Step 1: choose rows and columns. <b>Tap any column</b> in the little picture to split it into 2–6 sub-columns (for example C → C1 · C2 · C3) and, if you like, give the group a name such as Marks. Step 2: choose <b>✏️ Marker</b> (empty cells to write in) or <b>⌨️ Keyboard</b> (type the headings, then type in the table).</li>
+<li><b>Class intervals (continuous data)</b> – just type them in any column as <b>10–20</b> (the <b>–</b> button in the table toolbar types the dash for you; 10-20 and 10 to 20 work too). For the mid-value <b>m</b>, tap <b>＋ m (mid-value)</b> or use 🧮 Column maths → ⚡ Quick → <b>m</b>, in a new column or any column you already have. Or type the formula yourself, for example <b>=MID(A2)</b>. <b>=LOWER(A2)</b> and <b>=UPPER(A2)</b> give the two limits.<span class="r">What happens: a column of numbers appears that you can add up, multiply with f, and so on. The class-interval column itself stays as text.</span></li>
+<li><b>⫴ Split col</b> (table toolbar, or ⋯ More) – split the chosen column of an existing table into 2–6 sub-columns under one heading. Your old heading becomes the group heading; formulas and totals follow their columns.</li>
 <li><b>Group headings</b> – tap <b>⫴ Group</b>, then ＋ Add group. Type the name (for example Marks), and choose its first and last column. Your normal heading row becomes the sub-headings (Theory, Practical). Tap a group heading to change it later.</li>
 <li><b>Column width</b> – tap <b>↔ Width</b>, tap any cell in the column, then ◀ Narrower or Wider ▶. <b>↺ Auto</b> returns all columns to automatic widths. You can do this any time by double-tapping the table with 👆 Move.</li>
 <li>The Table button is not available inside Geometry or while a web page is open.</li>
@@ -1049,7 +1053,7 @@ function mTok(s,tbl){s=s.replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/[−
    T.push(m[3]?{t:'rng',a:[+m[2]-1,col(m[1])],b:[+m[4]-1,col(m[3])]}:{t:'ref',r:+m[2]-1,c:col(m[1])});i+=m[0].length;continue}
   if((m=/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(r))){T.push({t:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
   if((m=/^[A-Za-z]+/.exec(r))){let w=m[0].toLowerCase();i+=w.length;
-   if(tbl){T.push(MF[w]?{t:'fn',v:w}:w==='pi'||w==='e'?{t:'num',v:w==='pi'?Math.PI:Math.E}:{t:'bad',v:w});continue}
+   if(tbl){T.push(MF[w]||CI[w]?{t:'fn',v:w}:w==='pi'||w==='e'?{t:'num',v:w==='pi'?Math.PI:Math.E}:{t:'bad',v:w});continue}
    while(w){const k=MNAMES.find(n=>w.startsWith(n));if(k){T.push(k==='pi'||k==='e'?{t:'num',v:k==='pi'?Math.PI:Math.E}:{t:'fn',v:k});w=w.slice(k.length)}else{T.push(/[xy]/.test(w[0])?{t:'var',v:w[0]}:{t:'bad',v:w[0]});w=w.slice(1)}}continue}
   if('+-*/^(),|√!'.includes(c)){T.push({t:c});i++;continue}throw new Error('I do not understand "'+c+'"')}
  return T}
@@ -1061,15 +1065,18 @@ function mCompile(src,tbl){const T=mTok(src,tbl);let i=0,abs=0;const pk=()=>T[i]
  function power(){let a=prim();if(eat('!')){const b=a;a=e=>{let n=Math.round(b(e)),r=1;while(n>1)r*=n--;return r}}if(eat('^')){const b=unary(),l=a;return e=>Math.pow(l(e),b(e))}return a}
  function prim(){const t=pk();if(!t)throw new Error('The expression ends too early');i++;
   if(t.t==='num')return()=>t.v;if(t.t==='var')return e=>e[t.v];
-  if(t.t==='ref')return e=>e.cell(t.r,t.c);if(t.t==='rng')return e=>e.range(t.a,t.b);
+  if(t.t==='ref'){const f=e=>e.cell(t.r,t.c);f.ref=t;return f}if(t.t==='rng')return e=>e.range(t.a,t.b);
   if(t.t==='(' ){const a=expr();need(')');return a}
   if(t.t==='|'){abs++;const a=expr();abs--;need('|');return e=>Math.abs(a(e))}
   if(t.t==='√'){const a=power();return e=>Math.sqrt(a(e))}
-  if(t.t==='fn'){const f=MF[t.v];if(eat('(')){const args=[expr()];while(eat(','))args.push(expr());need(')');return e=>f(...args.map(g=>g(e)))}const a=power();return e=>f(a(e))}
+  if(t.t==='fn'){const ci=tbl&&CI[t.v],f=MF[t.v]||ci;if(eat('(')){const args=[expr()];while(eat(','))args.push(expr());need(')');if(ci&&args.length===1&&args[0].ref){const rf=args[0].ref;return e=>ci(e.text(rf.r,rf.c))}return e=>f(...args.map(g=>g(e)))}const a=power();if(ci&&a.ref){const rf=a.ref;return e=>ci(e.text(rf.r,rf.c))}return e=>f(a(e))}
   if(t.t==='bad')throw new Error('Unknown name "'+t.v+'"'+(tbl?'':' (use x and y)'));throw new Error('Unexpected "'+t.t+'"')}
  const f=expr();if(i<T.length)throw new Error('Unexpected "'+(T[i].v??T[i].t)+'"');return f}
 
 // ---------- ▦ tables: numbers, text and formulas (=B2*C2, =SUM(B2:B6), MEAN, MEDIAN, MODE, SD …), edited in a dialog, shown on the board
+// class intervals typed as 10-20, 10–20, 10 to 20 (or -10--5): MID, LOWER and UPPER read the interval written in a cell
+const ciP=t=>{t=String(t).replace(/,/g,'').trim();if(/^[-+−]?(\d+\.?\d*|\.\d+)$/.test(t)){const n=parseFloat(t.replace('−','-'));return[n,n]}const m=/^([-+−]?(?:\d+\.?\d*|\.\d+))\s*(?:to|[-–—−])\s*([-+−]?(?:\d+\.?\d*|\.\d+))$/i.exec(t);return m?[parseFloat(m[1].replace('−','-')),parseFloat(m[2].replace('−','-'))]:null};
+const CI={mid:t=>{const p=ciP(t);return p?(p[0]+p[1])/2:NaN},lower:t=>{const p=ciP(t);return p?p[0]:NaN},upper:t=>{const p=ciP(t);return p?p[1]:NaN}};
 MF.sumproduct=(a,b)=>{let s=0;if(!Array.isArray(a)||!Array.isArray(b))return NaN;for(let i=0;i<Math.min(a.length,b.length);i++)if(Number.isFinite(a[i])&&Number.isFinite(b[i]))s+=a[i]*b[i];return s};
 MF.wmean=(x,f)=>MF.sumproduct(x,f)/MF.sum(f);
 const colName=c=>{let s='';c++;while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=(c-1-m)/26}return s};
@@ -1079,7 +1086,7 @@ function tbCalc(d){const memo=new Map,busy=new Set,raw=(r,c)=>(d[r]&&d[r][c]!=nu
   else v=s!==''&&/^[-+]?(\d[\d,]*)?\.?\d+(e[-+]?\d+)?%?$/i.test(s)?parseFloat(s.replace(/,/g,''))/(s.endsWith('%')?100:1):s;
   memo.set(k,v);return v};
  // ranges keep one place per cell (NaN for text / blank), so SUMPRODUCT pairs the right rows
- const env={cell:(r,c)=>{const v=val(r,c);return typeof v==='number'?v:v===''?0:NaN},
+ const env={cell:(r,c)=>{const v=val(r,c);return typeof v==='number'?v:v===''?0:NaN},text:(r,c)=>{const v=val(r,c);return typeof v==='number'?String(v):v&&v.err?'':String(v??'')},
   range:(a,b)=>{const o=[];for(let r=Math.min(a[0],b[0]);r<=Math.max(a[0],b[0]);r++)for(let c=Math.min(a[1],b[1]);c<=Math.max(a[1],b[1]);c++){const v=val(r,c);o.push(typeof v==='number'?v:NaN)}return o}};
  return val}
 function fmtV(v,nf){if(v&&v.err)return'#ERR';if(typeof v!=='number')return v;if(!Number.isFinite(v))return'—';
@@ -1098,14 +1105,15 @@ const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const footLab=(o,k,d)=>(o.fx&&o.fx[k+':lab'])||d;
 function footTxt(o,k,c,v){const cu=o.fx&&o.fx[k+':'+c];if(cu)return cu.split('{v}').join(v);if(k!=='sum'||o.sl===0||v===''||!o.hd)return v;const h=String(o.d[0][c]||'').trim();return h?(/[\s×÷+−()|]/.test(h)?`Σ(${h}) = ${v}`:`Σ${h} = ${v}`):v}
 function tbHTML(o,anim){const val=tbCalc(o.d),W=o.d[0].length;let h=`<table class="tb${anim?' anim':''}">`,i=0;
- o.d.forEach((row,r)=>{const em=!(o.hd&&r===0)&&rowEmpty(row);h+=`<tr style="--i:${i++}">`;row.forEach((_,c)=>{const v=val(r,c),tg=o.hd&&r===0?'th':'td';h+=`<${tg} data-r="${r}" data-c="${c}"${typeof v==='number'?' class="n"':''}${v&&v.err&&!em?` title="${esc(v.err)}"`:''}>${em?'':esc(fmtV(v,o.nf))}</${tg}>`});h+='</tr>'});
+ const GH=o.gh&&o.gh.length?o.gh.filter(g=>g&&g.c>=0&&g.c<W):[],cov=Array(W).fill(0),sc={};GH.forEach(g=>{for(let q=g.c;q<g.c+g.n&&q<W;q++)cov[q]=1});
+ o.d.forEach((row,r)=>{const em=!(o.hd&&r===0)&&rowEmpty(row);h+=`<tr style="--i:${i++}">`;row.forEach((_,c)=>{const v=val(r,c),tg=o.hd&&r===0?'th':'td';const cell=`<${tg} data-r="${r}" data-c="${c}"${typeof v==='number'?' class="n"':''}${v&&v.err&&!em?` title="${esc(v.err)}"`:''}>${em?'':esc(fmtV(v,o.nf))}</${tg}>`;if(GH.length&&o.hd&&r===0&&!cov[c])sc[c]=cell.replace('<th ','<th rowspan="2" ');else h+=cell});h+='</tr>'});
  tbFs(o).forEach((k,j)=>{const F=FOOT.find(f=>f[0]===k);h+=`<tr class="ft${j?' ft2':''}" style="--i:${i++}">`;
   if(o.z){for(let c=0;c<W;c++){const n=tbCol(o,val,c),on=tbTot(o,val,c)&&n.length&&!(c===0&&k!=='sum');
     h+=on?`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,fmtV(F[2](n),k==='count'?'p':o.nf)))}</td>`:c===0?`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,k==='sum'?'Total':F[1]))}</td>`:`<td class="n" data-fc="${c}" data-fk="${k}">${esc(footTxt(o,k,c,''))}</td>`}}
   else h+=`<td data-fc="0" data-fk="${k}" data-lab="1">${esc(footLab(o,k,F[1]))}</td>`+tbFoot(o,val,k).map((v,c)=>`<td class="n" data-fc="${c+1}" data-fk="${k}">${esc(footTxt(o,k,c+1,v))}</td>`).join('');
   h+='</tr>'});
  const fw=o.cw&&o.cw.some(Boolean),cwv=c=>(o.cw&&o.cw[c])||6;let gr='';
- if(o.gh&&o.gh.length){const by={};o.gh.forEach((g,gi)=>{if(g&&g.c>=0&&g.c<W)by[g.c]=[g,gi]});gr='<tr class="gr">';for(let c=0;c<W;){const e=by[c];if(e){const n=Math.max(1,Math.min(e[0].n,W-c));gr+=`<th colspan="${n}" data-gh="${e[1]}">${esc(e[0].t||'')}</th>`;c+=n}else{gr+='<th class="gz"></th>';c++}}gr+='</tr>'}
+ if(o.gh&&o.gh.length){const by={};o.gh.forEach((g,gi)=>{if(g&&g.c>=0&&g.c<W)by[g.c]=[g,gi]});gr='<tr class="gr">';for(let c=0;c<W;){const e=by[c];if(e){const n=Math.max(1,Math.min(e[0].n,W-c));gr+=`<th colspan="${n}" data-gh="${e[1]}">${esc(e[0].t||'')}</th>`;c+=n}else{gr+=sc[c]||'<th class="gz"></th>';c++}}gr+='</tr>'}
  const cg=fw?'<colgroup>'+Array.from({length:W},(_,c)=>`<col style="width:${cwv(c)}em">`).join('')+'</colgroup>':'',tw=Array.from({length:W},(_,c)=>cwv(c)).reduce((a,b)=>a+b,0);
  return h.replace('<table class="tb',`<table class="tb${o.wr?' wr':''}${fw?' fw':''}`).replace('">',()=>`"${fw?` style="width:${tw}em"`:''}>${cg}${gr}`)+'</table>'}
 const E5=n=>Array.from({length:n},()=>'');
@@ -1126,6 +1134,7 @@ const COLOPS=[
  ['add','X + Y',2,(X,Y)=>`=${X}+${Y}`,(x,y)=>`${x} + ${y}`],
  ['sub','X − Y',2,(X,Y)=>`=${X}-${Y}`,(x,y)=>`${x} − ${y}`],
  ['div','X ÷ Y',2,(X,Y)=>`=${X}/${Y}`,(x,y)=>`${x} ÷ ${y}`],
+ ['midc','m   mid-value of a class interval (10–20)',1,X=>`=MID(${X})`,()=>'m'],
  ['mid','(X + Y) ÷ 2   mid-value',2,(X,Y)=>`=(${X}+${Y})/2`,()=>'mid-value'],
  ['sq','X²   square',1,X=>`=${X}^2`,x=>`${x}²`],
  ['cube','X³   cube',1,X=>`=${X}^3`,x=>`${x}³`],
@@ -1169,6 +1178,7 @@ function tbDraw(){const E=tbE,bar=$('#tbbar'),g=$('#tbg'),bt=$('#tbbtn'),ops=$('
  mk(bar,'− Col',()=>{if(W>1){colShift(E,fc,-1);E.d.forEach(r=>r.splice(fc,1));if(E.tc)E.tc=E.tc.filter(c=>c!==fc).map(c=>c>fc?c-1:c);E.nt=shiftCols(E.nt,fc,-1)||[];E.foc=[fr0,Math.min(fc,W-2)];tbNewCol=-1;tbDraw()}},'Delete the selected column');
  mk(bar,'⬇ Fill down',()=>{const s=String(E.d[fr0][fc]);for(let r=fr0+1;r<E.d.length;r++)E.d[r][fc]=s[0]==='='?shiftRefs(s,r-fr0):s;tbDraw()},'Copy the selected cell to every row below (formulas adjust their row numbers)');
  mk(bar,'⫴ Group heading',()=>ghOpen(E,()=>tbDraw()),'Put a heading over several columns (your heading row becomes the sub-headings)');
+  [2,3,4].forEach(n=>mk(bar,'⫴ Split '+n,()=>{splitCol(E,E.foc[1],n);tbDraw()},'Split the selected column into '+n+' sub-columns'));
   mk(bar,'↔ Narrower',()=>{cwBump(E,E.foc[1],-1);toast('Column '+colName(E.foc[1])+' made narrower. It shows on the board after you tap Insert / Update table.',2200)},'Make the selected column narrower');
   mk(bar,'↔ Wider',()=>{cwBump(E,E.foc[1],1);toast('Column '+colName(E.foc[1])+' made wider. It shows on the board after you tap Insert / Update table.',2200)},'Make the selected column wider');
   mk(bar,'↔ Auto',()=>{E.cw=null;toast('Column widths are automatic again.',1800)},'Automatic column widths');
@@ -1211,7 +1221,7 @@ function tbDraw(){const E=tbE,bar=$('#tbbar'),g=$('#tbg'),bt=$('#tbbtn'),ops=$('
 function tbStatus(){const E=tbE,[r,c]=E.foc,s=String(E.d[r]&&E.d[r][c]!=null?E.d[r][c]:''),val=tbCalc(E.d),v=val(r,c);
  $('#tbst').innerHTML=`<b>${colName(c)}${r+1}</b> `+(s[0]==='='?'<code>'+esc(s)+'</code> = '+(v&&v.err?'<span style="color:#e11d48">'+esc(v.err)+'</span>':'<b>'+esc(fmtV(v,E.nf))+'</b>'):'<span style="opacity:.7">Type a number, text, or a formula: <code>=B2*C2</code> <code>=SUM(C2:C6)</code> <code>=MEAN(B2:B6)</code> <code>=SQRT(A2)</code> <code>=ABS(A2)</code></span>');
  const rows=$('#tbg').querySelectorAll('tr.ftr');E.fs.forEach((k,i)=>{if(rows[i])tbFoot(E,val,k).forEach((t,j)=>{const td=rows[i].children[j+2];if(td)td.textContent=footTxt(E,k,j+1,t)})});tbSymShow()}
-const TSYM=[['a²','²'],['a³','³'],['aⁿ','ⁿ'],['√','√'],['|x|','|',1],['Σ','Σ'],['x̄','x̄'],['×','×'],['·','·'],['÷','÷'],['−','−'],['±','±'],['( )','(',1],['≤','≤'],['≥','≥'],['π','π'],['θ','θ'],['Δ','Δ'],['f','f'],['d','d']];
+const TSYM=[['a²','²'],['a³','³'],['aⁿ','ⁿ'],['√','√'],['|x|','|',1],['Σ','Σ'],['x̄','x̄'],['×','×'],['·','·'],['÷','÷'],['−','−'],['–','–'],['±','±'],['( )','(',1],['≤','≤'],['≥','≥'],['π','π'],['θ','θ'],['Δ','Δ'],['f','f'],['d','d']];
 function tbSymShow(){const b=$('#tbsym');if(!tbE)return;const a=document.activeElement,s=a&&a.dataset&&String(tbE.d[+a.dataset.r]?.[+a.dataset.c]??'');b.style.opacity=a&&a.closest&&a.closest('#tbg')&&!String(s).startsWith('=')?1:.45}
 function tbSymBar(){const b=$('#tbsym');b.innerHTML='<span style="font-size:13px;opacity:.75">Symbols for headings:</span>';TSYM.forEach(([l,t,pair])=>{const x=document.createElement('button');x.textContent=l;x.title='Insert '+l;
  x.onpointerdown=e=>{e.preventDefault();const i=document.activeElement;if(!i||!i.closest||!i.closest('#tbg')||i.tagName!=='INPUT'){toast('Tap a cell first, then the symbol.',1800);return}
@@ -1233,7 +1243,7 @@ function symBtns(p,get){TSYM.forEach(([l,t,pair])=>{const x=document.createEleme
  x.onpointerdown=e=>{e.preventDefault();e.stopPropagation();const i=get();if(!i)return;if(document.activeElement!==i)i.focus({preventScroll:true});
   const a=i.selectionStart??i.value.length,b=i.selectionEnd??a,ins=pair?(t==='|'?'|'+i.value.slice(a,b)+'|':'('+i.value.slice(a,b)+')'):t;i.setRangeText(ins,a,b,'end');if(pair&&a===b)i.setSelectionRange(a+1,a+1);i.dispatchEvent(new Event('input'))};p.appendChild(x)})}
 let tz=null;
-function tbWizard(pos){if(te)tbDone();tz={s:1,r:5,c:3,h:[],mode:'',pos:pos||null,gh:[],ci:{a:0,w:10,n:5,f:1,x:1,fx:1,cf:0,g:1}};$('#tbz').style.display='flex';tzDraw()}
+function tbWizard(pos){if(te)tbDone();tz={s:1,r:5,c:3,h:[],mode:'',pos:pos||null,sub:[],gn:[],sel:-1};$('#tbz').style.display='flex';tzDraw()}
 function tzClose(){$('#tbz').style.display='none';tz=null}
 function tzDraw(){const C=$('#tbzc'),T=tz;C.innerHTML='';C.classList.remove('pop');void C.offsetWidth;C.classList.add('pop');
  const el=(tag,cls,html,p=C)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;p.appendChild(e);return e};
@@ -1242,49 +1252,37 @@ function tzDraw(){const C=$('#tbzc'),T=tz;C.innerHTML='';C.classList.remove('pop
  if(T.s===1){el('div','tzq','How many rows and columns?');
   const st=(lab,k,min,max)=>{const w=el('div','tzst');el('span','',lab,w);btn(w,'−',()=>{T[k]=Math.max(min,T[k]-1);tzDraw()}).title='Fewer';el('b','',String(T[k]),w).dataset.k=k;btn(w,'+',()=>{T[k]=Math.min(max,T[k]+1);tzDraw()}).title='More'};
   st('Rows','r',1,40);st('Columns','c',1,12);
-  const pv=el('div','tzpv');pv.style.gridTemplateColumns=`repeat(${T.c},1fr)`;for(let i=0;i<(Math.min(T.r,8)+1)*T.c;i++)el('i',i<T.c?'h':'','',pv);
-  el('div','tznote',`1 heading row + ${T.r} row${T.r>1?'s':''} · rows and columns can be added or removed later`);
-  const gb=el('div','tzb');btn(gb,'⫴ Sub-headings'+(T.gh.length?' ('+T.gh.length+')':'')+' (optional)',tzGroups,'lnk').title='Put a heading over chosen columns, e.g. Marks over Theory and Practical';
+  const subs=Array.from({length:T.c},(_,i)=>T.sub[i]||1),W=subs.reduce((a,b)=>a+b,0),anyG=subs.some(n=>n>1);if(T.sel>=T.c)T.sel=-1;
+  const pv=el('div','tzpv');pv.style.gridTemplateColumns=`repeat(${W},1fr)`;const pick=i=>{T.sel=T.sel===i?-1:i;tzDraw()};
+  if(anyG)subs.forEach((n,i)=>{const e=el('i',(n>1?'g':'h')+(T.sel===i?' sel':''),colName(i),pv);e.style.gridColumn='span '+n;if(n===1){e.style.gridRow='span 2';e.style.height='auto'}e.onclick=()=>pick(i)});
+  subs.forEach((n,i)=>{if(anyG&&n===1)return;for(let k=0;k<n;k++)el('i','h'+(T.sel===i?' sel':''),n>1?colName(i)+(k+1):colName(i),pv).onclick=()=>pick(i)});
+  for(let i=0;i<Math.min(T.r,8)*W;i++)el('i','',null,pv);
+  if(T.sel<0)el('div','tznote','Tap a column above to split it into sub-columns, like <b>C → C1 · C2 · C3</b>.');
+  else{const i=T.sel,n0=subs[i],pn=el('div','tzsp');el('div','',`Column <b>${colName(i)}</b> – split into how many sub-columns?`,pn);const rw=el('div','tzb',null,pn);rw.style.justifyContent='flex-start';
+   [1,2,3,4,5,6].forEach(n=>btn(rw,String(n),()=>{if(W-n0+n>20){toast('A table can have up to 20 columns in total.',2600);return}T.sub[i]=n;tzDraw()},n===n0?'on':''));
+   if(n0>1){const w=el('label','tzgn','<span>Name</span>',pn),inp=el('input','',null,w);inp.value=T.gn[i]||'';inp.placeholder='Group heading, e.g. Marks (optional)';inp.autocomplete='off';inp.oninput=()=>{T.gn[i]=inp.value}}}
+  el('div','tznote',`1 heading row + ${T.r} row${T.r>1?'s':''} · ${W} column${W>1?'s':''} · rows and columns can be added or removed later`);
   const b=el('div','tzb');btn(b,'📋 Ready-made…',()=>{const p=T.pos;tzClose();openTable(p)},'lnk').title='Frequency table, journal, ledger, trial balance …';btn(b,'Cancel',tzClose);btn(b,'Next →',()=>{T.s=2;tzDraw()},'on')}
  else if(T.s===2){el('div','tzq','How will you fill it?');const g=el('div','tzch');
   btn(g,'<span class="ic">✏️</span><b>Marker</b><small>Empty cells to write in by hand</small>',()=>tzMake('m'),'tzc');
   btn(g,'<span class="ic">⌨️</span><b>Keyboard</b><small>Type headings, then tap a cell and type</small>',()=>{T.mode='k';T.s=3;tzDraw()},'tzc');
-  btn(g,'<span class="ic">📊</span><b>Continuous data</b><small>Class intervals (0–10, 10–20 …) with the mid-value formula</small>',()=>{T.mode='c';T.s=3;tzDraw()},'tzc');
   const b=el('div','tzb');btn(b,'← Back',()=>{T.s=1;tzDraw()});btn(b,'Cancel',tzClose)}
- else if(T.mode==='c'){el('div','tzq','Continuous data <small style="font-weight:400;opacity:.7">(class intervals)</small>');const ci=T.ci,hl=el('div','tzhl');
-  const num=(lab,k)=>{const w=el('label','',`<span>${lab}</span>`,hl),i=el('input','',null,w);i.type='number';i.step='any';i.inputMode='decimal';i.value=ci[k];i.autocomplete='off';i.oninput=()=>{ci[k]=i.value}};
-  num('First lower limit','a');num('Class width','w');num('Number of classes','n');
-  const op=el('div','tzb');op.style.flexWrap='wrap';op.style.justifyContent='flex-start';
-  const ck=(lab,k,f)=>btn(op,(ci[k]?'☑ ':'☐ ')+lab,()=>{ci[k]=ci[k]?0:1;f&&f();tzDraw()},ci[k]?'on':'');
-  ck('f (frequency)','f',()=>{if(!ci.f){ci.fx=0;ci.cf=0}});ck('x (mid-value)','x',()=>{if(!ci.x)ci.fx=0});ck('fx','fx',()=>{if(ci.fx){ci.f=1;ci.x=1}});ck('c.f. (cumulative)','cf',()=>{if(ci.cf)ci.f=1});ck('“Class interval” heading','g');
-  const hs=['Lower','Upper'];if(ci.f)hs.push('f');if(ci.x)hs.push('x (mid)');if(ci.fx&&ci.f&&ci.x)hs.push('fx');if(ci.cf&&ci.f)hs.push('c.f.');
-  el('div','tznote',`Columns: ${hs.map((h,i)=>colName(i)+' '+h).join(' · ')}<br>Mid-value x = (Lower + Upper) ÷ 2 · each Lower = the Upper above it · Σf and Σfx appear at the bottom. Everything can be edited later.`);
-  const b=el('div','tzb');btn(b,'← Back',()=>{T.s=2;tzDraw()});btn(b,'✔ Create table',tzMakeCont,'on')}
  else{el('div','tzq','Column headings <small style="font-weight:400;opacity:.7">(any letters, or tap a symbol)</small>');
-  while(T.h.length<T.c)T.h.push('');let last=null;const hl=el('div','tzhl');
-  for(let c=0;c<T.c;c++){const w=el('label','',`<span>${colName(c)}</span>`,hl),i=el('input','',null,w);i.value=T.h[c];i.placeholder=['e.g. x','e.g. f','e.g. fx','e.g. x²','e.g. |x − x̄|'][c]||'heading';i.autocomplete='off';i.enterKeyHint=c<T.c-1?'next':'done';
-   i.oninput=()=>{const p=i.selectionStart,o=i.value.length,v=prettyH(i.value);if(v!==i.value){i.value=v;const np=Math.max(0,p-(o-v.length));i.setSelectionRange(np,np)}T.h[c]=v};
-   i.onfocus=()=>last=i;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=hl.querySelectorAll('input')[c+1];if(n)n.focus();else tzMake('k')}}}
+  const subs=Array.from({length:T.c},(_,i)=>T.sub[i]||1),W=subs.reduce((a,b)=>a+b,0),tot=W+subs.filter(n=>n>1).length;while(T.h.length<W)T.h.push('');let last=null,idx=0,ac=0;const hl=el('div','tzhl');
+  const add=(lab,get,set,ph)=>{const w=el('label','',`<span>${lab}</span>`,hl),i=el('input','',null,w),me=idx++;i.value=get();i.placeholder=ph;i.autocomplete='off';i.enterKeyHint=me<tot-1?'next':'done';
+   i.oninput=()=>{const p=i.selectionStart,o=i.value.length,v=prettyH(i.value);if(v!==i.value){i.value=v;const np=Math.max(0,p-(o-v.length));i.setSelectionRange(np,np)}set(v)};
+   i.onfocus=()=>last=i;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const n=hl.querySelectorAll('input')[me+1];if(n)n.focus();else tzMake('k')}}};
+  subs.forEach((n,i)=>{if(n>1)add('▾'+colName(i),()=>T.gn[i]||'',v=>{T.gn[i]=v},'Group heading, e.g. Marks');for(let k=0;k<n;k++){const ai=ac++;add(n>1?colName(i)+(k+1):colName(i),()=>T.h[ai],v=>{T.h[ai]=v},n>1?(['e.g. Theory','e.g. Practical'][k]||'sub-heading'):(['e.g. x','e.g. f','e.g. fx','e.g. x²','e.g. |x − x̄|'][ai]||'heading'))}});
   const sb=el('div','tzsym');symBtns(sb,()=>last||hl.querySelector('input'));
-  const gb=el('div','tzb');btn(gb,'⫴ Sub-headings'+(T.gh.length?' ('+T.gh.length+')':'')+' (optional)',tzGroups,'lnk');
+  el('div','tznote','Class intervals: type them as <b>10–20</b>. To split a column into sub-columns, go Back and tap it.');
   const b=el('div','tzb');btn(b,'← Back',()=>{T.s=2;tzDraw()});btn(b,'✔ Create table',()=>tzMake('k'),'on');
   setTimeout(()=>{const f=hl.querySelector('input');if(f&&tz&&tz.s===3)f.focus()},60)}}
-function tzMake(mode){const T=tz;if(!T)return;tzClose();snap();const W=T.c;
+function tzMake(mode){const T=tz;if(!T)return;tzClose();snap();const subs=Array.from({length:T.c},(_,i)=>T.sub[i]||1),W=subs.reduce((a,b)=>a+b,0),gh=[];let ga=0;subs.forEach((n,i)=>{if(n>1)gh.push({c:ga,n,t:String(T.gn[i]||'').trim()});ga+=n});
  const d=[mode==='k'?T.h.slice(0,W).map(s=>String(s||'').trim()):E5(W),...Array.from({length:T.r},()=>E5(W))];
- const o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:mode==='k'?['sum']:[],nf:'p',tc:null,nt:[],c:color,sl:1,wr:mode==='m'?1:0,z:1,gh:(T.gh||[]).some(g=>g.c<W)?(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)})):undefined};
+ const o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:mode==='k'?['sum']:[],nf:'p',tc:null,nt:[],c:color,sl:1,wr:mode==='m'?1:0,z:1,gh:gh.length?gh:undefined};
  pushO(o);refreshObj(o,true);if(!T.pos)centerObj(o);save();
  if(mode==='m'){setTool('pen');toast('Empty table ready: write in it with the marker.',3000)}
  else{tbEdit(o,1,0);setTimeout(tbPos,380);setTimeout(tbPos,900)}ui()}
-function tzGroups(){const T=tz;if(!T)return;const W=T.c,ps={d:[Array.from({length:W},(_,c)=>T.h[c]||'')],hd:1,gh:(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)}))};ghOpen(ps,()=>{T.gh=ps.gh||[];tzDraw()})}
-// continuous data: Lower | Upper | f | x (mid) | fx | c.f., with the mid-value formula and each Lower taken from the Upper above it
-function tzMakeCont(){const T=tz;if(!T)return;const ci=T.ci,a=parseFloat(ci.a),w=parseFloat(ci.w),n=Math.max(1,Math.min(40,parseInt(ci.n)||5));
- if(!isFinite(a)||!(w>0)){toast('Enter a first lower limit and a class width bigger than 0.',3200);return}
- tzClose();snap();const hs=['Lower','Upper'];let cf=-1,cx=-1,cfx=-1,cc=-1;
- if(ci.f){cf=hs.length;hs.push('f')}if(ci.x){cx=hs.length;hs.push('x (mid)')}if(ci.fx&&ci.f&&ci.x){cfx=hs.length;hs.push('fx')}if(ci.cf&&ci.f){cc=hs.length;hs.push('c.f.')}
- const W=hs.length,L=colName,nm=v=>String(Math.round(v*1e6)/1e6),d=[hs];
- for(let i=0;i<n;i++){const R=i+2,row=E5(W);row[0]=i===0?nm(a):`=B${R-1}`;row[1]=nm(a+w*(i+1));if(cx>=0)row[cx]=`=(A${R}+B${R})/2`;if(cfx>=0)row[cfx]=`=${L(cf)}${R}*${L(cx)}${R}`;if(cc>=0)row[cc]=i===0?`=${L(cf)}${R}`:`=${L(cc)}${R-1}+${L(cf)}${R}`;d.push(row)}
- const tc=[cf,cfx].filter(q=>q>=0),o={id:uid(),k:'tb',x:T.pos?T.pos.x:WX(innerWidth*.3),y:T.pos?T.pos.y:WY(viewBox()[1]+30),f:Math.max(12,Math.round(fSize*.7))/Z,d,hd:1,fs:cf>=0?['sum']:[],nf:'p',tc:tc.length?tc:null,nt:cc>=0?[cc]:[],c:color,sl:1,wr:0,z:0,gh:(T.gh||[]).some(g=>g.c<W)?(T.gh||[]).filter(g=>g.c<W).map(g=>({...g,n:Math.min(g.n,W-g.c)})):(ci.g?[{c:0,n:2,t:'Class interval'}]:undefined)};
- pushO(o);refreshObj(o,true);if(!T.pos)centerObj(o);save();tbEdit(o,1,cf>=0?cf:0);setTimeout(tbPos,380);setTimeout(tbPos,900);ui();toast('Type the frequencies (f). The mid-values and totals work themselves out.',4500)}
 // ---------- typing in the table on the board: tap a cell, type; Enter goes down the column, then to the top of the next column
 let te=null,tbKb='n';
 const tbDiv=o=>[...objs.children].find(d=>d._o===o),tbIn=()=>$('#tbin');
@@ -1329,7 +1327,7 @@ function colApply(E,key,x,y,k,tgt){const op=COLOPS.find(o=>o[0]===key),W=E.d[0].
  const R={x:`${L(x)}$${r0+1}:${L(x)}$${rN}`,y:`${L(y)}$${r0+1}:${L(y)}$${rN}`},kk=String(k||'0').trim()||'0',nm=q=>E.hd?String(E.d[0][q]||L(q)).trim()||L(q):L(q);
  E.d.forEach((row,r)=>{let v='';if(ex&&E.hd&&r===0&&String(row[c]??'').trim())return;if(E.hd&&r===0)v=op[4](nm(x),nm(y),kk);else if(key==='cum')v=r===r0?`=${L(x)}${r+1}`:`=${L(c)}${r}+${L(x)}${r+1}`;else v=op[3](L(x)+(r+1),L(y)+(r+1),R,kk);if(ex)row[c]=v;else row.push(v)});
  if(key==='cum')E.nt=[...new Set([...(E.nt||[]),c])];else{if(ex&&E.nt)E.nt=E.nt.filter(q=>q!==c);if(E.tc&&!E.tc.includes(c))E.tc=[...E.tc,c]}return c}
-const ONE_OPS=['sq','cube','sqrt','abs','dev','absdev','sqdev','cum','pct','rel','ksub','kmul','kdiv','kadd','log'],TWO_OPS=['mul','mulsq','wabs','wsq','add','sub','div','mid'];
+const ONE_OPS=['midc','sq','cube','sqrt','abs','dev','absdev','sqdev','cum','pct','rel','ksub','kmul','kdiv','kadd','log'],TWO_OPS=['mul','mulsq','wabs','wsq','add','sub','div','mid'];
 function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style.display='block';b.style.top=$('#top').getBoundingClientRect().bottom+'px';b.innerHTML='';
  const o=te.o,W=o.d[0].length,r0=o.hd?1:0,hdr=o.hd&&te.r===0,nm=q=>o.hd?String(o.d[0][q]||colName(q)).trim()||colName(q):colName(q),hasSum=tbFs(o).includes('sum');
  const row=cls=>{const r=document.createElement('div');r.className='r '+(cls||'');b.appendChild(r);return r};
@@ -1346,6 +1344,7 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
  mk(r1,'Σ',()=>{tbSnap();if(hasSum){o.fs=tbFs(o).filter(k=>k!=='sum');toast('Σ row removed.',1600)}else{o.fs=['sum',...tbFs(o)];o.nt=[];o.sl=1}tbRender();tbFocus();tbSaveSoon()},hasSum?'Remove the Σ row (or tap a Σ cell to remove just that one)':'Show Σ of every column at the end',hasSum);
  if(tbFs(o).length)mk(r1,'✎ Σ text',()=>{tbIn().blur();ftOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap())},'Add your own letters or symbols to the Σ row');
   mk(r1,'⫴ Group',()=>{tbIn().blur();ghOpen(o,()=>{tbRender();tbFocus();tbSaveSoon()},()=>tbSnap())},'Put a heading over several columns (your heading row becomes the sub-headings)');
+  mk(r1,'⫴ Split col',()=>{te.ops=te.ops==='s'?false:'s';te.fb=null;tbtUI()},'Split the chosen column into sub-columns under one heading',te.ops==='s');
   mk(r1,'↔ Width',()=>{te.ops=te.ops==='w'?false:'w';te.fb=null;tbtUI()},'Make a column narrower or wider',te.ops==='w');
   mk(r1,'🧮 Column maths',()=>{if(te.ops){te.ops=false;te.fb=null;tbtUI();tbPos();return}te.tgt=null;te.ops='t';tbtUI()},'Work out a column with a formula: in a new column or in one you already have',te.ops);
  if(!hdr)mk(r1,tbKb==='t'?'abc':'123',()=>{tbKb=tbKb==='t'?'d':'t';tbFocus()},'Switch keyboard: numbers or letters');
@@ -1370,6 +1369,7 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
   mk(r4,'a²',()=>fbAdd({k:'t',e:'^2',d:'²'}));mk(r4,'a³',()=>fbAdd({k:'t',e:'^3',d:'³'}));
   mk(r4,'aⁿ',()=>{const n=prompt('Power n (a number):','4');if(n==null||!/^-?\d+(\.\d+)?$/.test(n.trim()))return;const m=n.trim();fbAdd({k:'t',e:'^('+m+')',d:[...m].map(ch=>SUP[ch]||ch).join('')})});
   mk(r4,'√',()=>fbAdd({k:'t',e:'SQRT(',d:'√('}),'Square root of the next brackets');
+  mk(r4,'m( )',()=>fbAdd({k:'t',e:'MID(',d:'m('}),'Mid-value of a class interval such as 10–20: tap this, then the column, then the ) button');
   mk(r4,'|a|',()=>{const n=fb.tok.filter(t=>t.e==='ABS(').length-fb.tok.filter(t=>t.k==='t'&&t.e===')'&&t.abs).length;
    if(n>0)fbAdd({k:'t',e:')',d:'|',abs:1});else fbAdd({k:'t',e:'ABS(',d:'|'})},'Modulus: tap once to open, again to close');
   [...'0123456789.'].forEach(ch=>T(ch,ch));
@@ -1385,13 +1385,16 @@ function tbtUI(){const b=$('#tbt');if(!te){b.style.display='none';return}b.style
    mk(r2,'＋ New column',()=>{tbSnap();o.d.forEach(r=>r.push(''));fbStart(o,W);setTimeout(tbPos,600);tbSaveSoon()},'Add a fresh column at the right');
    for(let q=0;q<W;q++)mk(r2,'<b>'+colName(q)+'</b> '+esc(nm(q).slice(0,8)),()=>{tbSnap();fbStartEx(o,q);setTimeout(tbPos,600);tbSaveSoon()},'Use column '+colName(q)+' (its old numbers are replaced; ↶ undo brings them back)');
    mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close')}
+  else if(te.ops==='s'){const r2=row('ops'),cc=Math.min(te.c,W-1);lb(r2,'Split column <b>'+colName(cc)+'</b> into:');[2,3,4,5,6].forEach(n=>mk(r2,String(n),()=>{tbSnap();splitCol(o,cc,n);te.ops=false;tbRender();tbFocus();tbSaveSoon()},'Make '+n+' sub-columns'));mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close');lb(r2,'Tap any cell to choose another column')}
   else if(te.ops==='w'){const r2=row('ops'),cc=Math.min(te.c,W-1);lb(r2,'Column <b>'+colName(cc)+'</b> width:');
    mk(r2,'◀ Narrower',()=>{tbSnap();cwBump(o,cc,-1);tbRender();tbFocus();tbSaveSoon()},'Make this column narrower');
    mk(r2,'Wider ▶',()=>{tbSnap();cwBump(o,cc,1);tbRender();tbFocus();tbSaveSoon()},'Make this column wider');
    mk(r2,'↺ Auto',()=>{tbSnap();o.cw=null;tbRender();tbFocus();tbSaveSoon()},'Automatic widths for all columns again');
    mk(r2,'✖',()=>{te.ops=false;tbtUI()},'Close');lb(r2,'Tap any cell to choose another column')}
   else if(hdr){const r2=row('sym');lb(r2,'Symbols:');symBtns(r2,tbIn)}
- else{const r2=row('hint');lb(r2,'Type, then <b>Enter</b> ↓ · tap any cell · tap a <b>Σ</b> cell to type your own text in it')}}
+ else{const r1b=row('sym');lb(r1b,'Class interval:');mk(r1b,'–',()=>{const i=tbIn(),a=i.selectionStart??i.value.length,z=i.selectionEnd??a;i.setRangeText('–',a,z,'end');i.dispatchEvent(new Event('input'));i.focus({preventScroll:true})},'Insert – to write a class such as 10–20');
+   mk(r1b,'＋ m (mid-value)',()=>{te.tgt=null;te.ops='q';tbtUI()},'Make a column of mid-values (m) from the class intervals in this column; it can go in a new or an existing column');
+   const r2=row('hint');lb(r2,'Type, then <b>Enter</b> ↓ · tap any cell · tap a <b>Σ</b> cell to type your own text in it')}}
 
 // ---------- formula builder: a new column made from earlier columns (c1, c2, c3 …) with + − × ÷ powers roots modulus, shown in maths notation
 const bnm=(o,q)=>o.hd&&String(o.d[0][q]||'').trim()&&!te?.fb?.skip?String(o.d[0][q]).trim():'c'+(q+1);
@@ -1777,6 +1780,17 @@ function cwNow(o){const W=o.d[0].length;let est=Array.from({length:W},(_,c)=>{le
  try{const d=tbDiv(o),t=d&&d.querySelector('table');if(t){const fs=parseFloat(getComputedStyle(t).fontSize)||16;est=est.map((e,c)=>{const x=t.querySelector(`[data-r="${o.hd?1:0}"][data-c="${c}"]`)||t.querySelector(`[data-c="${c}"]`);return x&&x.offsetWidth?Math.round(x.offsetWidth/fs*10)/10:e})}}catch{}
  return est}
 function cwBump(o,c,dir){const W=o.d[0].length;c=Math.max(0,Math.min(c,W-1));const cur=cwNow(o).map((v,i)=>(o.cw&&o.cw[i])||v);cur[c]=Math.max(2.4,Math.min(40,Math.round((cur[c]+dir)*10)/10));o.cw=cur}
+
+// split column c into n sub-columns under one heading (the old heading becomes the group heading); formulas and totals follow their columns
+function splitCol(o,c,n){const add=n-1,W=o.d[0].length;if(W+add>20){toast('A table can have up to 20 columns in total.',2600);return}
+ o.d.forEach(r=>{for(let j=0;j<r.length;j++){const v=String(r[j]??'');if(v[0]==='=')r[j]=v.replace(/(?<![A-Za-z0-9_$.])(\$?)([A-Za-z]{1,2})(\$?)(\d+)(?![\d(A-Za-z_])/g,(m,d1,l,d2,rw)=>{let ix=0;for(const ch of l.toUpperCase())ix=ix*26+ch.charCodeAt(0)-64;ix--;return ix>c?d1+colName(ix+add)+d2+rw:m})}});
+ for(let k=0;k<add;k++)o.d.forEach(r=>r.splice(c+1,0,''));
+ if(o.tc)o.tc=o.tc.map(q=>q>c?q+add:q);o.nt=(o.nt||[]).map(q=>q>c?q+add:q);
+ if(o.cw)o.cw.splice(c+1,0,...Array(add).fill(0));
+ if(o.fx){const nf={};Object.keys(o.fx).forEach(k=>{const m=/^(.*):(\d+)$/.exec(k);nf[m&&+m[2]>c?m[1]+':'+(+m[2]+add):k]=o.fx[k]});o.fx=nf}
+ const g=(o.gh||[]).find(g=>g.c<=c&&c<g.c+g.n);
+ if(g){o.gh.forEach(h=>{if(h!==g&&h.c>c)h.c+=add});g.n+=add}
+ else{const t=o.hd?String(o.d[0][c]??'').trim():'';(o.gh||[]).forEach(h=>{if(h.c>c)h.c+=add});o.gh=[...(o.gh||[]),{c,n:add+1,t}].sort((a,b)=>a.c-b.c);if(o.hd)o.d[0][c]=''}}
 // ---------- boot
 try{localStorage.removeItem('wbsym')}catch{}
 addEventListener('resize',()=>{size_();layout();placeSteps();placeNxt();keepCam()});initGeo();size_();ui();renderObjs();
